@@ -8,6 +8,10 @@ name: Hosting access check
 
 on:
   workflow_dispatch:
+    inputs:
+      listing_key:
+        description: 'Optional: public key (base64 of PEM) to get the listing of the site folder, encrypted'
+        required: false
 
 permissions: {}
 
@@ -48,3 +52,31 @@ jobs:
           echo "WordPress there (wp-config.php): $(has 'wp-config\.php')"
           echo "index.php there: $(has 'index\.php')"
           echo "index.html there: $(has 'index\.html')"
+
+      # Optional: the names in the site folder, for the owner only. They are encrypted with the public key
+      # given when the check is started, so the public log shows nothing readable.
+      - name: Encrypted listing of the site folder
+        if: inputs.listing_key != ''
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_DIR: ${{ vars.FTP_DIR || 'httpdocs' }}
+          LISTING_KEY: ${{ inputs.listing_key }}
+        run: |
+          settings="set net:max-retries 1; set net:timeout 30; set ftp:ssl-force true; set ftp:ssl-protect-data true; set ftp:list-options -a;"
+          lftp --env-password -u "$FTP_USER" "$FTP_HOST" -e "$settings
+            echo == start folder; cls -la;
+            echo == site folder; cls -la $FTP_DIR/;
+            echo == wp-content; cls -la $FTP_DIR/wp-content/;
+            echo == sizes; du -h -d 1 $FTP_DIR/wp-content/;
+            echo == uploads; find $FTP_DIR/wp-content/uploads/;
+            quit" > listing.txt 2>&1 || true
+          printf '%s' "$LISTING_KEY" | base64 -d > public.pem
+          key=$(openssl rand -hex 32)
+          iv=$(openssl rand -hex 16)
+          gzip -9 listing.txt
+          openssl enc -aes-256-cbc -K "$key" -iv "$iv" -in listing.txt.gz | base64 -w 3000 | sed 's/^/DATA:/'
+          printf '%s' "$key$iv" | openssl pkeyutl -encrypt -pubin -inkey public.pem -pkeyopt rsa_padding_mode:oaep | base64 -w 0 | sed 's/^/KEY:/'
+          echo
+          rm -f listing.txt.gz public.pem
