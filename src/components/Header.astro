@@ -1,0 +1,90 @@
+---
+// A plain header across the full width: logo on the left, four buttons on the right.
+// The light switch lives in the footer.
+import Logo from './Logo.astro';
+import { headerNav, whatsappLink } from '../data/site';
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path === href || path.startsWith(href);
+---
+
+<header class="site-header">
+  <div class="bar">
+    <Logo id="header-logo" />
+    <nav class="main-nav" aria-label="Основное меню">
+      {headerNav.map((item) => <a class="pill" href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>)}
+      <a class="pill primary" href={whatsappLink()} rel="noopener">Запросить прайс</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: color-mix(in srgb, var(--night) 76%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+    flex-wrap: wrap;
+    padding-block: 14px;
+    padding-inline: max(clamp(16px, 3vw, 44px), env(safe-area-inset-left, 0px)) max(clamp(16px, 3vw, 44px), env(safe-area-inset-right, 0px));
+  }
+  .main-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .pill {
+    font: 600 15px/1 var(--body);
+    color: var(--text);
+    text-decoration: none;
+    padding: 12px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    white-space: nowrap;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .pill:hover,
+  .pill[aria-current='page'] {
+    border-color: var(--muted);
+    background: rgb(255 255 255 / 0.05);
+  }
+  .pill.primary {
+    background: var(--text);
+    color: var(--night);
+    border-color: var(--text);
+  }
+  .pill.primary:hover {
+    opacity: 0.86;
+  }
+  @media (max-width: 620px) {
+    .bar {
+      padding-block: 12px;
+    }
+    .main-nav {
+      width: 100%;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
+    .pill {
+      font-size: 14px;
+      padding: 10px 11px;
+    }
+
+    /* The floating button offers the price request on phones. */
+    .pill.primary {
+      display: none;
+    }
+    .site-header :global(.logo-desc) {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, whatsappLink } from '../data/site';
+
+const mapUrl = 'https://yandex.kz/maps/ru/org/twinlux/216289130150/';
+---
+
+<Base
+  title="Контакты Twinlux в Алматы"
+  description={`Twinlux, светотехника: ${site.city}, ${site.street}, ${site.office}. Телефон ${site.phone}. Оптовые поставки светодиодных светильников по Казахстану.`}
+  crumbs={[{ name: 'Контакты', href: '/kontakty/' }]}
+>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h1>Контакты</h1>
+        <p class="lead">Напишите или позвоните: подберём светильники под объект и пришлём прайс-лист.</p>
+      </div>
+      <div class="grid two">
+        <address class="tile card-like">
+          <b>Телефон и почта</b>
+          <a href={`tel:${site.phoneHref}`}>{site.phone}</a>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+          <a href={whatsappLink()} rel="noopener">Написать в WhatsApp</a>
+        </address>
+        <address class="tile card-like">
+          <b>Адрес</b>
+          <span>{site.city}, {site.street}</span>
+          <span>{site.office}</span>
+          <a href={mapUrl} rel="noopener">Открыть на Яндекс Картах</a>
+        </address>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .card-like {
+    font-style: normal;
+    gap: 8px;
+  }
+  .card-like a {
+    color: var(--ice);
+    font-size: 17px;
+  }
+  .card-like span {
+    color: var(--text);
+    font-size: 17px;
+  }
+</style>

@@ -1,0 +1,85 @@
+---
+import { href } from '../../data/site';
+import Base from '../../layouts/Base.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import Cta from '../../components/Cta.astro';
+import { categories, categoryUrl, products, productsIn, productUrl } from '../../data/products';
+
+const abs = (path: string) => new URL(href(path), Astro.site).href;
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Каталог светильников Twinlux',
+    itemListElement: products.map((p, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: abs(productUrl(p)),
+      name: p.name,
+    })),
+  },
+];
+---
+
+<Base
+  title="Каталог светодиодных светильников оптом"
+  description="Каталог Twinlux: светодиодные панели, герметичные светильники IP65, промышленные, уличные, аварийные и фасадные светильники. Оптовые поставки по Казахстану."
+  crumbs={[{ name: 'Каталог', href: '/catalog/' }]}
+  schema={schema}
+>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h1>Каталог светильников</h1>
+        <p class="lead">Светодиодные светильники для помещений, улиц и производств. Выберите раздел или сразу откройте нужную модель.</p>
+      </div>
+      <nav class="jump" aria-label="Разделы каталога">
+        {categories.map((c) => <a href={categoryUrl(c)}>{c.short}</a>)}
+      </nav>
+    </div>
+  </section>
+
+  {
+    categories.map((c) => (
+      <section class="section">
+        <div class="wrap">
+          <div class="section-head">
+            <h2><a class="plain" href={categoryUrl(c)}>{c.name}</a></h2>
+            <p class="muted">{c.intro}</p>
+          </div>
+          <div class="grid">
+            {productsIn(c.slug).map((p) => <ProductCard product={p} />)}
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <Cta />
+</Base>
+
+<style>
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .jump a {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 14px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 15px;
+  }
+  .jump a:hover {
+    border-color: var(--muted);
+  }
+  .plain {
+    color: inherit;
+    text-decoration: none;
+  }
+  .plain:hover {
+    text-decoration: underline;
+  }
+</style>

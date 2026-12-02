@@ -1,0 +1,57 @@
+---
+import ProductImage from './ProductImage.astro';
+import { productUrl, type Product } from '../data/products';
+import { formatPrice } from '../data/site';
+
+interface Props { product: Product }
+const { product } = Astro.props;
+---
+
+<article class="card">
+  <a class="card-link" href={productUrl(product)}>
+    <ProductImage product={product} />
+    <span class="name">{product.name}</span>
+    <span class="summary">{product.summary}</span>
+    <span class="cost">{product.price ? formatPrice(product.price) : 'Цена по запросу'}</span>
+  </a>
+  <button class="add" type="button" data-add data-slug={product.slug} data-name={product.name}>В заявку</button>
+</article>
+
+<style>
+  .card {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+    justify-items: start;
+    min-width: 0;
+  }
+  .card-link {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+    color: var(--text);
+    text-decoration: none;
+    width: 100%;
+    min-width: 0;
+  }
+  .card-link :global(.frame) {
+    margin-bottom: 8px;
+    transition: filter 0.2s ease;
+  }
+  .card-link:hover :global(.frame) {
+    filter: brightness(1.1);
+  }
+  .name {
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .summary {
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .cost {
+    font-variant-numeric: tabular-nums;
+    font-size: 15px;
+    margin-top: 2px;
+  }
+</style>

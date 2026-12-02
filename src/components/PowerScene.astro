@@ -1,0 +1,87 @@
+---
+// Pinned scene: one product per step, from the smallest wattage to the largest.
+// The glow behind the picture grows with the power, and each step links to its product page.
+import ProductImage from './ProductImage.astro';
+import { products, productUrl } from '../data/products';
+
+const steps = [
+  { slug: 'dsp-led-tube-t8-2x18w-1200-ip65', watts: '2×18', place: 'Паркинги и технические помещения' },
+  { slug: 'forma-round-white-30w-ip65', watts: '30', place: 'Входные группы и коридоры' },
+  { slug: 'panel-595x1195-84w-3cct', watts: '84', place: 'Офисы и учебные классы' },
+  { slug: 'skybay-150w', watts: '150', place: 'Склады и производственные цеха' },
+].map((step) => ({ ...step, product: products.find((p) => p.slug === step.slug)! }));
+---
+
+<section class="scene power" data-scene="power" data-steps={steps.length} data-step="0" aria-labelledby="power-title" style="--scene-h:320vh">
+  <div class="scene-pin">
+    <div class="wrap layout">
+      <div class="scene-body">
+        <div class="scene-text">
+          <h2 id="power-title">От коридора до склада</h2>
+        </div>
+        <div class="stack">
+          {
+            steps.map((step, i) => (
+              <div class="step" data-at={i}>
+                <span class="scene-num">{step.watts}<small> Вт</small></span>
+                <p class="name">{step.product.name}</p>
+                <p class="scene-note">{step.place}</p>
+                <a class="btn" href={productUrl(step.product)}>Открыть товар</a>
+              </div>
+            ))
+          }
+        </div>
+        <ol class="scene-ticks" aria-hidden="true">
+          {steps.map(() => <li />)}
+        </ol>
+      </div>
+      <div class="stack shots">
+        {steps.map((step, i) => <div data-at={i}><ProductImage product={step.product} sizes="(max-width: 860px) 100vw, 560px" /></div>)}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 48px;
+    align-items: center;
+    width: 100%;
+  }
+  .step {
+    display: grid;
+    gap: 10px;
+    justify-items: start;
+  }
+  .scene-num small {
+    font-size: 0.36em;
+    letter-spacing: 0;
+  }
+  .name {
+    font-weight: 600;
+    font-size: 19px;
+    max-width: 22em;
+  }
+  .step .btn {
+    margin-top: 10px;
+  }
+  /* The light behind the picture grows as the wattage does. */
+  .shots {
+    filter: drop-shadow(0 0 calc(30px + var(--p) * 110px) rgb(255 244 220 / calc(0.06 + var(--p) * 0.3)));
+  }
+  @media (max-width: 860px) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 22px;
+    }
+    .shots {
+      order: -1;
+      max-width: min(320px, 74vw);
+    }
+    .scene-num {
+      font-size: clamp(48px, 15vw, 84px);
+    }
+  }
+</style>

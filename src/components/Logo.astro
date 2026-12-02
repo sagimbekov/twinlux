@@ -1,0 +1,107 @@
+---
+import { href } from '../data/site';
+// The logo, drawn as outlines: it appears at once and never waits for a font.
+// The name and the descriptor are two drawings so the name alone can be matched by the intro.
+// Outline data comes from scripts/make-logo.mjs. The flame lights up once on load and then rests.
+import logo from '../data/logo.json';
+
+interface Props {
+  /** Unique id prefix: the logo appears more than once on a page. */
+  id?: string;
+  descriptor?: boolean;
+}
+const { id = 'logo', descriptor = true } = Astro.props;
+const { word, desc } = logo;
+
+// The flame drawing is 20 units wide; at this scale it is 0.3 em.
+const scale = 15;
+const flameX = word.iCenter - 10 * scale;
+const flameY = -(word.xHeight + 80) - 31 * scale;
+---
+
+<a class="logo" href={href('/')} aria-label="Twinlux, светотехника: на главную">
+  <svg
+    class="logo-word"
+    viewBox={`${word.left} ${-word.top} ${word.width} ${word.top}`}
+    style={`width:${(word.width / 1000).toFixed(3)}em;height:${(word.top / 1000).toFixed(3)}em`}
+    fill="currentColor"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <defs>
+      <linearGradient id={`${id}-flame`} x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ec8418"></stop>
+        <stop offset=".5" stop-color="#f7ab3d"></stop>
+        <stop offset="1" stop-color="#ffd27a"></stop>
+      </linearGradient>
+    </defs>
+    {word.letters.map((letter) => <path d={letter.d} />)}
+    <g transform={`translate(${flameX} ${flameY}) scale(${scale})`}>
+      <g class="logo-ignite">
+        <g class="logo-sway">
+          <path d="M10,0C11,6 18,11 18,20C18,27 14,31 10,31C6,31 2,27 2,20C2,13 8,8 10,0Z" fill={`url(#${id}-flame)`}></path>
+          <path d="M3.2,24.5C4.6,29 7.2,31 10,31C12.8,31 15.4,29 16.8,24.5C14.8,27.6 12.4,28.6 10,28.6C7.6,28.6 5.2,27.6 3.2,24.5Z" fill="#9dbbf5"></path>
+          <path d="M10,13C10.6,16.5 14.2,19 14.2,23.5C14.2,27.3 12.3,29.6 10,29.6C7.7,29.6 5.8,27.3 5.8,23.5C5.8,19.5 9.2,17 10,13Z" fill="#fff6dc"></path>
+        </g>
+      </g>
+      <path d="M10,31V35.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"></path>
+    </g>
+  </svg>
+  {
+    descriptor && (
+      <svg
+        class="logo-desc"
+        viewBox={`${desc.left} ${-desc.top} ${desc.width} ${desc.top}`}
+        style={`width:${((desc.width / 1000) * 0.4).toFixed(3)}em;height:${((desc.top / 1000) * 0.4).toFixed(3)}em`}
+        fill="currentColor"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path d={desc.d} />
+      </svg>
+    )
+  }
+</a>
+
+<style>
+  .logo {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.3em;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 26px;
+    line-height: 1;
+    /* Room for the flame, which stands above the letters. */
+    padding-top: 0.34em;
+  }
+  .logo-word {
+    overflow: visible;
+    max-width: none;
+  }
+  .logo-desc {
+    color: var(--muted);
+    max-width: none;
+  }
+  .logo-ignite,
+  .logo-sway {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+  @keyframes logo-ignite {
+    0% { transform: scale(0); opacity: 0; }
+    55% { transform: scale(1.2, 1.45); opacity: 1; }
+    100% { transform: none; opacity: 1; }
+  }
+  @keyframes logo-sway {
+    0%, 100% { transform: none; }
+    20% { transform: rotate(2deg) scale(0.97, 1.05); }
+    45% { transform: rotate(-2.5deg) scale(1.02, 0.96); }
+    70% { transform: rotate(1.5deg) scale(0.97, 1.06); }
+  }
+  .logo-ignite { animation: logo-ignite 0.7s cubic-bezier(0.2, 1.3, 0.4, 1) 0.2s both; }
+  .logo-sway { animation: logo-sway 2.6s ease-in-out 0.9s 2; }
+  @media (prefers-reduced-motion: reduce) {
+    .logo-ignite, .logo-sway { animation: none; }
+  }
+</style>

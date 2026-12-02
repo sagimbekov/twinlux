@@ -1,0 +1,42 @@
+---
+import { href } from '../data/site';
+// One 4:3 window for every product picture.
+// A scene photo is used when the product has one; otherwise the placeholder drawing.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import type { Product } from '../data/products';
+
+interface Props {
+  product: Product;
+  /** `sizes` attribute: how wide the picture is shown. */
+  sizes?: string;
+  eager?: boolean;
+}
+const { product, sizes = '(max-width: 760px) 50vw, 280px', eager = false } = Astro.props;
+
+const scenes = import.meta.glob<{ default: ImageMetadata }>('../assets/scenes/*-4x3.jpg', { eager: true });
+const photo = product.scene ? scenes[`../assets/scenes/${product.scene}-4x3.jpg`]?.default : undefined;
+---
+
+<div class="frame" transition:name={`product-${product.slug}`}>
+  {
+    photo ? (
+      <Image
+        src={photo}
+        alt={product.sceneAlt ?? product.name}
+        widths={[400, 800, photo.width]}
+        sizes={sizes}
+        loading={eager ? 'eager' : 'lazy'}
+        fetchpriority={eager ? 'high' : undefined}
+      />
+    ) : (
+      <img
+        src={href(`/img/products/${product.placeholder}`)}
+        alt={`${product.name}, макет`}
+        width="800"
+        height="600"
+        loading={eager ? 'eager' : 'lazy'}
+      />
+    )
+  }
+</div>

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+.claude/
+# Logo and style drafts stay on this computer; the site does not need them.
+design/

@@ -1,0 +1,64 @@
+---
+import { href } from '../data/site';
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+
+// Slots for real documents. Replace each image with a scan and fill in number and validity before launch.
+const documents = [
+  { file: 'safety-tr-ts-004.svg', name: 'Документ о соответствии', scope: 'ТР ТС 004/2011, безопасность низковольтного оборудования' },
+  { file: 'emc-tr-ts-020.svg', name: 'Документ о соответствии', scope: 'ТР ТС 020/2011, электромагнитная совместимость' },
+  { file: 'rohs-tr-eaeu-037.svg', name: 'Документ о соответствии', scope: 'ТР ЕАЭС 037/2016, ограничение опасных веществ' },
+  { file: 'test-report.svg', name: 'Протокол испытаний', scope: 'Степень защиты IP и фотометрия' },
+];
+---
+
+<Base
+  title="Сертификаты и документы на светильники"
+  description="Документы о соответствии на светильники Twinlux. Копии сертификатов и протоколов испытаний предоставляем по запросу."
+  crumbs={[{ name: 'Сертификаты', href: '/sertifikaty/' }]}
+  noindex
+>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h1>Сертификаты и документы</h1>
+        <p class="lead">Раздел готовится. Копии документов о соответствии на конкретные модели пришлём по запросу.</p>
+      </div>
+      <div class="grid">
+        {
+          documents.map((doc) => (
+            <figure class="doc">
+              <img src={href(`/img/certificates/${doc.file}`)} alt={`Место под документ: ${doc.scope}`} width="600" height="800" loading="lazy" />
+              <figcaption><b>{doc.name}</b><span>{doc.scope}</span></figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+  <Cta title="Нужны документы на конкретную модель?" text="Напишите название светильника. Пришлём копии документов о соответствии." message="Здравствуйте! Пришлите, пожалуйста, документы о соответствии на светильники." />
+</Base>
+
+<style>
+  .doc {
+    margin: 0;
+    display: grid;
+    gap: 10px;
+    min-width: 0;
+  }
+  .doc img {
+    border-radius: 6px;
+    width: 100%;
+  }
+  figcaption {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  figcaption b {
+    display: block;
+    font-weight: 600;
+  }
+  figcaption span {
+    color: var(--muted);
+  }
+</style>

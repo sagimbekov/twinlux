@@ -1,0 +1,287 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import CctScene from '../components/CctScene.astro';
+import IpScene from '../components/IpScene.astro';
+import PowerScene from '../components/PowerScene.astro';
+import SavingsCalc from '../components/SavingsCalc.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import FireLogo from '../components/FireLogo.astro';
+import { projects } from '../data/projects';
+import heroPhoto from '../assets/scenes/scene-01-office-4x3.jpg';
+import { href, site, whatsappLink } from '../data/site';
+import { categories, categoryUrl } from '../data/products';
+import { solutions, solutionUrl } from '../data/solutions';
+
+const abs = (path: string) => new URL(href(path), Astro.site).href;
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': abs('/#website'),
+    url: abs('/'),
+    name: site.name,
+    inLanguage: 'ru',
+    publisher: { '@id': abs('/#organization') },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    '@id': abs('/#store'),
+    name: `${site.name}, светотехника`,
+    url: abs('/'),
+    image: abs('/og-default.jpg'),
+    telephone: site.phoneHref,
+    email: site.email,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: `${site.street}, ${site.office}`,
+      addressLocality: site.city,
+      addressCountry: site.country,
+    },
+    geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lon },
+    areaServed: { '@type': 'Country', name: 'Казахстан' },
+    parentOrganization: { '@id': abs('/#organization') },
+  },
+];
+---
+
+<Base
+  title="Светодиодные светильники оптом в Алматы и Казахстане — Twinlux"
+  description="Twinlux поставляет светодиодные светильники для офисов, школ, складов и улиц: LED-панели, герметичные IP65, промышленные и уличные. Оптом по Казахстану, подбор под проект."
+  schema={schema}
+>
+  <div class="intro" data-intro aria-hidden="true">
+    <div class="intro-logo" data-intro-logo>
+      <FireLogo />
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <h1>Светодиодные светильники для офисов, школ и складов</h1>
+        <p class="lead">Оптом по Казахстану. Подберём под ваш объект.</p>
+        <div class="actions">
+          <a class="btn" href={whatsappLink()} rel="noopener">Запросить прайс</a>
+          <a class="btn ghost" href={href('/catalog/')}>Открыть каталог</a>
+        </div>
+        <ul class="chips" aria-label="Что есть в каталоге">
+          <li>IP65 и IP66</li>
+          <li>3CCT</li>
+          <li>от 18 до 150 Вт</li>
+        </ul>
+      </div>
+      <div class="frame hero-photo" data-parallax>
+        <Image
+          src={heroPhoto}
+          alt="Светодиодные панели в потолке современного офиса"
+          widths={[640, 960, heroPhoto.width]}
+          sizes="(max-width: 860px) 100vw, 560px"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+    <div class="cue" aria-hidden="true"><span></span></div>
+  </section>
+
+  <CctScene />
+  <IpScene />
+  <PowerScene />
+
+  <section class="section">
+    <div class="wrap">
+      <nav class="cat-strip" aria-label="Разделы каталога">
+        {categories.map((c) => <a href={categoryUrl(c)}>{c.short}</a>)}
+        <a class="all" href={href('/catalog/')}>Весь каталог</a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Сколько вы сэкономите на замене</h2>
+      </div>
+      <SavingsCalc />
+    </div>
+  </section>
+
+  <section class="section objects">
+    <div class="wrap">
+      <h2>Свет для вашего объекта</h2>
+      <ul class="lightup" data-lightup>
+        {solutions.map((s) => <li><a href={solutionUrl(s)}>{s.name}</a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" data-nosnippet>
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Объекты</h2>
+      </div>
+      <div class="grid three">
+        {projects.slice(0, 3).map((project) => <ProjectCard project={project} />)}
+      </div>
+      <p><a href={href('/obekty/')}>Все объекты</a></p>
+    </div>
+  </section>
+
+  <section class="section final">
+    <div class="wrap">
+      <div class="band final-band">
+        <div>
+          <h2>Включим свет на вашем объекте</h2>
+          <p class="muted">Напишите, что нужно осветить. Пришлём подбор и цены.</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href={whatsappLink('Здравствуйте! Нужно подобрать освещение для объекта.')} rel="noopener">Написать в WhatsApp</a>
+          <a class="btn ghost" href={`tel:${site.phoneHref}`}>{site.phone}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Intro: the candle lights the name, then the name flies into the header logo and the page opens.
+  // A click, a key or a scroll skips straight to the flight.
+  import { startFire } from '../scripts/fire.js';
+
+  const root = document.documentElement;
+  const intro = document.querySelector<HTMLElement>('[data-intro]');
+  const logo = intro?.querySelector<HTMLElement>('[data-intro-logo]');
+
+  if (intro && logo && root.classList.contains('intro-on')) {
+    startFire(logo);
+    logo.dispatchEvent(new CustomEvent('logo-play'));
+
+    let leaving = false;
+    const done = () => {
+      root.classList.remove('intro-on');
+      intro.remove();
+      document.dispatchEvent(new CustomEvent('twinlux:intro-done'));
+    };
+    const leave = () => {
+      if (leaving) return;
+      leaving = true;
+      const target = document.querySelector('.site-header .logo-word');
+      if (target) {
+        const from = logo.getBoundingClientRect();
+        const to = target.getBoundingClientRect();
+        logo.style.transform = `translate(${to.left - from.left}px, ${to.top - from.top}px) scale(${to.width / from.width})`;
+      }
+      intro.classList.add('leaving');
+      setTimeout(done, 950);
+    };
+    const timer = setTimeout(leave, 2700);
+    const skip = () => {
+      clearTimeout(timer);
+      leave();
+    };
+    ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach((type) =>
+      addEventListener(type, skip, { once: true, passive: true })
+    );
+  } else {
+    intro?.remove();
+  }
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    padding-block: 48px 0;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: center;
+    min-height: min(640px, 72vh);
+  }
+  .hero-text {
+    display: grid;
+    gap: 24px;
+    justify-items: start;
+  }
+  .hero-photo {
+    box-shadow: 0 0 140px rgb(255 255 255 / 0.07);
+  }
+  /* A small hint that the page continues and scrolling does something. */
+  .cue {
+    display: flex;
+    justify-content: center;
+    padding-top: 36px;
+  }
+  .cue span {
+    width: 1px;
+    height: 54px;
+    background: linear-gradient(var(--text), transparent);
+    transform-origin: top;
+    animation: cue 2s ease-in-out infinite;
+  }
+  @keyframes cue {
+    0% { transform: scaleY(0); opacity: 0; }
+    35% { transform: scaleY(1); opacity: 1; }
+    100% { transform: scaleY(1) translateY(22px); opacity: 0; }
+  }
+  .cat-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .cat-strip a {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 9px 18px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 16px;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .cat-strip a:hover {
+    border-color: var(--muted);
+    background: var(--graphite);
+  }
+  .cat-strip .all {
+    background: var(--text);
+    color: var(--night);
+    border-color: var(--text);
+    font-weight: 600;
+  }
+  .cat-strip .all:hover {
+    opacity: 0.86;
+  }
+  .objects .wrap {
+    gap: 22px;
+  }
+  .objects h2 {
+    color: var(--muted);
+    font: 400 17px/1.4 var(--body);
+    letter-spacing: 0;
+  }
+  .final-band {
+    padding-block: clamp(36px, 7vw, 80px);
+    background:
+      radial-gradient(60% 120% at 80% 0%, rgb(244 166 58 / 0.16), transparent 70%),
+      radial-gradient(50% 120% at 10% 100%, rgb(157 187 245 / 0.14), transparent 70%),
+      var(--graphite);
+  }
+  .final-band h2 {
+    font-size: clamp(26px, 4vw, 44px);
+  }
+  @media (max-width: 860px) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1fr);
+      min-height: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cue {
+      display: none;
+    }
+  }
+</style>

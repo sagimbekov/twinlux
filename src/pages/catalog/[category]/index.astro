@@ -1,0 +1,93 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ProductCard from '../../../components/ProductCard.astro';
+import Cta from '../../../components/Cta.astro';
+import { categories, categoryUrl, productsIn, productUrl, type Category } from '../../../data/products';
+import { solutions, solutionUrl } from '../../../data/solutions';
+import { firstSentence, href } from '../../../data/site';
+
+export function getStaticPaths() {
+  return categories.map((category) => ({ params: { category: category.slug }, props: { category } }));
+}
+
+interface Props { category: Category }
+const { category } = Astro.props;
+const items = productsIn(category.slug);
+const related = solutions.filter((s) => items.some((p) => p.solutions.includes(s.slug)));
+const others = categories.filter((c) => c.slug !== category.slug);
+const abs = (path: string) => new URL(href(path), Astro.site).href;
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: category.name,
+    itemListElement: items.map((p, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: abs(productUrl(p)),
+      name: p.name,
+    })),
+  },
+];
+---
+
+<Base
+  title={category.title}
+  description={category.description}
+  crumbs={[
+    { name: 'Каталог', href: '/catalog/' },
+    { name: category.short, href: categoryUrl(category) },
+  ]}
+  schema={schema}
+>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h1>{category.name}</h1>
+        <p class="lead">{category.intro}</p>
+      </div>
+      <div class="grid">
+        {items.map((p) => <ProductCard product={p} />)}
+      </div>
+    </div>
+  </section>
+
+  {
+    related.length > 0 && (
+      <section class="section">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Где используют</h2>
+          </div>
+          <div class="grid three">
+            {related.map((s) => (
+              <a class="tile" href={solutionUrl(s)}>
+                <b>{s.name}</b>
+                <span>{firstSentence(s.lead)}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Другие разделы каталога</h2>
+      </div>
+      <div class="grid three">
+        {others.map((c) => (
+          <a class="tile" href={categoryUrl(c)}>
+            <b>{c.short}</b>
+            <span>{firstSentence(c.intro)}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Cta message={`Здравствуйте! Интересует раздел «${category.name}». Пришлите, пожалуйста, прайс-лист.`} />
+</Base>

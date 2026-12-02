@@ -1,0 +1,19 @@
+---
+import { href } from '../data/site';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Страница не найдена" description="Такой страницы нет. Перейдите в каталог или на главную." noindex>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h1>Такой страницы нет</h1>
+        <p class="lead">Возможно, адрес изменился. Нужный светильник можно найти в каталоге.</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href={href('/catalog/')}>Открыть каталог</a>
+        <a class="btn ghost" href={href('/')}>На главную</a>
+      </div>
+    </div>
+  </section>
+</Base>

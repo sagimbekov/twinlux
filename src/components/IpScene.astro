@@ -1,0 +1,56 @@
+---
+// Pinned scene: the rain gets heavier as the visitor scrolls while the luminaire keeps shining.
+// The readout walks through what the two digits of an IP rating mean.
+import { Image } from 'astro:assets';
+import photo from '../assets/scenes/scene-02-entrance-16x9.jpg';
+import { href, whatsappLink } from '../data/site';
+
+const stages = [
+  { code: 'IP6X', text: 'Первая цифра 6: корпус полностью закрыт от пыли.' },
+  { code: 'IP65', text: 'Вторая цифра 5: светильник выдерживает струи воды.' },
+  { code: 'IP66', text: 'Вторая цифра 6: сильные струи. Защита для улицы.' },
+];
+---
+
+<section class="scene" data-scene="ip" data-steps="3" data-step="0" aria-labelledby="ip-title" style="--scene-h:250vh">
+  <div class="scene-pin">
+    <div class="scene-bg" aria-hidden="true">
+      <Image src={photo} alt="" widths={[768, 1200, photo.width]} sizes="100vw" loading="lazy" />
+      <span class="rain"></span>
+      <span class="scene-shade"></span>
+    </div>
+    <div class="wrap scene-body">
+      <div class="scene-text">
+        <h2 id="ip-title">Дождь, пыль и мойка под давлением</h2>
+      </div>
+      <div class="stack">
+        {
+          stages.map((stage, i) => (
+            <div class="stage" data-at={i}>
+              <span class="scene-num">{stage.code}</span>
+              <p class="scene-note">{stage.text}</p>
+            </div>
+          ))
+        }
+      </div>
+      <ol class="scene-ticks" aria-hidden="true">
+        {stages.map(() => <li />)}
+      </ol>
+      <div class="actions">
+        <a class="btn" href={href('/catalog/germetichnye-svetilniki/')}>Светильники IP65</a>
+        <a class="btn ghost" href={whatsappLink('Здравствуйте! Нужны светильники с защитой IP65. Пришлите, пожалуйста, прайс.')} rel="noopener">Запросить прайс</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .stage {
+    display: grid;
+    gap: 14px;
+  }
+  .scene-note {
+    font-size: 18px;
+    max-width: 26em;
+  }
+</style>

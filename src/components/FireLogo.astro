@@ -1,0 +1,42 @@
+---
+// The name as outlines with a canvas for the living flame over the i.
+// Used by the intro and by the About page; src/scripts/fire.js paints the flame and lights the letters.
+// Sized in em: set font-size on the parent to scale it.
+import logo from '../data/logo.json';
+
+const { word } = logo;
+// Distance of each letter from the flame: nearer letters light up first and take more of its colour.
+const distance = [2, 1, 0, 1, 2, 3, 4];
+const em = (units: number) => (units / 1000).toFixed(3) + 'em';
+// The canvas is 2.4 em wide and its flame starts 1.5 em from its top, just above the stem of the i.
+const left = (word.iCenter - word.left) / 1000 - 1.2;
+const top = (word.top - word.xHeight - 80) / 1000 - 1.5;
+---
+
+<div class="fire-logo" style={`width:${em(word.width)};height:${em(word.top)}`} aria-hidden="true">
+  <svg viewBox={`${word.left} ${-word.top} ${word.width} ${word.top}`} focusable="false">
+    {word.letters.map((letter, i) => <path class="cl" data-d={distance[i]} d={letter.d} fill="currentColor" />)}
+  </svg>
+  <canvas class="fire" style={`left:${left.toFixed(3)}em;top:${top.toFixed(3)}em`}></canvas>
+</div>
+
+<style>
+  .fire-logo {
+    position: relative;
+    color: #eef0f3;
+    line-height: 1;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    overflow: visible;
+  }
+  canvas {
+    position: absolute;
+    width: 2.4em;
+    height: 2.6em;
+    pointer-events: none;
+  }
+</style>

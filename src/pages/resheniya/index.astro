@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cta from '../../components/Cta.astro';
+import { solutions, solutionUrl } from '../../data/solutions';
+---
+
+<Base
+  title="Освещение по типу объекта: офисы, склады, школы, паркинги"
+  description="Готовые подборки светодиодных светильников Twinlux по типу объекта: офисы, склады и производство, школы, паркинги, улицы, спортзалы и бассейны."
+  crumbs={[{ name: 'Решения', href: '/resheniya/' }]}
+>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h1>Освещение по типу объекта</h1>
+        <p class="lead">У каждого объекта свои требования к свету. Мы собрали подходящие светильники, ориентиры по освещённости и ответы на частые вопросы.</p>
+      </div>
+      <div class="grid three">
+        {
+          solutions.map((s) => (
+            <a class="tile" href={solutionUrl(s)}>
+              <b>{s.name}</b>
+              <span>{s.lead}</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+  <Cta />
+</Base>

@@ -1,0 +1,148 @@
+---
+// Fonts are served from the site itself: no third-party request before text can be drawn.
+import '@fontsource/unbounded/300.css';
+import '@fontsource/unbounded/400.css';
+import '@fontsource/unbounded/500.css';
+import '@fontsource/golos-text/400.css';
+import '@fontsource/golos-text/600.css';
+import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import RequestList from '../components/RequestList.astro';
+import { href, isPreview, site, whatsappLink } from '../data/site';
+
+interface Crumb { name: string; href: string }
+interface Props {
+  /** Page title without the brand; the brand is appended here. */
+  title: string;
+  description: string;
+  crumbs?: Crumb[];
+  /** Extra structured data objects for this page. */
+  schema?: Record<string, unknown>[];
+  ogImage?: string;
+  noindex?: boolean;
+}
+
+const { title, description, crumbs = [], schema = [], ogImage = '/og-default.jpg', noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const fullTitle = title.includes(site.name) ? title : `${title} — ${site.name}`;
+const abs = (path: string) => new URL(href(path), Astro.site).href;
+const home = href('/');
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': abs('/#organization'),
+  name: site.name,
+  url: abs('/'),
+  logo: abs('/favicon.svg'),
+  email: site.email,
+  telephone: site.phoneHref,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: `${site.street}, ${site.office}`,
+    addressLocality: site.city,
+    addressCountry: site.country,
+  },
+};
+
+const breadcrumbList = crumbs.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [{ name: 'Главная', href: '/' }, ...crumbs].map((c, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: c.name,
+        item: abs(c.href),
+      })),
+    }
+  : null;
+
+const blocks = [organization, breadcrumbList, ...schema].filter(Boolean);
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {(noindex || isPreview) && <meta name="robots" content={isPreview ? 'noindex, nofollow' : 'noindex, follow'} />}
+    <meta name="theme-color" content="#0b0e14" />
+    <link rel="icon" href={href('/favicon.svg')} type="image/svg+xml" />
+    <link rel="sitemap" href={href('/sitemap-index.xml')} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="ru_KZ" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={abs(ogImage)} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {blocks.map((block) => <script type="application/ld+json" set:html={JSON.stringify(block)} />)}
+
+    <ClientRouter />
+    <script is:inline define:vars={{ home }}>
+      // Marks that scripts are on, before the first paint, so blocks waiting to appear do not flash.
+      // If the motion script has not started within 3 seconds, everything is shown at rest.
+      document.documentElement.classList.add('js');
+      // The visitor's choice of theme is applied before the first paint.
+      function applyTheme() {
+        try {
+          if (localStorage.getItem('twinlux-theme') === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      }
+      applyTheme();
+      // The intro plays on a fresh visit to the home page, unless the visitor asked for reduced motion.
+      if (location.pathname === home && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('intro-on');
+        setTimeout(function () {
+          document.documentElement.classList.remove('intro-on');
+        }, 8000);
+      }
+      // In-site navigation replaces the page, so the mark is set again right after each swap.
+      document.addEventListener('astro:after-swap', function () {
+        document.documentElement.classList.add('js');
+        applyTheme();
+      });
+      setTimeout(function () {
+        if (!window.__twinluxMotion) document.documentElement.classList.add('reveal-all');
+      }, 3000);
+    </script>
+  </head>
+  <body>
+    <div class="scroll-line" aria-hidden="true"></div>
+    <a class="skip" href="#main">Перейти к содержанию</a>
+    <Header />
+    <main id="main">
+      {
+        crumbs.length > 0 && (
+          <nav class="crumbs wrap" aria-label="Навигационная цепочка">
+            <a href={home}>Главная</a>
+            {crumbs.map((c, i) =>
+              i === crumbs.length - 1 ? (
+                <span aria-current="page">{c.name}</span>
+              ) : (
+                <a href={href(c.href)}>{c.name}</a>
+              )
+            )}
+          </nav>
+        )
+      }
+      <slot />
+    </main>
+    <Footer />
+    <a class="btn float-cta" href={whatsappLink()} rel="noopener">Запросить прайс</a>
+    <RequestList />
+    <script>
+      import '../scripts/motion.js';
+      import '../scripts/ui.js';
+    </script>
+  </body>
+</html>

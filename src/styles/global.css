@@ -1,0 +1,913 @@
+/* Twinlux site styles.
+   Dark graphite ground so luminaires read as switched on; the flame colour is the only warm accent. */
+:root {
+  --night: #0b0e14;
+  --graphite: #161a22;
+  --line: #262c37;
+  --text: #eceef2;
+  --muted: #98a0ad;
+  --flame: #f4a63a;
+  --ice: #9dbbf5;
+  --display: Unbounded, 'Arial Rounded MT Bold', Arial, sans-serif;
+  --body: 'Golos Text', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --radius: 12px;
+  color-scheme: dark;
+}
+
+/* The light switch in the header sets this. Dark is the default look. */
+:root[data-theme='light'] {
+  --night: #f5f4ef;
+  --graphite: #ffffff;
+  --line: #dcd9cf;
+  --text: #14161b;
+  --muted: #5d6470;
+  --flame: #c97a0a;
+  --ice: #2c5fc4;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+/* The hidden attribute always wins, whatever display a block sets for itself. */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--text);
+  font: 17px/1.6 var(--body);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--ice);
+  text-underline-offset: 3px;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--ice);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(28px, 4.4vw, 46px);
+  line-height: 1.14;
+}
+
+h2 {
+  font-size: clamp(22px, 2.8vw, 30px);
+  line-height: 1.2;
+}
+
+h3 {
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+p {
+  margin: 0;
+}
+
+.wrap {
+  max-width: 1160px;
+  margin-inline: auto;
+  padding-inline: max(20px, env(safe-area-inset-left, 0px)) max(20px, env(safe-area-inset-right, 0px));
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip:focus {
+  left: 12px;
+  top: 12px;
+  z-index: 10;
+  background: var(--text);
+  color: var(--night);
+  padding: 8px 14px;
+  border-radius: 8px;
+}
+
+/* Sections stack with one rhythm; page-specific rules never set outer margins. */
+.section {
+  padding-block: 56px 0;
+}
+
+.section > .wrap {
+  display: grid;
+  gap: 28px;
+}
+
+.section-head {
+  display: grid;
+  gap: 10px;
+  max-width: 68ch;
+}
+
+.lead {
+  color: var(--muted);
+  font-size: 18px;
+  max-width: 62ch;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--text);
+  color: var(--night);
+  font: 600 15px/1 var(--body);
+  padding: 13px 20px;
+  border-radius: 10px;
+  text-decoration: none;
+  white-space: nowrap;
+  border: 1px solid var(--text);
+  cursor: pointer;
+}
+
+.btn:hover {
+  opacity: 0.86;
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--line);
+}
+
+.btn.ghost:hover {
+  opacity: 1;
+  border-color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Breadcrumbs */
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  padding-block: 20px 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.crumbs a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.crumbs a:hover {
+  color: var(--text);
+}
+
+.crumbs a::after {
+  content: '/';
+  margin-left: 10px;
+  color: var(--line);
+}
+
+.crumbs span {
+  color: var(--text);
+}
+
+/* Chips with technical values */
+.chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.chips li {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Grids */
+.grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.grid.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .grid,
+  .grid.three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid.two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 460px) {
+  .grid,
+  .grid.three {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Link tiles: categories and solutions */
+.tile {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--graphite);
+  color: var(--text);
+  text-decoration: none;
+  min-width: 0;
+}
+
+.tile:hover {
+  border-color: #3b4454;
+}
+
+.tile b {
+  font: 400 17px/1.3 var(--display);
+}
+
+.tile span {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* Product photo frame: every product image uses the same 4:3 window */
+.frame {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--graphite);
+}
+
+.frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Spec table */
+.specs {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+
+.specs th,
+.specs td {
+  text-align: left;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.specs th {
+  font-weight: 400;
+  color: var(--muted);
+  width: 46%;
+  padding-right: 16px;
+}
+
+.specs td {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Text blocks */
+.prose {
+  display: grid;
+  gap: 14px;
+  max-width: 68ch;
+}
+
+.prose ul {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+}
+
+.points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 40px;
+}
+
+.points li {
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.points b {
+  display: block;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 17px;
+  margin-bottom: 2px;
+}
+
+@media (max-width: 760px) {
+  .points {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* FAQ */
+.faq {
+  display: grid;
+  gap: 0;
+  max-width: 76ch;
+  border-top: 1px solid var(--line);
+}
+
+.faq details {
+  border-bottom: 1px solid var(--line);
+  padding: 16px 0;
+}
+
+.faq summary {
+  cursor: pointer;
+  font-weight: 600;
+  list-style-position: outside;
+}
+
+.faq p {
+  margin-top: 10px;
+  color: var(--muted);
+}
+
+/* Call-to-action band */
+.band {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--graphite);
+  padding: clamp(24px, 4vw, 40px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  flex-wrap: wrap;
+}
+
+.band div:first-child {
+  display: grid;
+  gap: 8px;
+  max-width: 56ch;
+}
+
+.price {
+  font: 400 26px/1.1 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+
+.price small {
+  display: block;
+  font: 400 14px/1.4 var(--body);
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+/* ───────────── Motion ─────────────
+   The `js` class is set in the page head, so nothing is hidden when scripts are off.
+   Keep the first selector in step with REVEAL in src/scripts/motion.js. */
+html.js main :is(.section-head, .grid > *, .points > li, .band, .prose, table.specs, .faq, .hero-text > *, .media, .summary > *, .jump, .flame-stage, .timeline li, .cat-strip) {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+html.js main :is(.section-head, .grid > *, .points > li, .band, .prose, table.specs, .faq, .hero-text > *, .media, .summary > *, .jump, .flame-stage, .timeline li, .cat-strip).in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+
+/* Safety net and reduced motion: show everything at rest. */
+html.reveal-all main :is(.section-head, .grid > *, .points > li, .band, .prose, table.specs, .faq, .hero-text > *, .media, .summary > *, .jump, .flame-stage, .timeline li, .cat-strip) {
+  opacity: 1;
+  transform: none;
+}
+
+/* Reading progress: a line of light from warm to cool along the top edge. */
+.scroll-line {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 2px;
+  z-index: 40;
+  background: linear-gradient(90deg, #f4a63a, #fff6dc 50%, #9dbbf5);
+  transform: scaleX(var(--scroll, 0));
+  transform-origin: left;
+  pointer-events: none;
+}
+
+/* Light that follows the cursor. */
+.cursor-light {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 640px;
+  height: 640px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 238, 205, 0.075) 0%, rgba(255, 238, 205, 0.03) 35%, transparent 68%);
+  pointer-events: none;
+  z-index: 30;
+  transform: translate3d(-900px, -900px, 0);
+  will-change: transform;
+}
+
+/* Tiles and panels glow where the cursor is. */
+.tile,
+.band {
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.25s ease;
+}
+
+.tile::before,
+.band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(244, 166, 58, 0.16), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.tile:hover::before,
+.band:hover::before {
+  opacity: 1;
+}
+
+.tile > *,
+.band > * {
+  position: relative;
+}
+
+[data-parallax] img {
+  transform: translateY(var(--shift, 0)) scale(1.08);
+}
+
+/* Page-to-page transition: the old page dims, the new one lights up. */
+::view-transition-old(root) {
+  animation: 0.25s ease both page-dim;
+}
+
+::view-transition-new(root) {
+  animation: 0.45s ease both page-light;
+}
+
+@keyframes page-dim {
+  to { opacity: 0; filter: brightness(0.4); }
+}
+
+@keyframes page-light {
+  from { opacity: 0; filter: brightness(0.4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+  .scroll-line,
+  .cursor-light {
+    display: none;
+  }
+  [data-parallax] img {
+    transform: none;
+  }
+}
+
+@media (hover: none) {
+  .cursor-light {
+    display: none;
+  }
+}
+
+/* ───────────── Pinned scenes ─────────────
+   A scene is a tall block whose inner panel sticks to the screen while the visitor scrolls through it.
+   The script writes the position as --p (0 to 1) and the current step as data-step. */
+/* Scenes are night rooms: they stay dark whatever the theme, so the light in them is visible. */
+.scene,
+.flame-stage {
+  --night: #0b0e14;
+  --graphite: #161a22;
+  --line: #3a4150;
+  --text: #eceef2;
+  --muted: #98a0ad;
+  --flame: #f4a63a;
+  --ice: #9dbbf5;
+  color: var(--text);
+}
+
+.scene {
+  position: relative;
+  margin-top: 72px;
+  --p: 0;
+}
+
+.scene-pin {
+  position: relative;
+  overflow: hidden;
+  background: #0b0e14;
+  display: flex;
+  align-items: center;
+  min-height: 560px;
+  padding-block: 72px;
+}
+
+.scene-bg,
+.scene-bg img,
+.scene-bg > span {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.scene-bg img {
+  object-fit: cover;
+}
+
+.scene-shade {
+  /* Dark only behind the text, so the luminaire on the right keeps its full brightness. */
+  background: linear-gradient(90deg, rgb(11 14 20 / 0.92) 0%, rgb(11 14 20 / 0.6) 30%, rgb(11 14 20 / 0) 58%);
+}
+
+.scene-body {
+  position: relative;
+  display: grid;
+  gap: 24px;
+  width: 100%;
+}
+
+.scene-text {
+  display: grid;
+  gap: 12px;
+  max-width: 30em;
+}
+
+.scene-text p,
+.scene-note {
+  color: #c9ced7;
+}
+
+.scene-num {
+  font: 300 clamp(56px, 10vw, 128px) / 1 var(--display);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Small marks that show how far the scene has gone. */
+.scene-ticks {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.scene-ticks li {
+  width: 36px;
+  height: 3px;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 0.22);
+  transition: background 0.3s ease;
+}
+
+.scene[data-step='0'] .scene-ticks li:nth-child(-n + 1),
+.scene[data-step='1'] .scene-ticks li:nth-child(-n + 2),
+.scene[data-step='2'] .scene-ticks li:nth-child(-n + 3),
+.scene[data-step='3'] .scene-ticks li:nth-child(-n + 4) {
+  background: #fff;
+}
+
+html.js .scene {
+  height: var(--scene-h, 260vh);
+}
+
+/* The pinned panel sits below the sticky header; the script measures the header and writes --header-h. */
+html.js .scene-pin {
+  position: sticky;
+  top: var(--header-h, 0px);
+  height: calc(100vh - var(--header-h, 0px));
+  height: calc(100svh - var(--header-h, 0px));
+  min-height: 0;
+  padding-block: 28px;
+}
+
+/* Steps share one place on the screen; only the current one is shown. */
+html.js .scene .stack {
+  display: grid;
+}
+
+html.js .scene .stack > * {
+  grid-area: 1 / 1;
+}
+
+html.js .scene [data-at] {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+  transition: opacity 0.45s ease, transform 0.45s ease, visibility 0s 0.45s;
+}
+
+html.js .scene[data-step='0'] [data-at='0'],
+html.js .scene[data-step='1'] [data-at='1'],
+html.js .scene[data-step='2'] [data-at='2'],
+html.js .scene[data-step='3'] [data-at='3'] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.45s ease, transform 0.45s ease, visibility 0s;
+}
+
+/* Falling rain for the protection scene. */
+.rain {
+  overflow: hidden;
+  opacity: calc(0.12 + var(--p) * 0.88);
+}
+
+.rain::before,
+.rain::after {
+  content: '';
+  position: absolute;
+  inset: -30% -15%;
+  transform: rotate(11deg);
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27110%27%20height%3D%27200%27%3E%3Cg%20stroke%3D%27white%27%20stroke-linecap%3D%27round%27%20fill%3D%27none%27%3E%3Cpath%20d%3D%27M12%208v38%27%20stroke-opacity%3D%27.5%27%20stroke-width%3D%271.3%27/%3E%3Cpath%20d%3D%27M58%2074v48%27%20stroke-opacity%3D%27.35%27/%3E%3Cpath%20d%3D%27M92%2022v28%27%20stroke-opacity%3D%27.42%27/%3E%3Cpath%20d%3D%27M34%20128v42%27%20stroke-opacity%3D%27.3%27/%3E%3Cpath%20d%3D%27M80%20150v32%27%20stroke-opacity%3D%27.46%27%20stroke-width%3D%271.2%27/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 110px 200px;
+  animation: rain 0.55s linear infinite;
+}
+
+.rain::after {
+  background-size: 170px 310px;
+  animation-duration: 0.8s;
+  opacity: 0.6;
+}
+
+@keyframes rain {
+  to { background-position: 0 200px; }
+}
+
+.rain::after {
+  animation-name: rain-far;
+}
+
+@keyframes rain-far {
+  to { background-position: 0 310px; }
+}
+
+/* Large links that light up as they pass the middle of the screen. */
+.lightup {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.lightup a {
+  display: inline-block;
+  font: 400 clamp(30px, 6vw, 68px) / 1.16 var(--display);
+  letter-spacing: -0.02em;
+  color: var(--text);
+  text-decoration: none;
+  opacity: calc(0.2 + var(--lit, 1) * 0.8);
+  text-shadow: 0 0 calc(var(--lit, 0) * 34px) rgb(255 236 200 / calc(var(--lit, 0) * 0.55));
+  transition: opacity 0.2s ease;
+}
+
+.lightup a:hover,
+.lightup a:focus-visible {
+  opacity: 1;
+  text-shadow: 0 0 34px rgb(255 236 200 / 0.6);
+}
+
+/* A request button that stays within reach after the first screen. */
+.float-cta {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right, 0px));
+  bottom: max(18px, env(safe-area-inset-bottom, 0px));
+  z-index: 25;
+  box-shadow: 0 10px 40px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.08);
+  opacity: 0;
+  transform: translateY(18px);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+html.scrolled .float-cta {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+html:not(.js) .float-cta {
+  display: none;
+}
+
+/* One request button is always within reach: in the header on wide screens, floating on phones. */
+@media (min-width: 621px) {
+  .float-cta {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  /* On a phone the text sits over the whole photo, so the shade is even but light enough to see the colour change. */
+  .scene-shade {
+    background: linear-gradient(180deg, rgb(11 14 20 / 0.5) 0%, rgb(11 14 20 / 0.72) 100%);
+  }
+}
+
+@media (max-width: 620px) {
+  /* The floating button already offers the price request on phones. */
+  .scene .btn.ghost {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js .scene {
+    height: auto;
+  }
+  html.js .scene-pin {
+    position: relative;
+    height: auto;
+    min-height: 560px;
+  }
+  html.js .scene .stack > * {
+    grid-area: auto;
+  }
+  html.js .scene [data-at] {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  .scene-ticks {
+    display: none;
+  }
+  .rain::before,
+  .rain::after {
+    animation: none;
+  }
+  .lightup a {
+    opacity: 1;
+    text-shadow: none;
+  }
+  html.scrolled .float-cta,
+  .float-cta {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    transition: none;
+  }
+}
+
+/* ───────────── Intro ─────────────
+   Shown only on a fresh visit to the home page: the candle lights the name, then the name flies into the header. */
+.intro {
+  display: none;
+}
+
+html.intro-on {
+  overflow: hidden;
+}
+
+html.intro-on .intro {
+  display: flex;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+}
+
+.intro::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(110% 90% at 50% 45%, #161b27 0%, #0b0e14 72%);
+  transition: opacity 0.9s ease;
+}
+
+.intro.leaving {
+  pointer-events: none;
+}
+
+.intro.leaving::before {
+  opacity: 0;
+}
+
+.intro-logo {
+  position: relative;
+  transform-origin: 0 0;
+  transition: transform 0.9s cubic-bezier(0.65, 0, 0.2, 1);
+  font-size: clamp(44px, 12vw, 112px);
+}
+
+/* The header logo waits until the intro logo lands on it. */
+html.intro-on .site-header .logo {
+  opacity: 0;
+}
+
+/* ───────────── Light theme details ───────────── */
+:root[data-theme='light'] .cursor-light {
+  display: none;
+}
+
+:root[data-theme='light'] .hero-photo {
+  box-shadow: 0 30px 80px rgb(20 22 27 / 0.2);
+}
+
+:root[data-theme='light'] .lightup a {
+  text-shadow: none;
+}
+
+:root[data-theme='light'] .tile::before,
+:root[data-theme='light'] .band::before {
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgb(201 122 10 / 0.14), transparent 70%);
+}
+
+/* Switching the theme: the new look spreads in a circle from the switch, like light filling a room. */
+html.theme-switching::view-transition-old(root) {
+  animation: none;
+}
+
+html.theme-switching::view-transition-new(root) {
+  animation: theme-reveal 0.75s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+html.theme-switching::view-transition-group(*) {
+  animation-duration: 0s;
+}
+
+@keyframes theme-reveal {
+  from { clip-path: circle(0 at var(--tx, 50%) var(--ty, 0)); }
+  to { clip-path: circle(150vmax at var(--tx, 50%) var(--ty, 0)); }
+}

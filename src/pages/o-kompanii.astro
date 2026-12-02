@@ -1,0 +1,181 @@
+---
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+import FireLogo from '../components/FireLogo.astro';
+import { href, site } from '../data/site';
+
+const story = [
+  { name: 'Свеча', text: 'Тысячи лет открытый огонь был единственным искусственным светом. Одна свеча даёт около 13 люмен.', value: '≈ 0,3 лм/Вт' },
+  { name: 'Лампа накаливания', text: 'В конце XIX века свет стал электрическим: нить в стеклянной колбе.', value: '≈ 15 лм/Вт' },
+  { name: 'Люминесцентная лампа', text: 'С 1930-х годов газовый разряд дал в несколько раз больше света на ватт.', value: '≈ 80 лм/Вт' },
+  { name: 'Светодиод', text: 'Белые светодиоды появились в 1990-х годах и стали основным источником света.', value: '≈ 150 лм/Вт' },
+];
+---
+
+<Base
+  title="О компании Twinlux: от свечи до светодиода"
+  description="Twinlux поставляет светодиодные светильники для бизнеса в Казахстане. Почему в нашем логотипе свеча и как свет прошёл путь от огня до светодиода."
+  crumbs={[{ name: 'О компании', href: '/o-kompanii/' }]}
+>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h1>О компании Twinlux</h1>
+        <p class="lead">
+          {site.name} поставляет светодиодные светильники для офисов, школ, складов и улиц. Мы работаем с компаниями по всему Казахстану, офис находится в Алматы.
+        </p>
+      </div>
+      <div class="flame-stage" data-fire-stage>
+        <div class="flame-word"><FireLogo /></div>
+        <span class="flame-desc" aria-hidden="true">СВЕТОТЕХНИКА</span>
+        <button class="relight" type="button">Зажечь заново</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Почему в логотипе свеча</h2>
+        <p class="muted">
+          Свеча — первый рукотворный источник света. С неё началась история, которая привела к светодиоду, и мы помним об этом начале. Светодиод даёт примерно в 500 раз больше света на ватт, чем свеча.
+        </p>
+      </div>
+      <ol class="timeline">
+        {
+          story.map((step) => (
+            <li>
+              <b>{step.name}</b>
+              <span>{step.text}</span>
+              <strong>{step.value}</strong>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="muted small">Светоотдача указана приблизительно, как типичная для каждого источника света.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Чем мы занимаемся</h2>
+      </div>
+      <ul class="points">
+        <li><b>Светильники для помещений</b>Панели для подвесных потолков, герметичные светильники IP65, аварийные указатели.</li>
+        <li><b>Промышленный и уличный свет</b>Светильники для высоких пролётов, консольные уличные и фасадные светильники.</li>
+        <li><b>Подбор под объект</b>Помогаем выбрать модели по типу помещения и требованиям проекта.</li>
+        <li><b>Поставки по Казахстану</b>Работаем с оптовыми покупателями, монтажными компаниями и проектировщиками.</li>
+      </ul>
+      <p><a href={href('/catalog/')}>Открыть каталог</a></p>
+    </div>
+  </section>
+
+  <Cta />
+</Base>
+
+<script>
+  import { startFire } from '../scripts/fire.js';
+
+  // Runs on the first load and every time this page is opened from another one.
+  document.addEventListener('astro:page-load', () => {
+    const stage = document.querySelector<HTMLElement>('[data-fire-stage]');
+    if (!stage || stage.dataset.started) return;
+    stage.dataset.started = '1';
+    startFire(stage);
+    const relight = () => stage.dispatchEvent(new CustomEvent('logo-play'));
+    stage.querySelector('.relight')?.addEventListener('click', relight);
+    relight();
+  });
+</script>
+
+<style>
+  .flame-stage {
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: radial-gradient(110% 90% at 50% 45%, #161b27 0%, #0b0e14 72%);
+    min-height: 340px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 84px 20px 60px;
+  }
+  .flame-word {
+    font-size: clamp(44px, 11vw, 104px);
+  }
+  .flame-desc {
+    color: var(--muted);
+    font-size: clamp(12px, 2.2vw, 16px);
+    letter-spacing: 0.34em;
+    margin-right: -0.34em;
+  }
+  .relight {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    font: 400 14px/1 var(--body);
+    padding: 8px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .relight:hover {
+    color: var(--text);
+    border-color: var(--muted);
+  }
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .timeline li {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+    padding: 22px;
+    border-left: 1px solid var(--line);
+  }
+  .timeline li:first-child {
+    border-left: 0;
+  }
+  .timeline b {
+    font: 400 17px/1.3 var(--display);
+  }
+  .timeline span {
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .timeline strong {
+    font: 500 17px/1.2 var(--display);
+    color: var(--flame);
+    font-variant-numeric: tabular-nums;
+  }
+  .timeline li:last-child strong {
+    color: var(--ice);
+  }
+  .small {
+    font-size: 14px;
+  }
+  @media (max-width: 860px) {
+    .timeline {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .timeline li:nth-child(3) {
+      border-left: 0;
+    }
+    .timeline li:nth-child(n + 3) {
+      border-top: 1px solid var(--line);
+    }
+  }
+</style>

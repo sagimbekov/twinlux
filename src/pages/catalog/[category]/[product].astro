@@ -1,0 +1,254 @@
+---
+import type { ImageMetadata } from 'astro';
+import Base from '../../../layouts/Base.astro';
+import ProductImage from '../../../components/ProductImage.astro';
+import ProductCard from '../../../components/ProductCard.astro';
+import Cta from '../../../components/Cta.astro';
+import { categoryBySlug, categoryUrl, products, productsIn, productUrl, type Product } from '../../../data/products';
+import { solutions, solutionUrl } from '../../../data/solutions';
+import { formatPrice, href, site, whatsappLink } from '../../../data/site';
+
+export function getStaticPaths() {
+  return products.map((product) => ({
+    params: { category: product.category, product: product.slug },
+    props: { product },
+  }));
+}
+
+interface Props { product: Product }
+const { product } = Astro.props;
+const category = categoryBySlug(product.category);
+const related = solutions.filter((s) => product.solutions.includes(s.slug));
+const siblings = productsIn(product.category).filter((p) => p.slug !== product.slug);
+const more = siblings.length ? siblings : products.filter((p) => p.slug !== product.slug).slice(0, 4);
+const message = `Здравствуйте! Интересует «${product.name}». Подскажите цену и наличие.`;
+const abs = (path: string) => new URL(href(path), Astro.site).href;
+
+const scenes = import.meta.glob<{ default: ImageMetadata }>('../../../assets/scenes/*-4x3.jpg', { eager: true });
+const photo = product.scene ? scenes[`../../../assets/scenes/${product.scene}-4x3.jpg`]?.default : undefined;
+
+const description = `${product.name}: ${product.summary.toLowerCase()}. ${product.description[0]}`.slice(0, 300);
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: product.name,
+    description: product.description.join(' '),
+    image: abs(photo ? photo.src : `/img/products/${product.placeholder}`),
+    category: category.name,
+    brand: { '@type': 'Brand', name: site.name },
+    additionalProperty: product.specs.map(([name, value]) => ({ '@type': 'PropertyValue', name, value })),
+    ...(product.price
+      ? {
+          offers: {
+            '@type': 'Offer',
+            url: abs(productUrl(product)),
+            price: product.price,
+            priceCurrency: 'KZT',
+            seller: { '@id': abs('/#organization') },
+          },
+        }
+      : {}),
+  },
+];
+---
+
+<Base
+  title={`${product.name}: купить оптом в Алматы`}
+  description={description}
+  crumbs={[
+    { name: 'Каталог', href: '/catalog/' },
+    { name: category.short, href: categoryUrl(category) },
+    { name: product.name, href: productUrl(product) },
+  ]}
+  schema={schema}
+  ogImage={photo ? photo.src : '/og-default.jpg'}
+>
+  <section class="section">
+    <div class="wrap product">
+      <div class="media">
+        <div class:list={['cct-frame', { 'has-cct': product.cct }]} data-cct-frame>
+          <ProductImage product={product} sizes="(max-width: 860px) 100vw, 600px" eager />
+        </div>
+        {
+          product.cct && (
+            <div class="cct" role="group" aria-label="Режим цветовой температуры">
+              <button type="button" data-cct="warm" aria-pressed="false">Тёплый</button>
+              <button type="button" data-cct="neutral" aria-pressed="true">Нейтральный</button>
+              <button type="button" data-cct="cool" aria-pressed="false">Холодный</button>
+              <p class="muted">Переключатель показывает характер света. Точные значения смотрите в паспорте изделия.</p>
+            </div>
+          )
+        }
+      </div>
+
+      <div class="summary">
+        <h1>{product.name}</h1>
+        <p class="lead">{product.description[0]}</p>
+        <p class="price">
+          {product.price ? formatPrice(product.price) : 'Цена по запросу'}
+          <small>{product.price ? 'Розничная цена. Оптовую цену пришлём по запросу.' : 'Цена зависит от объёма заказа.'}</small>
+        </p>
+        <div class="actions">
+          <a class="btn" href={whatsappLink(message)} rel="noopener">Запросить цену</a>
+          <a class="btn ghost" href={`tel:${site.phoneHref}`}>{site.phone}</a>
+        </div>
+        <div class="request-row" data-add-scope>
+          <label class="sr" for="qty">Количество, шт.</label>
+          <input id="qty" data-qty type="number" min="1" value="1" inputmode="numeric" />
+          <button class="add" type="button" data-add data-slug={product.slug} data-name={product.name}>Добавить в заявку</button>
+        </div>
+        <table class="specs">
+          <caption class="sr">Характеристики</caption>
+          <tbody>
+            {product.specs.map(([name, value]) => <tr><th scope="row">{name}</th><td>{value}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two-col">
+      <div class="prose">
+        <h2>Описание</h2>
+        {product.description.map((text) => <p>{text}</p>)}
+      </div>
+      <div class="prose">
+        <h2>Где применяют</h2>
+        <ul>
+          {product.uses.map((use) => <li>{use}</li>)}
+        </ul>
+        {
+          related.length > 0 && (
+            <p>
+              Подробнее по объектам:{' '}
+              {related.map((s, i) => (
+                <>
+                  {i > 0 && ', '}
+                  <a href={solutionUrl(s)}>{s.name.toLowerCase()}</a>
+                </>
+              ))}
+              .
+            </p>
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>{siblings.length ? `Ещё в разделе «${category.short}»` : 'Другие товары'}</h2>
+      </div>
+      <div class="grid">
+        {more.map((p) => <ProductCard product={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <Cta message={message} />
+</Base>
+
+<style>
+  .product {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+  }
+  .media,
+  .summary {
+    display: grid;
+    gap: 18px;
+    min-width: 0;
+  }
+  .summary {
+    gap: 22px;
+  }
+  .cct-frame {
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .cct-frame.has-cct::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    /* A plain colour wash. Blend modes hid the picture in some browsers, so none is used. */
+    background: rgb(255 160 50);
+    opacity: 0;
+    transition: opacity 0.35s ease, background 0.35s ease;
+    pointer-events: none;
+  }
+  .cct-frame[data-mode='warm']::after {
+    background: rgb(255 160 50);
+    opacity: 0.2;
+  }
+  .cct-frame[data-mode='cool']::after {
+    background: rgb(80 140 255);
+    opacity: 0.2;
+  }
+  .cct {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .cct button {
+    font: 600 14px/1 var(--body);
+    color: var(--text);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 9px 16px;
+    cursor: pointer;
+  }
+  .cct button[aria-pressed='true'] {
+    background: var(--text);
+    color: var(--night);
+    border-color: var(--text);
+  }
+  .cct p {
+    flex-basis: 100%;
+    font-size: 14px;
+  }
+  .request-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .request-row input {
+    width: 84px;
+    height: 40px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--graphite);
+    color: var(--text);
+    font: 600 16px var(--body);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .two-col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
+  }
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  @media (max-width: 860px) {
+    .product,
+    .two-col {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cct-frame.has-cct::after {
+      transition: none;
+    }
+  }
+</style>

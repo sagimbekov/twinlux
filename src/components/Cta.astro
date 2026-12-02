@@ -1,0 +1,30 @@
+---
+import { site, whatsappLink } from '../data/site';
+
+interface Props {
+  title?: string;
+  text?: string;
+  /** First WhatsApp message, so the manager sees what the request is about. */
+  message?: string;
+}
+const {
+  title = 'Пришлём прайс-лист и подберём светильники под объект',
+  text = 'Напишите, какой у вас объект и сколько нужно светильников. Ответим в рабочее время.',
+  message,
+} = Astro.props;
+---
+
+<section class="section">
+  <div class="wrap">
+    <div class="band">
+      <div>
+        <h2>{title}</h2>
+        <p class="muted">{text}</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href={whatsappLink(message)} rel="noopener">Написать в WhatsApp</a>
+        <a class="btn ghost" href={`tel:${site.phoneHref}`}>{site.phone}</a>
+      </div>
+    </div>
+  </div>
+</section>
