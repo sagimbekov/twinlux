@@ -1,5 +1,30 @@
 /* Twinlux site styles.
    Dark graphite ground so luminaires read as switched on; the flame colour is the only warm accent. */
+/* Kazakh letters for the headings. The heading typeface (Unbounded) has no Ә Ғ Қ Ң Ө Ұ Ү Һ, so these 16 letters
+   are built from its own shapes by scripts/make-kazakh-letters.mjs and stand right after it in --display.
+   A browser loads the file only on a page that has such a letter in a heading. */
+@font-face {
+  font-family: 'Twinlux Display KK';
+  font-weight: 300;
+  font-display: swap;
+  src: url('../assets/fonts/twinlux-display-kk-300.otf') format('opentype');
+  unicode-range: U+0492-0493, U+049A-049B, U+04A2-04A3, U+04AE-04B1, U+04BA-04BB, U+04D8-04D9, U+04E8-04E9;
+}
+@font-face {
+  font-family: 'Twinlux Display KK';
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/twinlux-display-kk-400.otf') format('opentype');
+  unicode-range: U+0492-0493, U+049A-049B, U+04A2-04A3, U+04AE-04B1, U+04BA-04BB, U+04D8-04D9, U+04E8-04E9;
+}
+@font-face {
+  font-family: 'Twinlux Display KK';
+  font-weight: 500;
+  font-display: swap;
+  src: url('../assets/fonts/twinlux-display-kk-500.otf') format('opentype');
+  unicode-range: U+0492-0493, U+049A-049B, U+04A2-04A3, U+04AE-04B1, U+04BA-04BB, U+04D8-04D9, U+04E8-04E9;
+}
+
 :root {
   --night: #0b0e14;
   --graphite: #161a22;
@@ -8,7 +33,7 @@
   --muted: #98a0ad;
   --flame: #f4a63a;
   --ice: #9dbbf5;
-  --display: Unbounded, 'Arial Rounded MT Bold', Arial, sans-serif;
+  --display: Unbounded, 'Twinlux Display KK', 'Arial Rounded MT Bold', Arial, sans-serif;
   --body: 'Golos Text', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   --radius: 12px;
   color-scheme: dark;

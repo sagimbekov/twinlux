@@ -1,0 +1,10 @@
+twinlux-display-kk-*.otf
+
+Sixteen Kazakh letters (Ә Ғ Қ Ң Ө Ұ Ү Һ, capital and small) built from the outlines of the Unbounded typeface
+by scripts/make-kazakh-letters.mjs, because Unbounded itself does not have them.
+
+Unbounded: Copyright 2022 The Unbounded Project Authors (https://github.com/googlefonts/unbounded)
+
+These files are derived from Unbounded and are licensed, like Unbounded, under the
+SIL Open Font License, Version 1.1: https://openfontlicense.org
+The full text of the licence is in node_modules/@fontsource/unbounded/LICENSE.
