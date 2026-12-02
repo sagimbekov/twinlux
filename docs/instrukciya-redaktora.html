@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Twinlux: инструкция для редактора каталога</title>
+<!-- Source of docs/instrukciya-redaktora.pdf. To rebuild the PDF, see the comment at the end of this file. -->
+<link rel="stylesheet" href="../node_modules/@fontsource/unbounded/400.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/unbounded/500.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/golos-text/400.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/golos-text/600.css">
+<style>
+  :root {
+    --paper: #ffffff;
+    --cream: #f5f4ef;
+    --line: #dcd9cf;
+    --text: #14161b;
+    --muted: #5d6470;
+    --flame: #c97a0a;
+    --flame-soft: #fbf1df;
+    --ice: #2c5fc4;
+    --ice-soft: #eaf0fb;
+    --display: Unbounded, 'Arial Rounded MT Bold', Arial, sans-serif;
+    --body: 'Golos Text', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  }
+  @page {
+    size: A4;
+    margin: 17mm 16mm 18mm;
+    @bottom-left { content: 'Twinlux · инструкция для редактора каталога'; font: 8pt 'Golos Text', Arial, sans-serif; color: #5d6470; }
+    @bottom-right { content: counter(page) ' / ' counter(pages); font: 8pt 'Golos Text', Arial, sans-serif; color: #5d6470; }
+  }
+  @page :first { @bottom-left { content: none; } @bottom-right { content: none; } }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; background: var(--paper); color: var(--text); font: 10.4pt/1.5 var(--body); }
+  p { margin: 0 0 2.2mm; }
+  a { color: var(--ice); text-decoration: none; }
+  b, strong { font-weight: 600; }
+  code, .mono { font: 9.4pt/1.4 ui-monospace, 'SF Mono', Menlo, monospace; background: var(--cream); border-radius: 3px; padding: 0.2mm 1.2mm; white-space: nowrap; }
+
+  /* Cover */
+  .cover { height: 262mm; display: flex; flex-direction: column; break-after: page; }
+  .cover img { width: 62mm; }
+  .cover .kicker { margin-top: 46mm; font: 500 9pt/1.3 var(--display); letter-spacing: 0.12em; text-transform: uppercase; color: var(--flame); }
+  .cover h1 { margin: 5mm 0 6mm; font: 500 30pt/1.14 var(--display); letter-spacing: -0.01em; max-width: 150mm; }
+  .cover .lead { font-size: 13pt; line-height: 1.5; color: var(--muted); max-width: 135mm; }
+  .flow { margin-top: 16mm; display: flex; align-items: stretch; gap: 2.5mm; }
+  .flow div { flex: 1; border: 0.3mm solid var(--line); border-radius: 3mm; padding: 3.5mm 3.5mm 4mm; background: var(--cream); font-size: 9.4pt; line-height: 1.38; }
+  .flow div b { display: block; font: 500 8.6pt/1.3 var(--display); margin-bottom: 1.4mm; }
+  .flow div.on { background: var(--flame-soft); border-color: #ecd3a4; }
+  .flow span { align-self: center; color: var(--flame); font-size: 13pt; }
+  .cover .toc { margin-top: auto; border-top: 0.3mm solid var(--line); padding-top: 5mm; display: grid; grid-template-columns: 1fr 1fr; gap: 1.6mm 10mm; font-size: 9.8pt; }
+  .cover .toc span { color: var(--flame); font: 500 8.6pt var(--display); display: inline-block; width: 8mm; }
+
+  /* Sections */
+  h2 { font: 500 16pt/1.2 var(--display); margin: 0 0 1.5mm; letter-spacing: -0.005em; break-after: avoid; break-inside: avoid; }
+  h2 small { display: block; font: 500 8pt/1.3 var(--display); letter-spacing: 0.12em; text-transform: uppercase; color: var(--flame); margin-bottom: 1.6mm; }
+  .intro { color: var(--muted); margin-bottom: 4mm; max-width: 160mm; }
+  section { margin-bottom: 7mm; }
+  section.page { break-before: page; }
+  h3 { font: 600 11pt/1.3 var(--body); margin: 5mm 0 1.6mm; break-after: avoid; }
+
+  /* Numbered steps */
+  .step { display: grid; grid-template-columns: 11mm 1fr; gap: 0 4mm; padding: 3.1mm 0; border-top: 0.3mm solid var(--line); break-inside: avoid; }
+  .step:last-of-type { border-bottom: 0.3mm solid var(--line); }
+  .step .n { width: 10mm; height: 10mm; border-radius: 50%; background: var(--text); color: #fff; font: 500 10pt/10mm var(--display); text-align: center; }
+  .step h3 { margin: 1.6mm 0 1.2mm; font: 500 11pt/1.3 var(--display); }
+  .step .who { display: inline-block; margin-left: 2mm; font: 600 7.6pt/1 var(--body); letter-spacing: 0.06em; text-transform: uppercase; color: var(--flame); border: 0.3mm solid #ecd3a4; background: var(--flame-soft); border-radius: 10mm; padding: 1.1mm 2.2mm; vertical-align: 0.5mm; }
+  .step .who.owner { color: var(--ice); background: var(--ice-soft); border-color: #c5d5f3; }
+  ol, ul { margin: 0 0 2mm; padding-left: 5mm; }
+  li { margin-bottom: 0.7mm; }
+  li::marker { color: var(--flame); font-weight: 600; }
+
+  /* Boxes */
+  .box { border-radius: 3mm; padding: 3.6mm 4.5mm; margin: 3mm 0; background: var(--cream); break-inside: avoid; }
+  .box.warn { background: var(--flame-soft); }
+  .box.info { background: var(--ice-soft); }
+  .box b:first-child { display: block; margin-bottom: 0.8mm; }
+  .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+
+  /* Checklist */
+  .need { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4mm; }
+  .need div { border: 0.3mm solid var(--line); border-radius: 3mm; padding: 2.6mm 4mm 2.8mm 11mm; position: relative; break-inside: avoid; font-size: 9.8pt; line-height: 1.42; }
+  .need div::before { content: ''; position: absolute; left: 4mm; top: 3.3mm; width: 3.6mm; height: 3.6mm; border: 0.4mm solid var(--flame); border-radius: 1mm; }
+  .need b { display: block; font-size: 10.4pt; }
+  .need span { color: var(--muted); }
+
+  /* Message bubbles */
+  .say { display: inline-block; background: var(--ice-soft); border-radius: 3.2mm 3.2mm 3.2mm 0.8mm; padding: 1.7mm 3.2mm; margin: 0.6mm 0; font-size: 9.8pt; line-height: 1.4; }
+  .reply { display: inline-block; background: var(--cream); border-radius: 3.2mm 3.2mm 0.8mm 3.2mm; padding: 1.7mm 3.2mm; margin: 0.6mm 0; font-size: 9.8pt; line-height: 1.4; }
+  .chat { display: flex; flex-direction: column; gap: 1.6mm; margin: 2.5mm 0; break-inside: avoid; }
+  .chat .say { align-self: flex-end; max-width: 82%; border-radius: 3.2mm 3.2mm 0.8mm 3.2mm; }
+  .chat .reply { align-self: flex-start; max-width: 82%; border-radius: 3.2mm 3.2mm 3.2mm 0.8mm; }
+  .chat small { color: var(--muted); font-size: 7.8pt; letter-spacing: 0.05em; text-transform: uppercase; }
+  .chat small.me { align-self: flex-end; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 3mm; font-size: 9.8pt; line-height: 1.42; }
+  th { text-align: left; font: 600 8pt/1.3 var(--body); letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); padding: 0 3mm 1.8mm 0; border-bottom: 0.4mm solid var(--text); }
+  td { padding: 1.7mm 3mm 1.7mm 0; border-bottom: 0.3mm solid var(--line); vertical-align: top; }
+  tr { break-inside: avoid; }
+  table.noend tr:last-child td { border-bottom: 0; }
+  td .say { margin: 0; }
+  td:first-child { width: 31%; font-weight: 600; }
+  table.wide td:first-child { width: 24%; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 9mm; }
+  .sections { columns: 3; column-gap: 5mm; padding: 0; list-style: none; font-size: 8.9pt; }
+  .sections li { break-inside: avoid; padding: 1.3mm 0; border-bottom: 0.3mm solid var(--line); margin: 0; }
+  .muted { color: var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- ───────────── Cover ───────────── -->
+<div class="cover">
+  <img src="../design/logo/twinlux-horizontal-light.svg" alt="Twinlux">
+  <div class="kicker">Инструкция для редактора</div>
+  <h1>Как вести каталог на сайте Twinlux</h1>
+  <p class="lead">Товары на сайте меняются обычными сообщениями в&nbsp;приложении Claude. Знать, как устроены сайты, не нужно. Здесь по шагам: что завести, как получить доступ и что писать.</p>
+
+  <div class="flow">
+    <div><b>1. Вы пишете</b>«Добавь товар…», «Скрой…», «Поменяй фото…»</div><span>→</span>
+    <div><b>2. Claude меняет черновик</b>Черновик — копия сайта для проверки</div><span>→</span>
+    <div><b>3. Вы смотрите</b>Открываете ссылку, проверяете товар</div><span>→</span>
+    <div class="on"><b>4. «Публикуй»</b>Изменение появляется на twinlux.kz</div>
+  </div>
+
+  <div class="toc">
+    <div><span>А</span>Что понадобится</div>
+    <div><span>Г</span>Проверка, публикация, отмена</div>
+    <div><span>Б</span>Настройка: пять шагов, один раз</div>
+    <div><span>Д</span>Если что-то пошло не так</div>
+    <div><span>В</span>Работа с каталогом: что писать</div>
+    <div><span>Е</span>Памятка владельцу проекта</div>
+  </div>
+</div>
+
+<!-- ───────────── А. What you need ───────────── -->
+<section>
+  <h2><small>Часть А</small>Что понадобится</h2>
+  <p class="intro">Шесть вещей. Первые две у вас уже есть, остальные заводятся один раз по шагам из части Б.</p>
+  <div class="need">
+    <div><b>Телефон или компьютер с интернетом</b><span>Подойдёт любой: iPhone, Android, ноутбук.</span></div>
+    <div><b>Электронная почта</b><span>На неё придут письма с подтверждением и приглашение в проект.</span></div>
+    <div><b>Аккаунт GitHub</b><span>Бесплатно. GitHub — это сервис, где хранится сайт Twinlux и вся история его изменений.</span></div>
+    <div><b>Доступ к проекту twinlux</b><span>Его даёт владелец проекта. Без него Claude сможет читать сайт, но не сможет его менять.</span></div>
+    <div><b>Аккаунт Claude с подпиской Pro или выше</b><span>Подписка платная. На бесплатном тарифе раздела Code нет.</span></div>
+    <div><b>Приложение Claude</b><span>Из App Store или Google Play. На компьютере вместо приложения открывается сайт claude.ai/code.</span></div>
+  </div>
+  <div class="box warn">
+    <b>Пароли остаются у вас</b>
+    <p>Пароли от GitHub и Claude никому не передавайте и не пишите в чат, в том числе самому Claude. Для входа они ему не нужны: доступ выдаётся кнопкой, а не паролем.</p>
+  </div>
+</section>
+
+<!-- ───────────── Б. Setup ───────────── -->
+<section>
+  <h2><small>Часть Б</small>Настройка: пять шагов, один раз</h2>
+  <p class="intro">Займёт 15–20 минут. Шаги 1, 3 и 4 удобнее делать в браузере на компьютере, но с телефона тоже получится.</p>
+
+  <div class="step">
+    <div class="n">1</div>
+    <div>
+      <h3>Создайте аккаунт GitHub</h3>
+      <ol>
+        <li>Откройте <b>github.com</b> и нажмите <b>Sign up</b>.</li>
+        <li>Введите почту, придумайте пароль и имя пользователя (username) латиницей, например <span class="mono">aigerim-twinlux</span>.</li>
+        <li>Введите код из письма, которое придёт на почту.</li>
+        <li>Отправьте своё имя пользователя владельцу проекта.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="n">2</div>
+    <div>
+      <h3>Примите приглашение в проект</h3>
+      <p>Владелец добавит вас в проект по имени пользователя (как — в части Е). После этого:</p>
+      <ol>
+        <li>На почту придёт письмо от GitHub с приглашением в <b>sagimbekov/twinlux</b>. Нажмите в нём <b>View invitation</b>.</li>
+        <li>На открывшейся странице нажмите <b>Accept invitation</b>.</li>
+      </ol>
+      <p class="muted">Письма нет? Войдите в GitHub и откройте адрес github.com/sagimbekov/twinlux/invitations. Приглашение действует 7 дней.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="n">3</div>
+    <div>
+      <h3>Заведите аккаунт Claude и подписку</h3>
+      <ol>
+        <li>Откройте <b>claude.ai</b> и зарегистрируйтесь по своей почте.</li>
+        <li>Оформите подписку <b>Pro</b> (или выше) в настройках аккаунта.</li>
+      </ol>
+      <p class="muted">Если компания уже платит за Claude для команды, попросите добавить вас туда вместо личной подписки.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="n">4</div>
+    <div>
+      <h3>Подключите GitHub к Claude</h3>
+      <ol>
+        <li>Откройте в браузере <b>claude.ai/code</b> и войдите в аккаунт Claude.</li>
+        <li>Claude предложит подключить GitHub. Нажмите на это предложение: откроется страница GitHub.</li>
+        <li>Войдите в GitHub, если он попросит, и подтвердите доступ зелёной кнопкой. Вас вернёт обратно в Claude.</li>
+        <li>Если после этого Claude предложит установить «Claude GitHub App», нажмите <b>Skip</b>: в проект twinlux его ставит владелец.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="n">5</div>
+    <div>
+      <h3>Откройте проект и проверьте связь</h3>
+      <ol>
+        <li>Установите приложение <b>Claude</b> на телефон и войдите в тот же аккаунт.</li>
+        <li>Откройте раздел <b>Code</b>.</li>
+        <li>Под полем для сообщения нажмите на выбор проекта и выберите <b>sagimbekov/twinlux</b>.</li>
+        <li>Напишите проверочный вопрос: <span class="say">Сколько товаров в разделе «Светодиодные прожекторы»?</span></li>
+      </ol>
+      <p>Claude ответил по-русски и назвал число — всё настроено, можно работать. Этот вопрос на сайте ничего не меняет.</p>
+      <p class="muted">Рядом с полем есть выбор режима. Режим <b>Plan</b> не выбирайте: в нём Claude только составляет план и ничего не меняет.</p>
+    </div>
+  </div>
+
+  <div class="box info" style="margin-top:4mm">
+    <b>Проекта twinlux нет в списке или Claude пишет, что не может сохранить изменения</b>
+    <p>Проверьте, что приняли приглашение (шаг 2) и что к Claude подключён тот же аккаунт GitHub. Если всё так, напишите владельцу проекта: ему нужно выполнить шаг 2 из части Е.</p>
+  </div>
+</section>
+
+
+<!-- ───────────── В. Catalog work ───────────── -->
+<section class="page">
+  <h2><small>Часть В</small>Работа с каталогом: что писать</h2>
+  <p class="intro">Пишите как человеку, по-русски, одно действие за раз. После каждого изменения Claude отвечает, что он сделал, и присылает ссылку на черновик.</p>
+
+  <table>
+    <tr><th>Что нужно</th><th>Что написать Claude</th></tr>
+    <tr><td>Добавить товар</td><td><span class="say">Добавь товар: светодиодная панель 600×600 40W 4000K, код 001-05-40400, раздел «Светодиодные панели»</span></td></tr>
+    <tr><td>Дополнить характеристики</td><td><span class="say">У панели 595×1195 84W добавь: световой поток 8400 лм, гарантия 3 года</span></td></tr>
+    <tr><td>Переименовать</td><td><span class="say">Переименуй FORMA ROUND 30W в «Светильник LED FORMA ROUND 30W 4000K белый»</span></td></tr>
+    <tr><td>Поменять описание</td><td><span class="say">Перепиши описание Skybay 150W: …ваш текст…</span></td></tr>
+    <tr><td>Убрать товар с сайта и вернуть</td><td><span class="say">Скрой с сайта прожектор FLASH 100W</span> <span class="say">Верни на сайт прожектор FLASH 100W</span><br><span class="muted">Скрытый товар не удаляется, его всегда можно вернуть.</span></td></tr>
+    <tr><td>Поменять или добавить фото</td><td>Прикрепите фото к сообщению: <span class="say">Это фото для светильника NOVA 18W</span></td></tr>
+    <tr><td>Поправить перевод названия</td><td><span class="say">На казахском назови прожектор FLASH 100W так: …</span></td></tr>
+  </table>
+
+  <h3>Что подготовить, чтобы добавить товар</h3>
+  <table class="wide">
+    <tr><th>Что</th><th>Пояснение</th></tr>
+    <tr><td>Название</td><td>Как в прайсе: тип, модель, мощность, цветовая температура, защита, размер. Например: «Светильник LED FORTIS ROUND WHITE 30W 4000K IP65». Мощность (W), температуру (K), защиту (IP) и размер сайт сам вынесет из названия в характеристики.</td></tr>
+    <tr><td>Код товара</td><td>Как в прайсе, например <span class="mono">001-05-40400</span>. Если кода нет, скажите об этом: Claude предложит временный.</td></tr>
+    <tr><td>Раздел каталога</td><td>Один из пятнадцати, список на следующей странице. Не знаете, какой — Claude спросит.</td></tr>
+    <tr><td>Единица</td><td>Обычно «шт».</td></tr>
+    <tr><td>Характеристики <span class="muted">(если есть)</span></td><td>Световой поток, гарантия, материал корпуса и так далее. Только настоящие данные от производителя.</td></tr>
+    <tr><td>Фото <span class="muted">(если есть)</span></td><td>JPEG или PNG, товар целиком, светлый ровный фон. Без фото на сайте будет надпись «Фото готовится».</td></tr>
+  </table>
+</section>
+
+<section class="page">
+  <h2 style="margin-bottom:3mm"><small>Часть В, продолжение</small>Разделы каталога</h2>
+  <ul class="sections">
+    <li>Светодиодные панели</li>
+    <li>Блоки аварийного питания (БАП)</li>
+    <li>Алюминиевые LED-светильники</li>
+    <li>Интерьерные LED-светильники</li>
+    <li>Магнитные и линейные светильники</li>
+    <li>Герметичные светильники</li>
+    <li>Аварийные светильники</li>
+    <li>Фасадные светильники</li>
+    <li>Светодиодные прожекторы</li>
+    <li>Промышленные светильники</li>
+    <li>Уличные светильники</li>
+    <li>Клеммы и соединительные зажимы</li>
+    <li>Розетки и выключатели</li>
+    <li>Напольные и настольные лючки</li>
+    <li>Автоматические выключатели и УЗО</li>
+  </ul>
+
+  <h3>Пример разговора <span class="muted" style="font-weight:400">(товар и код условные)</span></h3>
+  <div class="chat">
+    <small class="me">Вы</small>
+    <span class="say">Добавь товар: Прожектор LED FLASH 200W 6500K IP65, код 000-00-00000, раздел «Светодиодные прожекторы». Световой поток 20 000 лм.</span>
+    <small>Claude</small>
+    <span class="reply">Добавил прожектор FLASH 200W в «Светодиодные прожекторы». На казахском он называется «…», на английском «LED floodlight FLASH 200W 6500K IP65». Вместо цены на сайте кнопка «Узнать цену». Черновик обновится через две минуты: sagimbekov.github.io/twinlux</span>
+    <small class="me">Вы</small>
+    <span class="say">Публикуй</span>
+    <small>Claude</small>
+    <span class="reply">Опубликовал. На twinlux.kz появится через несколько минут.</span>
+  </div>
+
+  <div class="cols">
+    <div class="box">
+      <b>Три языка</b>
+      <p>Сайт есть на русском, казахском и английском. Вы пишете по-русски, Claude сам делает два других языка и показывает вам перевод. Не нравится перевод — пришлите свой: «На казахском напиши так: …».</p>
+    </div>
+    <div class="box warn">
+      <b>Чего Claude не сделает</b>
+      <ul>
+        <li>Не поставит цены: на сайте вместо них «Узнать цену».</li>
+        <li>Не придумает характеристики, сертификаты, гарантию.</li>
+        <li>Не опубликует без слова «публикуй».</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Про фото</h3>
+  <ul>
+    <li>Товар целиком в кадре, фон светлый и ровный, без рук и упаковки.</li>
+    <li>Формат JPEG или PNG. Формат HEIC (обычный для iPhone) не подходит: отправьте фото как JPEG или сделайте снимок экрана.</li>
+    <li>Claude ответил, что не получил фото как файл? Откройте <b>github.com/sagimbekov/twinlux</b>, папку <span class="mono">incoming</span>, нажмите <b>Add file → Upload files</b>, выберите фото, затем <b>Commit changes</b>. И напишите: <span class="say">Фото в папке incoming, это для светильника NOVA 18W</span></li>
+  </ul>
+</section>
+
+<!-- ───────────── Г. Check, publish, undo ───────────── -->
+<section class="page">
+  <h2><small>Часть Г</small>Проверка, публикация, отмена</h2>
+  <p class="intro">У сайта два адреса. Всё, что вы просите, сначала попадает в черновик. Покупатели видят изменение только после слова «публикуй».</p>
+
+  <table class="wide noend">
+    <tr><th></th><th>Адрес</th><th>Когда обновляется</th></tr>
+    <tr><td>Черновик</td><td>sagimbekov.github.io/twinlux</td><td>Через две-три минуты после каждого изменения. Покупатели и поисковики его не видят.</td></tr>
+    <tr><td>Настоящий сайт</td><td>twinlux.kz</td><td>Только после слова «публикуй», через несколько минут.</td></tr>
+  </table>
+
+  <div class="step">
+    <div class="n">1</div>
+    <div>
+      <h3>Проверьте черновик</h3>
+      <p>Откройте ссылку из ответа Claude, подождите две-три минуты и обновите страницу. Найдите товар в каталоге и посмотрите: название, раздел, характеристики, фото. Переключите язык в шапке сайта (РУС · ҚАЗ · ENG) и посмотрите казахскую и английскую версии.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="n">2</div>
+    <div>
+      <h3>Поправьте, если нужно</h3>
+      <p>Напишите, что не так: <span class="say">Мощность не 40W, а 36W</span> Правок может быть сколько угодно, на настоящий сайт они не попадают.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="n">3</div>
+    <div>
+      <h3>Опубликуйте</h3>
+      <p>Когда всё верно, напишите <span class="say">Публикуй</span> Публикуется весь черновик целиком, со всеми накопленными изменениями. Через несколько минут проверьте товар на twinlux.kz.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="n">4</div>
+    <div>
+      <h3>Отмена</h3>
+      <p>Чтобы отменить последнее изменение, напишите <span class="say">Верни как было</span> Если изменение уже было опубликовано, Claude спросит, вернуть ли его и на настоящем сайте.</p>
+    </div>
+  </div>
+  <div class="box warn">
+    <b>Не оставляйте изменения неопубликованными</b>
+    <p>Каждый новый разговор с Claude начинается с последней опубликованной версии сайта. Если в старом разговоре остались изменения без слова «публикуй», в новом их не будет. Доведите дело до «публикуй» или «верни как было» и только потом начинайте новый разговор. Проще всего вести все правки в одном разговоре.</p>
+  </div>
+</section>
+
+<!-- ───────────── Д. Troubleshooting ───────────── -->
+<section class="page">
+  <h2><small>Часть Д</small>Если что-то пошло не так</h2>
+  <table>
+    <tr><th>Что случилось</th><th>Что делать</th></tr>
+    <tr><td>Черновик не изменился</td><td>Подождите три минуты и обновите страницу. На телефоне потяните страницу вниз или откройте её в новой вкладке.</td></tr>
+    <tr><td>Claude понял не так</td><td>Напишите «Верни как было» и опишите задачу иначе, одним действием за раз.</td></tr>
+    <tr><td>Название товара на казахском или английском осталось русским</td><td>Напишите: «На казахском и английском назови этот товар так: …».</td></tr>
+    <tr><td>На twinlux.kz ошибка после публикации</td><td>Напишите «Верни как было», затем «Публикуй».</td></tr>
+    <tr><td>Проекта twinlux нет в списке</td><td>Проверьте шаги 2 и 4 из части Б. Не помогло — напишите владельцу проекта.</td></tr>
+    <tr><td>Claude пишет, что не смог сохранить или опубликовать</td><td>Перешлите его ответ владельцу проекта. Сайт при этом не ломается: на нём остаётся прежняя версия.</td></tr>
+    <tr><td>Claude пишет про лимит</td><td>У подписки есть предел сообщений за несколько часов. Подождите до времени, указанного в сообщении, и продолжайте.</td></tr>
+    <tr><td>Не могу найти старый разговор</td><td>Все разговоры лежат списком в разделе Code. Откройте нужный и просто напишите в него: он продолжится.</td></tr>
+    <tr><td>Нужно больше, чем товары</td><td>Новый прайс-лист целиком, новый дизайн, новые страницы — это задача для владельца проекта.</td></tr>
+  </table>
+</section>
+
+<!-- ───────────── Е. Owner ───────────── -->
+<section class="page">
+  <h2><small>Часть Е</small>Памятка владельцу проекта</h2>
+  <p class="intro">Эту страницу выполняет владелец проекта sagimbekov/twinlux, один раз на каждого нового редактора.</p>
+
+  <div class="step">
+    <div class="n">1</div>
+    <div>
+      <h3>Добавьте редактора в проект</h3>
+      <ol>
+        <li>Откройте <b>github.com/sagimbekov/twinlux</b> → <b>Settings</b> → <b>Collaborators</b>.</li>
+        <li>Нажмите <b>Add people</b>, введите имя пользователя редактора, выберите его и подтвердите.</li>
+        <li>Редактор получит письмо и должен принять приглашение в течение 7 дней.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="n">2</div>
+    <div>
+      <h3>Установите Claude GitHub App на проект</h3>
+      <ol>
+        <li>Откройте <b>github.com/apps/claude/installations/new</b> под своим аккаунтом.</li>
+        <li>Выберите аккаунт <b>sagimbekov</b>, затем <b>Only select repositories</b> → <b>twinlux</b> → <b>Install</b>.</li>
+      </ol>
+      <p class="muted">Проект открытый, поэтому читать его Claude может и без этого. С приложением надёжнее работает сохранение изменений из разговоров редактора. Проверить, что оно стоит: github.com/settings/installations.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="n">3</div>
+    <div>
+      <h3>Проведите с редактором пробный круг</h3>
+      <ol>
+        <li>Редактор пишет Claude: <span class="say">Скрой с сайта прожектор FLASH 100W</span></li>
+        <li>Через три минуты товар пропал из черновика sagimbekov.github.io/twinlux.</li>
+        <li>Редактор пишет: <span class="say">Верни как было</span> Товар снова в черновике.</li>
+      </ol>
+      <p>Если оба раза черновик обновился, цепочка работает. Слово «публикуй» в пробном круге не нужно.</p>
+    </div>
+  </div>
+
+  <h3>Что уже настроено</h3>
+  <ul>
+    <li>Черновик собирается сам после каждого сохранения, в том числе из разговоров редактора с Claude.</li>
+    <li>Публикация на twinlux.kz работает: доступ к хостингу добавлен, первая публикация прошла.</li>
+    <li>Правила для Claude (нет цен, три языка, публикация только по слову «публикуй») лежат в файле <span class="mono">CLAUDE.md</span> в проекте и действуют для каждого редактора.</li>
+  </ul>
+
+  <div class="cols">
+    <div class="box warn">
+      <b>Доступ — это право публиковать</b>
+      <p>Редактор с доступом может одним словом выложить изменения на twinlux.kz. Давайте доступ только тем, кому доверяете сайт. Забрать доступ: Settings → Collaborators → Remove.</p>
+    </div>
+    <div class="box">
+      <b>Что остаётся за владельцем</b>
+      <p>Обновление каталога из нового прайс-листа Excel, новый дизайн и новые блоки, домен и хостинг, выдача и отзыв доступа.</p>
+    </div>
+  </div>
+</section>
+
+
+</body>
+</html>
+<!--
+Rebuild the PDF from the project folder:
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --no-pdf-header-footer \
+  --print-to-pdf=docs/instrukciya-redaktora.pdf docs/instrukciya-redaktora.html
+-->
