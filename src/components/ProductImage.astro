@@ -7,6 +7,7 @@ import { Image, getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import type { Product } from '../data/products';
 import pictures from '../data/pictures.json';
+import { ui } from '../i18n';
 
 interface Props {
   product: Product;
@@ -38,7 +39,7 @@ const backdrop = photo && isPhotograph ? (await getImage({ src: photo, width: 64
         fetchpriority={eager ? 'high' : undefined}
       />
     ) : (
-      <span class="no-photo">Фото готовится</span>
+      <span class="no-photo">{ui(product.lang).common.photoSoon}</span>
     )
   }
 </div>

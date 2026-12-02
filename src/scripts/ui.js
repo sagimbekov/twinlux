@@ -4,7 +4,23 @@
 
 const root = document.documentElement;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const number = (value) => new Intl.NumberFormat('ru-RU').format(Math.round(value)).replace(/ /g, ' ');
+
+// Words in the language of the page. Base.astro writes them into the page from the `js` part of src/i18n/ui.*.ts;
+// they are read again after each in-site navigation, because the next page may be in another language.
+let T = {};
+function readTexts() {
+  try {
+    T = JSON.parse(document.getElementById('ui-texts')?.textContent || '{}');
+  } catch {
+    T = {};
+  }
+}
+readTexts();
+const fill = (text, values) => String(text ?? '').replace(/\{(\w+)\}/g, (match, key) => (key in values ? String(values[key]) : match));
+const number = (value, digits = 0) =>
+  new Intl.NumberFormat(T.locale || 'ru-RU', { maximumFractionDigits: digits })
+    .format(digits ? value : Math.round(value))
+    .replace(/[\u00a0\u202f]/g, ' ');
 const WHATSAPP = '77056082500';
 const whatsapp = (text) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
 
@@ -14,7 +30,7 @@ function syncSwitch() {
   const light = root.dataset.theme === 'light';
   document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
     button.setAttribute('aria-pressed', String(light));
-    button.setAttribute('aria-label', light ? 'Выключить свет: тёмная тема' : 'Включить свет: светлая тема');
+    button.setAttribute('aria-label', light ? T.themeOff : T.themeOn);
   });
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', light ? '#f5f4ef' : '#0b0e14');
@@ -61,11 +77,12 @@ function writeList(items) {
   renderList();
 }
 
-function addToList(slug, name, qty) {
+function addToList(slug, name, qty, code) {
   const items = readList();
   const found = items.find((item) => item.slug === slug);
   if (found) found.qty += qty;
-  else items.push({ slug, name, qty });
+  // The name is kept in the language it was added in; the code tells the manager which product it is.
+  else items.push({ slug, name, qty, code });
   writeList(items);
 }
 
@@ -88,14 +105,14 @@ function renderList() {
       controls.className = 'qty';
       const minus = Object.assign(document.createElement('button'), { type: 'button', textContent: '−' });
       minus.dataset.step = '-1';
-      minus.setAttribute('aria-label', 'Уменьшить количество');
+      minus.setAttribute('aria-label', T.less);
       const input = Object.assign(document.createElement('input'), { type: 'number', min: '1', value: String(item.qty) });
-      input.setAttribute('aria-label', `Количество: ${item.name}`);
+      input.setAttribute('aria-label', fill(T.qtyOf, { name: item.name }));
       const plus = Object.assign(document.createElement('button'), { type: 'button', textContent: '+' });
       plus.dataset.step = '1';
-      plus.setAttribute('aria-label', 'Увеличить количество');
+      plus.setAttribute('aria-label', T.more);
       controls.append(minus, input, plus);
-      const remove = Object.assign(document.createElement('button'), { type: 'button', className: 'remove', textContent: 'Убрать' });
+      const remove = Object.assign(document.createElement('button'), { type: 'button', className: 'remove', textContent: T.remove });
       remove.dataset.remove = '1';
       row.append(name, controls, remove);
       return row;
@@ -106,11 +123,11 @@ function renderList() {
   const foot = document.querySelector('[data-request-foot]');
   if (foot) foot.hidden = items.length === 0;
   const summary = document.querySelector('[data-request-summary]');
-  if (summary) summary.textContent = `Позиций: ${items.length}, всего ${number(total)} шт.`;
+  if (summary) summary.textContent = fill(T.summary, { count: items.length, total: number(total) });
   const send = document.querySelector('[data-request-send]');
   if (send) {
-    const lines = items.map((item, i) => `${i + 1}. ${item.name} — ${item.qty} шт.`);
-    send.href = whatsapp(`Здравствуйте! Заявка с сайта Twinlux:\n${lines.join('\n')}\n\nПришлите, пожалуйста, цены и сроки поставки.`);
+    const lines = items.map((item, i) => fill(item.code ? T.lineCode : T.line, { i: i + 1, name: item.name, code: item.code, qty: item.qty }));
+    send.href = whatsapp(fill(T.requestMessage, { lines: lines.join('\n') }));
   }
 }
 
@@ -156,15 +173,20 @@ function updateCalc(form) {
   if (payback) {
     const months = money > 0 && price > 0 ? (price * count) / (money / 12) : 0;
     payback.hidden = !(months > 0);
-    out('payback', months >= 24 ? `${(months / 12).toFixed(1).replace('.', ',')} года` : `${Math.ceil(months)} мес.`);
+    out('payback', months >= 24 ? fill(T.years, { n: number(months / 12, 1) }) : fill(T.months, { n: Math.ceil(months) }));
   }
   const send = form.querySelector('[data-calc-send]');
   if (send) {
     send.href = whatsapp(
-      `Здравствуйте! Посчитал экономию на сайте Twinlux:\n` +
-        `Светильников: ${number(count)} шт., было ${number(oldW)} Вт, станет ${number(newW)} Вт.\n` +
-        `Работа: ${number(hours)} ч в день, ${number(days)} дней в году, тариф ${number(tariff)} ₸.\n` +
-        `Экономия: около ${number(money)} ₸ в год.\n\nПодберите, пожалуйста, светильники и пришлите цены.`
+      fill(T.calcMessage, {
+        count: number(count),
+        old: number(oldW),
+        new: number(newW),
+        hours: number(hours),
+        days: number(days),
+        tariff: number(tariff),
+        money: number(money),
+      })
     );
   }
 }
@@ -182,9 +204,9 @@ function onClick(event) {
   if (add) {
     const scope = add.closest('[data-add-scope]');
     const qty = Math.max(1, Number(scope?.querySelector('[data-qty]')?.value) || 1);
-    addToList(add.dataset.slug, add.dataset.name, qty);
+    addToList(add.dataset.slug, add.dataset.name, qty, add.dataset.code);
     const label = add.textContent;
-    add.textContent = 'Добавлено';
+    add.textContent = T.added;
     add.classList.add('added');
     setTimeout(() => {
       add.textContent = label;
@@ -234,6 +256,7 @@ function onInput(event) {
 }
 
 function init() {
+  readTexts();
   syncSwitch();
   renderList();
   document.querySelectorAll('[data-calc]').forEach(updateCalc);

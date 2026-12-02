@@ -1,31 +1,34 @@
 ---
-import Base from '../layouts/Base.astro';
-import Cta from '../components/Cta.astro';
+import Base from '../../layouts/Base.astro';
+import Cta from '../../components/Cta.astro';
 
+import { langPaths, ui, useLang } from '../../i18n';
+
+// One copy of the page per language. The texts are in the `partners` part of src/i18n/ui.*.ts.
+export const getStaticPaths = langPaths;
+
+const lang = useLang(Astro);
+const t = ui(lang);
+const p = t.partners;
 // Draft wording. Confirm every promise here against what the company actually offers before launch.
-const groups = [
-  { title: 'Оптовым покупателям', text: 'Пришлём прайс-лист с оптовыми ценами и условия поставки под ваш объём.' },
-  { title: 'Монтажным и строительным компаниям', text: 'Подберём светильники под проект и поможем с заменой позиций на аналоги.' },
-  { title: 'Проектировщикам', text: 'Пришлём характеристики светильников и данные для светотехнического расчёта по запросу.' },
-  { title: 'Участникам тендеров', text: 'Подготовим коммерческое предложение и копии документов о соответствии.' },
-];
+const groups = p.groups;
 ---
 
 <Base
-  title="Партнёрам: оптовые поставки светильников"
-  description="Условия для оптовых покупателей, монтажных компаний, проектировщиков и участников тендеров. Twinlux поставляет светодиодные светильники по Казахстану."
-  crumbs={[{ name: 'Партнёрам', href: '/partneram/' }]}
+  title={p.title}
+  description={p.description}
+  crumbs={[{ name: t.nav.partners, href: '/partneram/' }]}
 >
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <h1>Партнёрам</h1>
-        <p class="lead">Работаем с компаниями, которым светильники нужны регулярно или под конкретный объект.</p>
+        <h1>{p.h1}</h1>
+        <p class="lead">{p.lead}</p>
       </div>
       <ul class="points">
         {groups.map((group) => <li><b>{group.title}</b>{group.text}</li>)}
       </ul>
     </div>
   </section>
-  <Cta title="Обсудим условия сотрудничества" text="Расскажите, чем занимается ваша компания и какие светильники нужны." message="Здравствуйте! Хотим обсудить оптовые поставки светильников." />
+  <Cta title={p.ctaTitle} text={p.ctaText} message={t.wa.partners} />
 </Base>

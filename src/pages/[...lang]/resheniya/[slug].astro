@@ -1,26 +1,35 @@
 ---
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import Base from '../../layouts/Base.astro';
-import ProductCard from '../../components/ProductCard.astro';
-import Cta from '../../components/Cta.astro';
-import { categories, categoryUrl, products, withPicturesFirst } from '../../data/products';
-import { solutions, solutionUrl, type Solution } from '../../data/solutions';
-import { firstSentence } from '../../data/site';
+import Base from '../../../layouts/Base.astro';
+import ProductCard from '../../../components/ProductCard.astro';
+import Cta from '../../../components/Cta.astro';
+import { catalogFor, categoryUrl, withPicturesFirst } from '../../../data/products';
+import { solutionsFor, solutionUrl, type Solution } from '../../../data/solutions';
+import { firstSentence } from '../../../data/site';
+import { LANGS, fill, langParam, ui } from '../../../i18n';
 
+// Every solution page in every language. Texts: src/data/solutions.ts (Russian),
+// src/i18n/solutions.kk.ts and solutions.en.ts.
 export function getStaticPaths() {
-  return solutions.map((solution) => ({ params: { slug: solution.slug }, props: { solution } }));
+  return LANGS.flatMap(({ lang }) =>
+    solutionsFor(lang).map((solution) => ({ params: { lang: langParam(lang), slug: solution.slug }, props: { solution } }))
+  );
 }
 
 interface Props { solution: Solution }
 const { solution } = Astro.props;
+const lang = solution.lang;
+const t = ui(lang);
+const { categories, products } = catalogFor(lang);
+const solutions = solutionsFor(lang);
 const sections = categories.filter((c) => c.solutions.includes(solution.slug));
 // Two products from each matching section, pictures first, eight at most.
 const items = sections.flatMap((c) => withPicturesFirst(products.filter((p) => p.category === c.slug)).slice(0, 2)).slice(0, 8);
 const others = solutions.filter((s) => s.slug !== solution.slug);
 
-const scenes = import.meta.glob<{ default: ImageMetadata }>('../../assets/scenes/*-16x9.jpg', { eager: true });
-const photo = solution.scene ? scenes[`../../assets/scenes/${solution.scene}-16x9.jpg`]?.default : undefined;
+const scenes = import.meta.glob<{ default: ImageMetadata }>('../../../assets/scenes/*-16x9.jpg', { eager: true });
+const photo = solution.scene ? scenes[`../../../assets/scenes/${solution.scene}-16x9.jpg`]?.default : undefined;
 
 const schema = [
   {
@@ -39,7 +48,7 @@ const schema = [
   title={solution.title}
   description={solution.description}
   crumbs={[
-    { name: 'Решения', href: '/resheniya/' },
+    { name: t.nav.solutions, href: '/resheniya/' },
     { name: solution.name, href: solutionUrl(solution) },
   ]}
   schema={schema}
@@ -71,7 +80,7 @@ const schema = [
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <h2>Что важно учесть</h2>
+        <h2>{t.solution.pointsTitle}</h2>
       </div>
       <ul class="points">
         {solution.points.map((point) => <li><b>{point.title}</b>{point.text}</li>)}
@@ -82,12 +91,12 @@ const schema = [
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <h2>Подходящие светильники</h2>
+        <h2>{t.solution.productsTitle}</h2>
       </div>
       <div class="grid">
         {items.map((p) => <ProductCard product={p} />)}
       </div>
-      <nav class="more" aria-label="Разделы каталога для этого объекта">
+      <nav class="more" aria-label={t.solution.sectionsLabel}>
         {sections.map((c) => <a href={categoryUrl(c)}>{c.name}</a>)}
       </nav>
     </div>
@@ -96,14 +105,12 @@ const schema = [
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <h2>Ориентиры по освещённости</h2>
-        <p class="muted">
-          Это типичные проектные значения, а не нормативные требования. Точные уровни для вашего объекта определяют действующие строительные и санитарные нормы Республики Казахстан и проект.
-        </p>
+        <h2>{t.solution.levelsTitle}</h2>
+        <p class="muted">{t.solution.levelsNote}</p>
       </div>
       <table class="specs levels">
         <thead>
-          <tr><th scope="col">Зона</th><th scope="col">Освещённость</th></tr>
+          <tr><th scope="col">{t.solution.zone}</th><th scope="col">{t.solution.level}</th></tr>
         </thead>
         <tbody>
           {solution.levels.map(([zone, value]) => <tr><th scope="row">{zone}</th><td>{value}</td></tr>)}
@@ -115,7 +122,7 @@ const schema = [
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <h2>Частые вопросы</h2>
+        <h2>{t.common.faq}</h2>
       </div>
       <div class="faq">
         {
@@ -133,7 +140,7 @@ const schema = [
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <h2>Другие типы объектов</h2>
+        <h2>{t.solution.othersTitle}</h2>
       </div>
       <div class="grid three">
         {others.map((s) => <a class="tile" href={solutionUrl(s)}><b>{s.name}</b><span>{firstSentence(s.lead)}</span></a>)}
@@ -142,9 +149,9 @@ const schema = [
   </section>
 
   <Cta
-    title={`Подберём освещение для ${solution.short}`}
-    text="Пришлите план помещения или опишите объект. Подскажем, какие светильники подойдут, и пришлём цены."
-    message={`Здравствуйте! Нужно освещение для ${solution.short}. Помогите подобрать светильники.`}
+    title={fill(t.solution.ctaTitle, { short: solution.short })}
+    text={t.solution.ctaText}
+    message={fill(t.wa.solution, { short: solution.short })}
   />
 </Base>
 

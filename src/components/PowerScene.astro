@@ -3,13 +3,17 @@
 // The glow behind the picture grows with the power, and each step links to its product page.
 import ProductImage from './ProductImage.astro';
 import { productByCode, productUrl } from '../data/products';
+import { ui, useLang } from '../i18n';
+
+const lang = useLang(Astro);
+const t = ui(lang).scenes.power;
 
 const steps = [
-  { code: '055-02-1840', watts: '18', place: 'Подъезды и коридоры' },
-  { code: '053-03-30346', watts: '30', place: 'Входные группы и влажные помещения' },
-  { code: '007-05-84346', watts: '84', place: 'Офисы и учебные классы' },
-  { code: '130-05-15040', watts: '150', place: 'Склады и производственные цеха' },
-].map((step) => ({ ...step, product: productByCode(step.code) }));
+  { code: '055-02-1840', watts: '18' },
+  { code: '053-03-30346', watts: '30' },
+  { code: '007-05-84346', watts: '84' },
+  { code: '130-05-15040', watts: '150' },
+].map((step, i) => ({ ...step, place: t.places[i], product: productByCode(step.code, lang) }));
 ---
 
 <section class="scene power" data-scene="power" data-steps={steps.length} data-step="0" aria-labelledby="power-title" style="--scene-h:320vh">
@@ -17,16 +21,16 @@ const steps = [
     <div class="wrap layout">
       <div class="scene-body">
         <div class="scene-text">
-          <h2 id="power-title">От коридора до склада</h2>
+          <h2 id="power-title">{t.title}</h2>
         </div>
         <div class="stack">
           {
             steps.map((step, i) => (
               <div class="step" data-at={i}>
-                <span class="scene-num">{step.watts}<small> Вт</small></span>
+                <span class="scene-num">{step.watts}<small> {t.watt}</small></span>
                 <p class="name">{step.product.name}</p>
                 <p class="scene-note">{step.place}</p>
-                <a class="btn" href={productUrl(step.product)}>Открыть товар</a>
+                <a class="btn" href={productUrl(step.product)}>{t.open}</a>
               </div>
             ))
           }

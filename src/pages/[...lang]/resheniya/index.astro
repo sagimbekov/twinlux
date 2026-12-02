@@ -1,19 +1,27 @@
 ---
-import Base from '../../layouts/Base.astro';
-import Cta from '../../components/Cta.astro';
-import { solutions, solutionUrl } from '../../data/solutions';
+import Base from '../../../layouts/Base.astro';
+import Cta from '../../../components/Cta.astro';
+import { solutionsFor, solutionUrl } from '../../../data/solutions';
+import { langPaths, ui, useLang } from '../../../i18n';
+
+// One copy of the page per language. The texts are in the `solutions` part of src/i18n/ui.*.ts.
+export const getStaticPaths = langPaths;
+
+const lang = useLang(Astro);
+const t = ui(lang);
+const solutions = solutionsFor(lang);
 ---
 
 <Base
-  title="Освещение по типу объекта: офисы, склады, школы, паркинги"
-  description="Готовые подборки светодиодных светильников Twinlux по типу объекта: офисы, склады и производство, школы, паркинги, улицы, спортзалы и бассейны."
-  crumbs={[{ name: 'Решения', href: '/resheniya/' }]}
+  title={t.solutions.title}
+  description={t.solutions.description}
+  crumbs={[{ name: t.nav.solutions, href: '/resheniya/' }]}
 >
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <h1>Освещение по типу объекта</h1>
-        <p class="lead">У каждого объекта свои требования к свету. Мы собрали подходящие светильники, ориентиры по освещённости и ответы на частые вопросы.</p>
+        <h1>{t.solutions.h1}</h1>
+        <p class="lead">{t.solutions.lead}</p>
       </div>
       <div class="grid three">
         {

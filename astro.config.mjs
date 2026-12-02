@@ -11,7 +11,14 @@ export default defineConfig({
   site,
   base,
   trailingSlash: 'always',
-  // Pages marked noindex stay out of the sitemap.
-  // That is the certificates page (placeholders) and the projects page (sample entries) for now.
-  integrations: [sitemap({ filter: (page) => !page.includes('/sertifikaty/') && !page.includes('/obekty/') })],
+  integrations: [
+    sitemap({
+      // Pages marked noindex stay out of the sitemap, in every language.
+      // That is the certificates page (placeholders) and the projects page (sample entries) for now.
+      filter: (page) => !page.includes('/sertifikaty/') && !page.includes('/obekty/'),
+      // Languages (see src/i18n/index.ts): the first part of the address and its language code.
+      // Every address in the sitemap lists the same page in the other languages.
+      i18n: { defaultLocale: 'ru', locales: { ru: 'ru', kz: 'kk', en: 'en' } },
+    }),
+  ],
 });

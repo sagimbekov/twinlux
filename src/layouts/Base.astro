@@ -10,7 +10,8 @@ import { ClientRouter } from 'astro:transitions';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import RequestList from '../components/RequestList.astro';
-import { href, isPreview, site, whatsappLink } from '../data/site';
+import { href, isPreview, whatsappLink } from '../data/site';
+import { DEFAULT_LANG, LANGS, alternates, company, langInfo, lhref, ui, useLang } from '../i18n';
 
 interface Crumb { name: string; href: string }
 interface Props {
@@ -25,10 +26,24 @@ interface Props {
 }
 
 const { title, description, crumbs = [], schema = [], ogImage = '/og-default.jpg', noindex = false } = Astro.props;
+// The language comes from the address of the page: nothing, /kz/ or /en/.
+const lang = useLang(Astro);
+const t = ui(lang);
+const site = company(lang);
+const locale = langInfo(lang);
+
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const fullTitle = title.includes(site.name) ? title : `${title} — ${site.name}`;
 const abs = (path: string) => new URL(href(path), Astro.site).href;
-const home = href('/');
+const home = lhref(lang, '/');
+// The same page in the other languages, for search engines. Russian is the default.
+// Pages kept out of search (noindex) do not announce their translations.
+const versions = alternates(Astro.url.pathname).map((l) => ({ ...l, url: new URL(l.href, Astro.site).href }));
+const defaultVersion = versions.find((l) => l.lang === DEFAULT_LANG)!;
+// Home pages of all languages: the intro plays on any of them. The list is the same on every page.
+const homes = LANGS.map((l) => lhref(l.lang, '/'));
+// Texts for src/scripts/ui.js, which builds parts of the page in the browser.
+const scriptTexts = { ...t.js, locale: locale.locale };
 
 const organization = {
   '@context': 'https://schema.org',
@@ -51,11 +66,11 @@ const breadcrumbList = crumbs.length
   ? {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
-      itemListElement: [{ name: 'Главная', href: '/' }, ...crumbs].map((c, i) => ({
+      itemListElement: [{ name: t.common.home, href: '/' }, ...crumbs].map((c, i) => ({
         '@type': 'ListItem',
         position: i + 1,
         name: c.name,
-        item: abs(c.href),
+        item: abs(lhref(lang, c.href)),
       })),
     }
   : null;
@@ -64,13 +79,15 @@ const blocks = [organization, breadcrumbList, ...schema].filter(Boolean);
 ---
 
 <!doctype html>
-<html lang="ru">
+<html lang={locale.html}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {!noindex && versions.map((l) => <link rel="alternate" hreflang={l.html} href={l.url} />)}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={defaultVersion.url} />}
     {(noindex || isPreview) && <meta name="robots" content={isPreview ? 'noindex, nofollow' : 'noindex, follow'} />}
     <meta name="theme-color" content="#0b0e14" />
     <link rel="icon" href={href('/favicon.svg')} type="image/svg+xml" />
@@ -78,7 +95,8 @@ const blocks = [organization, breadcrumbList, ...schema].filter(Boolean);
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
-    <meta property="og:locale" content="ru_KZ" />
+    <meta property="og:locale" content={locale.og} />
+    {versions.filter((l) => l.lang !== lang).map((l) => <meta property="og:locale:alternate" content={l.og} />)}
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -88,7 +106,7 @@ const blocks = [organization, breadcrumbList, ...schema].filter(Boolean);
     {blocks.map((block) => <script type="application/ld+json" set:html={JSON.stringify(block)} />)}
 
     <ClientRouter />
-    <script is:inline define:vars={{ home }}>
+    <script is:inline define:vars={{ homes }}>
       // Marks that scripts are on, before the first paint, so blocks waiting to appear do not flash.
       // If the motion script has not started within 3 seconds, everything is shown at rest.
       document.documentElement.classList.add('js');
@@ -100,7 +118,7 @@ const blocks = [organization, breadcrumbList, ...schema].filter(Boolean);
       }
       applyTheme();
       // The intro plays on a fresh visit to the home page, unless the visitor asked for reduced motion.
-      if (location.pathname === home && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (homes.includes(location.pathname) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.documentElement.classList.add('intro-on');
         setTimeout(function () {
           document.documentElement.classList.remove('intro-on');
@@ -118,18 +136,18 @@ const blocks = [organization, breadcrumbList, ...schema].filter(Boolean);
   </head>
   <body>
     <div class="scroll-line" aria-hidden="true"></div>
-    <a class="skip" href="#main">Перейти к содержанию</a>
+    <a class="skip" href="#main">{t.common.skip}</a>
     <Header />
     <main id="main">
       {
         crumbs.length > 0 && (
-          <nav class="crumbs wrap" aria-label="Навигационная цепочка">
-            <a href={home}>Главная</a>
+          <nav class="crumbs wrap" aria-label={t.common.crumbs}>
+            <a href={home}>{t.common.home}</a>
             {crumbs.map((c, i) =>
               i === crumbs.length - 1 ? (
                 <span aria-current="page">{c.name}</span>
               ) : (
-                <a href={href(c.href)}>{c.name}</a>
+                <a href={lhref(lang, c.href)}>{c.name}</a>
               )
             )}
           </nav>
@@ -138,8 +156,9 @@ const blocks = [organization, breadcrumbList, ...schema].filter(Boolean);
       <slot />
     </main>
     <Footer />
-    <a class="btn float-cta" href={whatsappLink()} rel="noopener">Запросить прайс</a>
+    <a class="btn float-cta" href={whatsappLink(t.wa.price)} rel="noopener">{t.common.requestPrice}</a>
     <RequestList />
+    <script type="application/json" id="ui-texts" set:html={JSON.stringify(scriptTexts)} />
     <script>
       import '../scripts/motion.js';
       import '../scripts/ui.js';

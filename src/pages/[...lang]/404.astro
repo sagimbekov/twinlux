@@ -1,0 +1,9 @@
+---
+// /kz/404/ and /en/404/: the "page not found" page in Kazakh and English. The Russian one is src/pages/404.astro.
+import NotFound from '../../components/NotFound.astro';
+import { langPaths } from '../../i18n';
+
+export const getStaticPaths = () => langPaths().filter((path) => path.params.lang);
+---
+
+<NotFound />

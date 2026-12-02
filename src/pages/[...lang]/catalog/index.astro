@@ -1,16 +1,24 @@
 ---
-import { href } from '../../data/site';
-import Base from '../../layouts/Base.astro';
-import ProductCard from '../../components/ProductCard.astro';
-import Cta from '../../components/Cta.astro';
-import { categories, categoryUrl, products, productsIn, productUrl, withPicturesFirst } from '../../data/products';
+import { href } from '../../../data/site';
+import Base from '../../../layouts/Base.astro';
+import ProductCard from '../../../components/ProductCard.astro';
+import Cta from '../../../components/Cta.astro';
+import { catalogFor, categoryUrl, productsIn, productUrl, withPicturesFirst } from '../../../data/products';
+import { fill, langPaths, ui, useLang } from '../../../i18n';
+
+// One copy of the page per language. The texts are in the `catalog` part of src/i18n/ui.*.ts.
+export const getStaticPaths = langPaths;
+
+const lang = useLang(Astro);
+const t = ui(lang);
+const { categories, products } = catalogFor(lang);
 
 const abs = (path: string) => new URL(href(path), Astro.site).href;
 const schema = [
   {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: 'Каталог светильников Twinlux',
+    name: t.catalog.listName,
     itemListElement: products.map((p, i) => ({
       '@type': 'ListItem',
       position: i + 1,
@@ -22,18 +30,18 @@ const schema = [
 ---
 
 <Base
-  title="Каталог светодиодных светильников оптом"
-  description="Каталог Twinlux: светодиодные панели, герметичные светильники IP65, промышленные, уличные, аварийные и фасадные светильники. Оптовые поставки по Казахстану."
-  crumbs={[{ name: 'Каталог', href: '/catalog/' }]}
+  title={t.catalog.title}
+  description={t.catalog.description}
+  crumbs={[{ name: t.nav.catalog, href: '/catalog/' }]}
   schema={schema}
 >
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <h1>Каталог светильников</h1>
-        <p class="lead">Светильники и электрика для помещений, улиц и производств: {products.length} позиций в {categories.length} разделах. Цены присылаем по запросу.</p>
+        <h1>{t.catalog.h1}</h1>
+        <p class="lead">{fill(t.catalog.lead, { products: products.length, sections: categories.length })}</p>
       </div>
-      <nav class="jump" aria-label="Разделы каталога">
+      <nav class="jump" aria-label={t.common.catalogSections}>
         {categories.map((c) => <a href={categoryUrl(c)}>{c.short}</a>)}
       </nav>
     </div>
@@ -48,9 +56,9 @@ const schema = [
             <p class="muted">{c.intro}</p>
           </div>
           <div class="grid">
-            {withPicturesFirst(productsIn(c.slug)).slice(0, 4).map((p) => <ProductCard product={p} />)}
+            {withPicturesFirst(productsIn(c.slug, lang)).slice(0, 4).map((p) => <ProductCard product={p} />)}
           </div>
-          <p><a href={categoryUrl(c)}>Все товары раздела: {productsIn(c.slug).length}</a></p>
+          <p><a href={categoryUrl(c)}>{fill(t.catalog.allInSection, { n: productsIn(c.slug, lang).length })}</a></p>
         </div>
       </section>
     ))

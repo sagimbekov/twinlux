@@ -45,6 +45,17 @@ If the upload is not set up yet, the pipeline says so and uploads nothing. In th
 
 Undo the last change with `git revert` (never rewrite history) and save. If that change was already published, ask whether to publish the return as well.
 
+## Three languages
+
+The site is in Russian (main, at the old addresses), Kazakh (`/kz/…`) and English (`/en/…`). A page has the same address in every language apart from that prefix, and the switch in the header leads to the same page in the other language. In code Kazakh is `kk` (`lang`, `hreflang`); `kz` is only the address prefix. The languages are listed in `src/i18n/index.ts`.
+
+- **Every text change is made in all three languages.** When the person gives a text in Russian, write the Kazakh and English versions yourself, keep them plain, and show both to the person in your answer so they can correct them.
+- When the person gives a text in Kazakh or English only, change that language and ask whether the Russian text should change too.
+- Texts live under the same names in `src/i18n/ui.ru.ts`, `ui.kk.ts` and `ui.en.ts`. Words in curly brackets (`{name}`, `{n}`) are filled in automatically: keep them as they are.
+- Page files in `src/pages/[...lang]/` hold no text. Links inside the site go through `lhref(lang, '/path/')` from `src/i18n`, so they stay in the language of the page.
+- Product names: only the general words are translated, by the `names` rules in `src/i18n/catalog.kk.ts` and `catalog.en.ts`; model names, codes and sizes stay. If the build prints `[catalog] … product name(s) are shown in Russian`, add the missing words to `names` or set the name by hand (see "Change or extend a product").
+- Say «казахская версия», «английская версия» to the person, not `kk` or `en`.
+
 ## Rules that do not bend
 
 1. **No prices on the site.** The owner decided this. Never add prices, even if asked to add a product "with a price": add the product, leave the price out, and say that the site shows «Узнать цену» instead.
@@ -60,14 +71,17 @@ Undo the last change with `git revert` (never rewrite history) and save. If that
 |---|---|
 | Products from the price list (generated, do not edit by hand) | `src/data/catalog.json` |
 | Manual product changes: hide, add, rename, extra specs, photo | `src/data/catalog-edits.json` |
-| Sections of the catalog and their texts | `SECTIONS` in `src/data/products.ts` |
+| Sections of the catalog and their texts | `SECTIONS` in `src/data/products.ts` (Russian), `sections` in `src/i18n/catalog.kk.ts` and `catalog.en.ts` |
+| Menus, buttons, page texts, WhatsApp messages | `src/i18n/ui.ru.ts`, `ui.kk.ts`, `ui.en.ts` |
+| Names of spec rows, units, words of product descriptions, rules for product names | `src/i18n/catalog.ru.ts`, `catalog.kk.ts`, `catalog.en.ts` |
+| Pages, one file for all languages | `src/pages/[...lang]/` |
 | Product photos (WebP) | `src/assets/products/` |
 | Scene photos for the home page and solution pages | `src/assets/scenes/` |
-| Solution pages (offices, warehouses, schools...) | `src/data/solutions.ts` |
-| Projects (portfolio) | `src/data/projects.ts` |
-| Phone, e-mail, address, menus | `src/data/site.ts` |
-| Certificates page | `src/pages/sertifikaty.astro`, scans in `public/img/certificates/` |
-| Home page | `src/pages/index.astro` and the scenes in `src/components/*Scene.astro` |
+| Solution pages (offices, warehouses, schools...) | `src/data/solutions.ts` (Russian), `src/i18n/solutions.kk.ts`, `solutions.en.ts` |
+| Projects (portfolio) | `src/data/projects.ts`, Kazakh and English in `kk` and `en` of each entry |
+| Phone, e-mail, address, menus | `src/data/site.ts` (the address in Kazakh and English is in `siteTexts` there) |
+| Certificates page | `src/pages/[...lang]/sertifikaty.astro`, texts in `certificates` in `src/i18n/ui.*.ts`, scans in `public/img/certificates/` |
+| Home page | `src/pages/[...lang]/index.astro` and the scenes in `src/components/*Scene.astro`, texts in `home` and `scenes` in `src/i18n/ui.*.ts` |
 | Savings calculator defaults | `src/components/SavingsCalc.astro` |
 | Photos uploaded by the person | `incoming/` |
 
@@ -84,6 +98,7 @@ Add an entry to `extra` in `src/data/catalog-edits.json`:
 - `section` is the address of an existing section (see `SECTIONS`). If nothing fits, ask the person which section to use.
 - `code` is the product code. If the person has no code, ask for one or agree on a temporary one.
 - Power, colour temperature, IP rating and size are read from the name automatically. Anything else goes into `overrides` (below).
+- The name is given in Russian. After `npm run build`, open the product in Kazakh and English: if the name stayed in Russian (the build also warns about it), add the missing words to `names` in `src/i18n/catalog.kk.ts` and `catalog.en.ts`, or set the names by hand in `overrides`.
 
 ### Change or extend a product
 
@@ -99,6 +114,18 @@ Use `overrides` in `src/data/catalog-edits.json`, keyed by product code:
 ```
 
 Allowed keys: `name`, `summary`, `description`, `specs`, `image`.
+
+These texts are Russian. The Kazakh and English versions of the same keys go inside `kk` and `en`; without them the other languages show the automatic text, so always add all three:
+
+```json
+"overrides": {
+  "007-05-84346": {
+    "specs": [["Световой поток", "8400 лм"]],
+    "kk": { "specs": [["Жарық ағыны", "8400 лм"]] },
+    "en": { "specs": [["Luminous flux", "8400 lm"]] }
+  }
+}
+```
 
 ### Hide a product
 
@@ -120,15 +147,16 @@ iPhone photos in HEIC format are not supported: ask for JPEG or a screenshot.
 
 ### Add a real project
 
-Add an entry to `src/data/projects.ts` with `sample: false`. Products are listed by their codes. When no entry has `sample: true`, the projects page opens to search engines; also remove `/obekty/` from the sitemap filter in `astro.config.mjs`.
+Add an entry to `src/data/projects.ts` with `sample: false`, with `kk` and `en` holding the title, city and area in Kazakh and English. Products are listed by their codes. When no entry has `sample: true`, the projects page opens to search engines; also remove `/obekty/` from the sitemap filter in `astro.config.mjs`.
 
 ### Update the whole catalog from a new price list
 
-`python3 scripts/import-pricelist.py "<file.xlsx>"`. It rewrites `catalog.json` and the product photos. Prices are not imported. Manual changes in `catalog-edits.json` survive. If the price list has a new section, add its texts to `SECTIONS`.
+`python3 scripts/import-pricelist.py "<file.xlsx>"`. It rewrites `catalog.json` and the product photos. Prices are not imported. Manual changes in `catalog-edits.json` survive. If the price list has a new section, add its texts to `SECTIONS` and to `sections` in `src/i18n/catalog.kk.ts` and `catalog.en.ts`. If the build warns that product names are shown in Russian, extend the `names` rules there.
 
 ## Before you save
 
 - `npm run build` passes.
 - No prices appeared anywhere.
-- New internal links go through `href()` from `src/data/site.ts` (the draft site lives under `/twinlux/`).
+- A changed text is changed in Russian, Kazakh and English.
+- New internal links go through `lhref(lang, …)` from `src/i18n` (it adds the language and the `/twinlux/` sub-path of the draft site). Files that are not pages (pictures, favicon) go through `href()` from `src/data/site.ts`.
 - You changed only what was asked.

@@ -1,34 +1,33 @@
 ---
-import Base from '../layouts/Base.astro';
-import Cta from '../components/Cta.astro';
-import FireLogo from '../components/FireLogo.astro';
-import { href, site } from '../data/site';
+import Base from '../../layouts/Base.astro';
+import Cta from '../../components/Cta.astro';
+import FireLogo from '../../components/FireLogo.astro';
+import { company, lhref, langPaths, ui, useLang } from '../../i18n';
 
-const story = [
-  { name: 'Свеча', text: 'Тысячи лет открытый огонь был единственным искусственным светом. Одна свеча даёт около 13 люмен.', value: '≈ 0,3 лм/Вт' },
-  { name: 'Лампа накаливания', text: 'В конце XIX века свет стал электрическим: нить в стеклянной колбе.', value: '≈ 15 лм/Вт' },
-  { name: 'Люминесцентная лампа', text: 'С 1930-х годов газовый разряд дал в несколько раз больше света на ватт.', value: '≈ 80 лм/Вт' },
-  { name: 'Светодиод', text: 'Белые светодиоды появились в 1990-х годах и стали основным источником света.', value: '≈ 150 лм/Вт' },
-];
+// One copy of the page per language. The texts are in the `about` part of src/i18n/ui.*.ts.
+export const getStaticPaths = langPaths;
+
+const lang = useLang(Astro);
+const t = ui(lang);
+const a = t.about;
+const story = a.story;
 ---
 
 <Base
-  title="О компании Twinlux: от свечи до светодиода"
-  description="Twinlux поставляет светодиодные светильники для бизнеса в Казахстане. Почему в нашем логотипе свеча и как свет прошёл путь от огня до светодиода."
-  crumbs={[{ name: 'О компании', href: '/o-kompanii/' }]}
+  title={a.title}
+  description={a.description}
+  crumbs={[{ name: t.nav.about, href: '/o-kompanii/' }]}
 >
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <h1>О компании Twinlux</h1>
-        <p class="lead">
-          {site.name} поставляет светодиодные светильники для офисов, школ, складов и улиц. Мы работаем с компаниями по всему Казахстану, офис находится в Алматы.
-        </p>
+        <h1>{a.h1}</h1>
+        <p class="lead">{a.lead}</p>
       </div>
       <div class="flame-stage" data-fire-stage>
         <div class="flame-word"><FireLogo /></div>
-        <span class="flame-desc" aria-hidden="true">СВЕТОТЕХНИКА</span>
-        <button class="relight" type="button">Зажечь заново</button>
+        <span class="flame-desc" aria-hidden="true">{company(lang).descriptor.toUpperCase()}</span>
+        <button class="relight" type="button">{a.relight}</button>
       </div>
     </div>
   </section>
@@ -36,10 +35,8 @@ const story = [
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <h2>Почему в логотипе свеча</h2>
-        <p class="muted">
-          Свеча — первый рукотворный источник света. С неё началась история, которая привела к светодиоду, и мы помним об этом начале. Светодиод даёт примерно в 500 раз больше света на ватт, чем свеча.
-        </p>
+        <h2>{a.candleTitle}</h2>
+        <p class="muted">{a.candleText}</p>
       </div>
       <ol class="timeline">
         {
@@ -52,22 +49,19 @@ const story = [
           ))
         }
       </ol>
-      <p class="muted small">Светоотдача указана приблизительно, как типичная для каждого источника света.</p>
+      <p class="muted small">{a.storyNote}</p>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <h2>Чем мы занимаемся</h2>
+        <h2>{a.workTitle}</h2>
       </div>
       <ul class="points">
-        <li><b>Светильники для помещений</b>Панели для подвесных потолков, герметичные светильники IP65, аварийные указатели.</li>
-        <li><b>Промышленный и уличный свет</b>Светильники для высоких пролётов, консольные уличные и фасадные светильники.</li>
-        <li><b>Подбор под объект</b>Помогаем выбрать модели по типу помещения и требованиям проекта.</li>
-        <li><b>Поставки по Казахстану</b>Работаем с оптовыми покупателями, монтажными компаниями и проектировщиками.</li>
+        {a.work.map((item) => <li><b>{item.title}</b>{item.text}</li>)}
       </ul>
-      <p><a href={href('/catalog/')}>Открыть каталог</a></p>
+      <p><a href={lhref(lang, '/catalog/')}>{t.common.openCatalog}</a></p>
     </div>
   </section>
 
@@ -75,7 +69,7 @@ const story = [
 </Base>
 
 <script>
-  import { startFire } from '../scripts/fire.js';
+  import { startFire } from '../../scripts/fire.js';
 
   // Runs on the first load and every time this page is opened from another one.
   document.addEventListener('astro:page-load', () => {

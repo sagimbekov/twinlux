@@ -1,18 +1,36 @@
 ---
-import { href } from '../data/site';
+// The "page not found" page, shown in the language of the address.
+// src/pages/404.astro makes /404.html (Russian), src/pages/[...lang]/404.astro makes /kz/404/ and /en/404/.
+// The texts are in the `notFound` part of src/i18n/ui.*.ts.
 import Base from '../layouts/Base.astro';
+import { LANGS, lhref, ui, useLang } from '../i18n';
+
+const lang = useLang(Astro);
+const t = ui(lang);
+// A hosting shows /404.html for any address that does not exist. When that address is in another
+// language (/kz/…, /en/…), the visitor is sent on to the "not found" page of that language.
+const others = LANGS.filter((l) => l.prefix).map((l) => ({ home: lhref(l.lang, '/'), page: lhref(l.lang, '/404/') }));
 ---
 
-<Base title="Страница не найдена" description="Такой страницы нет. Перейдите в каталог или на главную." noindex>
+<Base title={t.notFound.title} description={t.notFound.description} noindex>
+  {
+    lang === 'ru' && (
+      <script is:inline define:vars={{ others }}>
+        for (const other of others) {
+          if (location.pathname.startsWith(other.home) && location.pathname !== other.page) location.replace(other.page);
+        }
+      </script>
+    )
+  }
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <h1>Такой страницы нет</h1>
-        <p class="lead">Возможно, адрес изменился. Нужный светильник можно найти в каталоге.</p>
+        <h1>{t.notFound.h1}</h1>
+        <p class="lead">{t.notFound.lead}</p>
       </div>
       <div class="actions">
-        <a class="btn" href={href('/catalog/')}>Открыть каталог</a>
-        <a class="btn ghost" href={href('/')}>На главную</a>
+        <a class="btn" href={lhref(lang, '/catalog/')}>{t.common.openCatalog}</a>
+        <a class="btn ghost" href={lhref(lang, '/')}>{t.common.toHome}</a>
       </div>
     </div>
   </section>

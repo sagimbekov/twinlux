@@ -1,5 +1,6 @@
 ---
 import { site, whatsappLink } from '../data/site';
+import { ui, useLang } from '../i18n';
 
 interface Props {
   title?: string;
@@ -7,11 +8,8 @@ interface Props {
   /** First WhatsApp message, so the manager sees what the request is about. */
   message?: string;
 }
-const {
-  title = 'Пришлём прайс-лист и подберём светильники под объект',
-  text = 'Напишите, какой у вас объект и сколько нужно светильников. Ответим в рабочее время.',
-  message,
-} = Astro.props;
+const t = ui(useLang(Astro));
+const { title = t.cta.title, text = t.cta.text, message = t.wa.price } = Astro.props;
 ---
 
 <section class="section">
@@ -22,7 +20,7 @@ const {
         <p class="muted">{text}</p>
       </div>
       <div class="actions">
-        <a class="btn" href={whatsappLink(message)} rel="noopener">Написать в WhatsApp</a>
+        <a class="btn" href={whatsappLink(message)} rel="noopener">{t.common.whatsapp}</a>
         <a class="btn ghost" href={`tel:${site.phoneHref}`}>{site.phone}</a>
       </div>
     </div>

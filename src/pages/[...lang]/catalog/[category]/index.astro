@@ -1,18 +1,27 @@
 ---
-import Base from '../../../layouts/Base.astro';
-import ProductCard from '../../../components/ProductCard.astro';
-import Cta from '../../../components/Cta.astro';
-import { categories, categoryUrl, productsIn, productUrl, type Category } from '../../../data/products';
-import { solutions, solutionUrl } from '../../../data/solutions';
-import { firstSentence, href } from '../../../data/site';
+import Base from '../../../../layouts/Base.astro';
+import ProductCard from '../../../../components/ProductCard.astro';
+import Cta from '../../../../components/Cta.astro';
+import { catalogFor, categoryUrl, productsIn, productUrl, type Category } from '../../../../data/products';
+import { solutionsFor, solutionUrl } from '../../../../data/solutions';
+import { firstSentence, href } from '../../../../data/site';
+import { LANGS, fill, langParam, ui } from '../../../../i18n';
 
+// Every section in every language. Section texts: SECTIONS in src/data/products.ts (Russian),
+// src/i18n/catalog.kk.ts and catalog.en.ts.
 export function getStaticPaths() {
-  return categories.map((category) => ({ params: { category: category.slug }, props: { category } }));
+  return LANGS.flatMap(({ lang }) =>
+    catalogFor(lang).categories.map((category) => ({ params: { lang: langParam(lang), category: category.slug }, props: { category } }))
+  );
 }
 
 interface Props { category: Category }
 const { category } = Astro.props;
-const items = productsIn(category.slug);
+const lang = category.lang;
+const t = ui(lang);
+const { categories } = catalogFor(lang);
+const solutions = solutionsFor(lang);
+const items = productsIn(category.slug, lang);
 const related = solutions.filter((s) => items.some((p) => p.solutions.includes(s.slug)));
 const others = categories.filter((c) => c.slug !== category.slug);
 const abs = (path: string) => new URL(href(path), Astro.site).href;
@@ -36,7 +45,7 @@ const schema = [
   title={category.title}
   description={category.description}
   crumbs={[
-    { name: 'Каталог', href: '/catalog/' },
+    { name: t.nav.catalog, href: '/catalog/' },
     { name: category.short, href: categoryUrl(category) },
   ]}
   schema={schema}
@@ -58,7 +67,7 @@ const schema = [
       <section class="section">
         <div class="wrap">
           <div class="section-head">
-            <h2>Где используют</h2>
+            <h2>{t.category.whereUsed}</h2>
           </div>
           <div class="grid three">
             {related.map((s) => (
@@ -76,7 +85,7 @@ const schema = [
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <h2>Другие разделы каталога</h2>
+        <h2>{t.category.otherSections}</h2>
       </div>
       <div class="grid three">
         {others.map((c) => (
@@ -89,5 +98,5 @@ const schema = [
     </div>
   </section>
 
-  <Cta message={`Здравствуйте! Интересует раздел «${category.name}». Пришлите, пожалуйста, прайс-лист.`} />
+  <Cta message={fill(t.wa.section, { name: category.name })} />
 </Base>

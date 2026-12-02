@@ -1,19 +1,34 @@
 ---
-// A plain header across the full width: logo on the left, four buttons on the right.
+// A plain header across the full width: logo on the left, four buttons and the language switch on the right.
 // The light switch lives in the footer.
 import Logo from './Logo.astro';
 import { headerNav, whatsappLink } from '../data/site';
+import { alternates, lhref, ui, useLang } from '../i18n';
 
+const lang = useLang(Astro);
+const t = ui(lang);
 const path = Astro.url.pathname;
+const items = headerNav.map((item) => ({ href: lhref(lang, item.path), label: t.nav[item.key] }));
 const isCurrent = (href: string) => path === href || path.startsWith(href);
+// The switch leads to the same page in the other language.
+const languages = alternates(path);
 ---
 
 <header class="site-header">
   <div class="bar">
     <Logo id="header-logo" />
-    <nav class="main-nav" aria-label="Основное меню">
-      {headerNav.map((item) => <a class="pill" href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>)}
-      <a class="pill primary" href={whatsappLink()} rel="noopener">Запросить прайс</a>
+    <nav class="lang" aria-label={t.common.language}>
+      {
+        languages.map((l) => (
+          <a href={l.href} lang={l.html} hreflang={l.html} title={l.name} aria-current={l.lang === lang ? 'true' : undefined}>
+            {l.label}
+          </a>
+        ))
+      }
+    </nav>
+    <nav class="main-nav" aria-label={t.nav.mainMenu}>
+      {items.map((item) => <a class="pill" href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>)}
+      <a class="pill primary" href={whatsappLink(t.wa.price)} rel="noopener">{t.common.requestPrice}</a>
     </nav>
   </div>
 </header>
@@ -41,6 +56,33 @@ const isCurrent = (href: string) => path === href || path.startsWith(href);
     align-items: center;
     gap: 8px;
     flex-wrap: wrap;
+    order: 2;
+    margin-left: auto;
+  }
+  /* The language switch: three short links, the current one is lit. */
+  .lang {
+    display: flex;
+    align-items: center;
+    order: 3;
+  }
+  .lang a {
+    font: 600 12px/1 var(--body);
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 11px 7px;
+    border-radius: 999px;
+    transition: color 0.2s ease;
+  }
+  .lang a:hover,
+  .lang a[aria-current] {
+    color: var(--text);
+  }
+  .lang a[aria-current] {
+    text-decoration: underline;
+    text-decoration-color: #f4a63a;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
   }
   .pill {
     font: 600 15px/1 var(--body);
@@ -73,6 +115,12 @@ const isCurrent = (href: string) => path === href || path.startsWith(href);
       width: 100%;
       gap: 6px;
       flex-wrap: nowrap;
+      order: 3;
+      margin-left: 0;
+    }
+    .lang {
+      order: 2;
+      margin-left: auto;
     }
     .pill {
       font-size: 14px;

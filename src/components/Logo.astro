@@ -1,7 +1,8 @@
 ---
-import { href } from '../data/site';
+import { company, fill, lhref, ui, useLang } from '../i18n';
 // The logo, drawn as outlines: it appears at once and never waits for a font.
 // The name and the descriptor are two drawings so the name alone can be matched by the intro.
+// The descriptor is drawn once per language of the site.
 // Outline data comes from scripts/make-logo.mjs. The flame lights up once on load and then rests.
 import logo from '../data/logo.json';
 
@@ -11,7 +12,10 @@ interface Props {
   descriptor?: boolean;
 }
 const { id = 'logo', descriptor = true } = Astro.props;
-const { word, desc } = logo;
+const lang = useLang(Astro);
+const t = ui(lang);
+const { word } = logo;
+const desc = logo.desc[lang];
 
 // The flame drawing is 20 units wide; at this scale it is 0.3 em.
 const scale = 15;
@@ -19,7 +23,7 @@ const flameX = word.iCenter - 10 * scale;
 const flameY = -(word.xHeight + 80) - 31 * scale;
 ---
 
-<a class="logo" href={href('/')} aria-label="Twinlux, светотехника: на главную">
+<a class="logo" href={lhref(lang, '/')} aria-label={fill(t.common.logoLabel, { descriptor: company(lang).descriptor })}>
   <svg
     class="logo-word"
     viewBox={`${word.left} ${-word.top} ${word.width} ${word.top}`}

@@ -1,9 +1,32 @@
 // Landing pages by object type. Each page targets a search like "освещение склада" and links to matching products.
 // Illuminance figures are typical design guides, not legal norms: the page text says so.
 
-import { href } from './site';
+//
+// The texts below are Russian. The Kazakh and English texts of the same pages are in
+// src/i18n/solutions.kk.ts and src/i18n/solutions.en.ts, under the same `slug`.
+
+import { DEFAULT_LANG, LANGS, lhref, type Lang } from '../i18n';
+import solutionsKk from '../i18n/solutions.kk';
+import solutionsEn from '../i18n/solutions.en';
+
+/** The texts of a solution page: everything that is translated. */
+export interface SolutionText {
+  name: string;
+  /** Used in "освещение для …" phrases. */
+  short: string;
+  title: string;
+  description: string;
+  h1: string;
+  lead: string;
+  points: { title: string; text: string }[];
+  levels: [string, string][];
+  faq: { q: string; a: string }[];
+  sceneAlt?: string;
+}
 
 export interface Solution {
+  /** Language of the texts; links made from this entry lead to pages in the same language. */
+  lang: Lang;
   slug: string;
   name: string;
   /** Used in "освещение для …" phrases. */
@@ -19,7 +42,7 @@ export interface Solution {
   sceneAlt?: string;
 }
 
-export const solutions: Solution[] = [
+const SOLUTIONS: Omit<Solution, 'lang'>[] = [
   {
     slug: 'ofis',
     name: 'Офисы',
@@ -174,5 +197,15 @@ export const solutions: Solution[] = [
   },
 ];
 
-export const solutionBySlug = (slug: string) => solutions.find((s) => s.slug === slug)!;
-export const solutionUrl = (s: Solution) => href(`/resheniya/${s.slug}/`);
+const TEXTS: Record<Lang, Record<string, SolutionText>> = { ru: {}, kk: solutionsKk, en: solutionsEn };
+const built = Object.fromEntries(
+  LANGS.map((l) => [l.lang, SOLUTIONS.map((solution): Solution => ({ ...solution, ...(TEXTS[l.lang][solution.slug] ?? {}), lang: l.lang }))])
+) as Record<Lang, Solution[]>;
+
+/** Solution pages with texts in the given language. */
+export const solutionsFor = (lang: Lang) => built[lang];
+/** The Russian ones. Pages take theirs from solutionsFor(lang). */
+export const solutions: Solution[] = built[DEFAULT_LANG];
+
+export const solutionBySlug = (slug: string, lang: Lang = DEFAULT_LANG) => built[lang].find((s) => s.slug === slug)!;
+export const solutionUrl = (s: Solution) => lhref(s.lang, `/resheniya/${s.slug}/`);

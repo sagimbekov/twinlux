@@ -2,54 +2,60 @@
 // Savings calculator: how much replacing old luminaires with LED saves per year.
 // The numbers update as the visitor types; the result can be sent to WhatsApp as a ready message.
 // Wattages in the presets are typical values including ballast losses. Every field can be changed.
-const presets = [
-  { id: 'lum4x18', label: 'Люминесцентный 4×18 Вт, офисный', old: 80, led: 36 },
-  { id: 'lum2x36', label: 'Люминесцентный 2×36 Вт', old: 80, led: 36 },
-  { id: 'drl250', label: 'ДРЛ 250 Вт', old: 270, led: 100 },
-  { id: 'drl400', label: 'ДРЛ 400 Вт', old: 430, led: 150 },
-  { id: 'dnat250', label: 'ДНаТ 250 Вт, уличный', old: 280, led: 100 },
-];
+// The names of the presets and all other words are in the `calc` part of src/i18n/ui.*.ts.
+import { ui, useLang } from '../i18n';
+
+const t = ui(useLang(Astro)).calc;
+const presets = (
+  [
+    { id: 'lum4x18', old: 80, led: 36 },
+    { id: 'lum2x36', old: 80, led: 36 },
+    { id: 'drl250', old: 270, led: 100 },
+    { id: 'drl400', old: 430, led: 150 },
+    { id: 'dnat250', old: 280, led: 100 },
+  ] as const
+).map((preset) => ({ ...preset, label: t.presets[preset.id] }));
 const first = presets[0];
 ---
 
 <form class="calc" data-calc onsubmit="return false">
   <div class="fields">
     <label class="wide">
-      Что заменяем
+      {t.replace}
       <select data-f="preset">
         {presets.map((p) => <option value={p.id} data-old={p.old} data-new={p.led}>{p.label}</option>)}
-        <option value="custom">Свои значения</option>
+        <option value="custom">{t.custom}</option>
       </select>
     </label>
-    <label>Старый светильник, Вт<input data-f="old" type="number" inputmode="decimal" min="0" value={first.old} /></label>
-    <label>Светодиодный, Вт<input data-f="new" type="number" inputmode="decimal" min="0" value={first.led} /></label>
-    <label>Количество, шт.<input data-f="n" type="number" inputmode="numeric" min="0" value="100" /></label>
-    <label>Часов в день<input data-f="hours" type="number" inputmode="decimal" min="0" max="24" value="10" /></label>
-    <label>Дней в году<input data-f="days" type="number" inputmode="numeric" min="0" max="366" value="250" /></label>
-    <label>Тариф, ₸ за кВт·ч<input data-f="tariff" type="number" inputmode="decimal" min="0" value="30" /></label>
+    <label>{t.old}<input data-f="old" type="number" inputmode="decimal" min="0" value={first.old} /></label>
+    <label>{t.led}<input data-f="new" type="number" inputmode="decimal" min="0" value={first.led} /></label>
+    <label>{t.count}<input data-f="n" type="number" inputmode="numeric" min="0" value="100" /></label>
+    <label>{t.hours}<input data-f="hours" type="number" inputmode="decimal" min="0" max="24" value="10" /></label>
+    <label>{t.days}<input data-f="days" type="number" inputmode="numeric" min="0" max="366" value="250" /></label>
+    <label>{t.tariff}<input data-f="tariff" type="number" inputmode="decimal" min="0" value="30" /></label>
     <label class="wide">
-      Цена одного светодиодного светильника, ₸
-      <input data-f="price" type="number" inputmode="numeric" min="0" placeholder="Необязательно, для срока окупаемости" />
+      {t.price}
+      <input data-f="price" type="number" inputmode="numeric" min="0" placeholder={t.pricePlaceholder} />
     </label>
   </div>
 
   <div class="result" aria-live="polite">
-    <p class="label">Экономия на электричестве</p>
-    <p class="money"><output data-o="money">330 000</output> ₸ <small>в год</small></p>
+    <p class="label">{t.saving}</p>
+    <p class="money"><output data-o="money">330 000</output> ₸ <small>{t.perYear}</small></p>
 
     <div class="bars" aria-hidden="true">
-      <div class="bar old"><span>Сейчас</span><i></i><b><span data-o="oldKwh">20 000</span> кВт·ч</b></div>
-      <div class="bar new"><span>С LED</span><i></i><b><span data-o="newKwh">9 000</span> кВт·ч</b></div>
+      <div class="bar old"><span>{t.now}</span><i></i><b><span data-o="oldKwh">20 000</span> {t.kwh}</b></div>
+      <div class="bar new"><span>{t.withLed}</span><i></i><b><span data-o="newKwh">9 000</span> {t.kwh}</b></div>
     </div>
 
     <dl>
-      <div><dt>Экономия энергии</dt><dd><span data-o="kwh">11 000</span> кВт·ч в год</dd></div>
-      <div><dt>Потребление ниже на</dt><dd><span data-o="share">55</span>%</dd></div>
-      <div data-payback hidden><dt>Окупаемость светильников</dt><dd><span data-o="payback"></span></dd></div>
+      <div><dt>{t.energySaved}</dt><dd><span data-o="kwh">11 000</span> {t.kwhPerYear}</dd></div>
+      <div><dt>{t.lower}</dt><dd><span data-o="share">55</span>%</dd></div>
+      <div data-payback hidden><dt>{t.payback}</dt><dd><span data-o="payback"></span></dd></div>
     </dl>
 
-    <a class="btn" data-calc-send href="#" rel="noopener">Отправить расчёт в WhatsApp</a>
-    <p class="note">Оценочный расчёт только по электроэнергии. Тариф и мощности замените своими.</p>
+    <a class="btn" data-calc-send href="#" rel="noopener">{t.send}</a>
+    <p class="note">{t.note}</p>
   </div>
 </form>
 

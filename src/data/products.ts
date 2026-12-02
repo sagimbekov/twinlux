@@ -7,13 +7,25 @@
 //   extra     - products that are not in the price list: { code, name, unit, section, image? }
 //               (section is the name or the address of an existing section, e.g. "led-paneli")
 //   overrides - per product code: { name?, summary?, description?: string[], specs?: [label, value][], image? }
+//               The same keys inside "kk" and "en" give the Kazakh and English text of that product:
+//               { "name": "…", "kk": { "name": "…" }, "en": { "name": "…" } }
 //   pictures  - per product code: corrections to the picture file (crop, quarter turn). They are applied by
 //               scripts/optimize-product-images.mjs, which explains the format.
+//
+// Languages. The texts in SECTIONS below are Russian. Kazakh and English section texts, the names of the spec
+// rows and the word lists that translate product names are in src/i18n/catalog.kk.ts and catalog.en.ts.
+// Addresses (slugs) are made from the Russian name and are the same in every language.
 import catalog from './catalog.json';
 import edits from './catalog-edits.json';
-import { href } from './site';
+import { DEFAULT_LANG, LANGS, fill, lhref, type Lang } from '../i18n';
+import type { CatalogWords, NameRule } from '../i18n/catalog.ru';
+import wordsRu from '../i18n/catalog.ru';
+import wordsKk from '../i18n/catalog.kk';
+import wordsEn from '../i18n/catalog.en';
 
 export interface Category {
+  /** Language of the texts; links made from this entry lead to pages in the same language. */
+  lang: Lang;
   slug: string;
   name: string;
   /** Short name for menus and breadcrumbs. */
@@ -29,6 +41,7 @@ export interface Category {
 }
 
 export interface Product {
+  lang: Lang;
   slug: string;
   code: string;
   category: string;
@@ -47,7 +60,7 @@ export interface Product {
 }
 
 // Sections of the price list, in its order, with the texts the site needs.
-const SECTIONS: Record<string, Category> = {
+const SECTIONS: Record<string, Omit<Category, 'lang'>> = {
   'LED ПАНЕЛИ': {
     slug: 'led-paneli', name: 'Светодиодные панели', short: 'LED-панели',
     title: 'Светодиодные панели оптом в Алматы',
@@ -214,110 +227,186 @@ function cleanName(raw: string) {
   return name;
 }
 
-const COLOURS: Record<string, string> = { WH: 'белый', WHITE: 'белый', BK: 'чёрный', BLACK: 'чёрный', BL: 'чёрный', GR: 'серый' };
+const WORDS: Record<Lang, CatalogWords> = { ru: wordsRu, kk: wordsKk, en: wordsEn };
+const COLOURS: Record<string, keyof CatalogWords['colour']> = { WH: 'white', WHITE: 'white', BK: 'black', BLACK: 'black', BL: 'black', GR: 'grey' };
 
-/** Reads the specs that are written into the product name. */
-function parseSpecs(name: string, code: string, unit: string): [string, string][] {
-  const specs: [string, string][] = [['Код', code]];
+type SpecKey = keyof CatalogWords['spec'];
+interface Spec { key: SpecKey; value: string }
+
+/** Reads the specs that are written into the (Russian) product name and words them in the given language. */
+function parseSpecs(name: string, code: string, unit: string, words: CatalogWords): Spec[] {
+  const { unit: u, value: v } = words;
+  const specs: Spec[] = [{ key: 'code', value: code }];
+  const add = (key: SpecKey, value: string) => specs.push({ key, value });
   const power = name.match(/(\d+\s?[x×х]\s?\d+|\d+(?:[–-]\d+)?)\s?W\b/i);
-  if (power) specs.push(['Мощность', power[1].replace(/\s?[xх×]\s?/, '×') + ' Вт']);
-  if (/3CCT/i.test(name)) specs.push(['Цветовая температура', '3CCT, три режима']);
+  if (power) add('power', power[1].replace(/\s?[xх×]\s?/, '×') + ' ' + u.w);
+  if (/3CCT/i.test(name)) add('cct', v.threeModes);
   else {
     const kelvin = name.match(/\b(\d{4})\s?K\b/);
-    if (kelvin) specs.push(['Цветовая температура', kelvin[1] + ' K']);
+    if (kelvin) add('cct', kelvin[1] + ' K');
   }
   const ip = name.match(/\bIP\s?(\d{2})\b/);
-  if (ip) specs.push(['Степень защиты', 'IP' + ip[1]]);
+  if (ip) add('ip', 'IP' + ip[1]);
   const size = name.match(/\b(\d{3,4})\s?[×xх]\s?(\d{3,4})\b/);
-  if (size) specs.push(['Размер', `${size[1]} × ${size[2]} мм`]);
+  if (size) add('size', `${size[1]} × ${size[2]} ${u.mm}`);
   const round = name.match(/\bD(\d{2,4})(?:\s?[xх×]\s?(\d{2,4})|\s?H(\d{2,4}))?/);
-  if (round) specs.push(['Размер', `диаметр ${round[1]} мм` + (round[2] || round[3] ? `, высота ${round[2] || round[3]} мм` : '')]);
+  if (round) add('size', round[2] || round[3] ? fill(v.diameterHeight, { d: round[1], h: round[2] || round[3] }) : fill(v.diameter, { d: round[1] }));
   const length = name.match(/\b(\d{3,4})\s?мм\b/);
-  if (length && !size) specs.push(['Длина', `${length[1]} мм`]);
+  if (length && !size) add('length', `${length[1]} ${u.mm}`);
   const volts = name.match(/\b(\d{2,3})\s?V\b/);
-  if (volts) specs.push(['Напряжение', `${volts[1]} В`]);
+  if (volts) add('voltage', `${volts[1]} ${u.v}`);
   const poles = name.match(/\b([1-4])P\b/);
-  if (poles) specs.push(['Число полюсов', poles[1]]);
+  if (poles) add('poles', poles[1]);
   const amps = name.match(/\b(\d{1,3})\s?A\b/);
-  if (amps && poles) specs.push(['Номинальный ток', `${amps[1]} А`]);
+  if (amps && poles) add('current', `${amps[1]} ${u.a}`);
   const breaking = name.match(/\b(\d+)\s?kA\b/);
-  if (breaking) specs.push(['Отключающая способность', `${breaking[1]} кА`]);
+  if (breaking) add('breaking', `${breaking[1]} ${u.ka}`);
   const leak = name.match(/\b(\d+)\s?mA\b/);
-  if (leak) specs.push(['Ток утечки', `${leak[1]} мА`]);
-  if (/датчик|RADAR/i.test(name)) specs.push(['Датчик', /движения/i.test(name) ? 'Датчик движения' : 'Микроволновый датчик']);
+  if (leak) add('leak', `${leak[1]} ${u.ma}`);
+  if (/датчик|RADAR/i.test(name)) add('sensor', /движения/i.test(name) ? v.motion : v.microwave);
   const hours = name.match(/(\d(?:,\d)?)\s?ч\b/i);
-  if (hours) specs.push(['Автономная работа', `${hours[1]} ч`]);
-  const colours = [...new Set((name.match(/\b(WH|WHITE|BK|BLACK|BL|GR)\b/g) || []).map((c) => COLOURS[c]))];
-  if (colours.length) specs.push(['Цвет корпуса', colours.join(' или ')]);
-  specs.push(['Единица', unit === 'упак' ? 'упаковка' : 'штука']);
+  if (hours) add('autonomy', `${u.h === 'h' ? hours[1].replace(',', '.') : hours[1]} ${u.h}`);
+  const colours = [...new Set((name.match(/\b(WH|WHITE|BK|BLACK|BL|GR)\b/g) || []).map((c) => words.colour[COLOURS[c]]))];
+  if (colours.length) add('colour', colours.join(v.or));
+  add('unit', unit === 'упак' ? v.pack : v.piece);
   return specs;
 }
 
-export const categories: Category[] = catalog.sections.map(
-  (section) => SECTIONS[section] ?? { slug: slugify(section), name: section, short: section, title: section, description: section, intro: '', about: '', uses: [], solutions: [] }
-);
+const CYRILLIC = /[А-Яа-яЁёҒғҚқҢңӨөҰұҮүІіӘәҺһ]/;
+/** Russian designations that are part of a model name and stay as they are in every language. */
+const MODEL_WORDS = /ДКУ|ДСП|ДПО|ШЫҒУ\/ВЫХОД\/EXIT/g;
+// Each translated piece is set aside as one private character, so a later rule cannot touch it.
+const HOLD = 0xe000;
 
-interface Edit { name?: string; summary?: string; description?: string[]; specs?: [string, string][]; image?: string }
+function compileRules(rules: NameRule[]): [RegExp, string][] {
+  return rules.map(([from, to]) => {
+    if (from instanceof RegExp) return [new RegExp(from.source, from.flags.includes('g') ? from.flags : from.flags + 'g'), to];
+    const phrase = from.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&');
+    // A phrase is matched as whole words, in any letter case.
+    return [new RegExp(`(?<![А-Яа-яЁё])${phrase}(?![А-Яа-яЁё])`, 'gi'), to];
+  });
+}
+
+/**
+ * Words a Russian product name in another language: the general words are replaced by the rules of that language,
+ * model names, codes and sizes stay. Returns nothing when a Russian word is left that no rule covers.
+ */
+function translateName(name: string, rules: [RegExp, string][]): string | undefined {
+  if (!rules.length) return undefined;
+  const held: string[] = [];
+  let text = name;
+  for (const [pattern, to] of rules) {
+    text = text.replace(pattern, (...match) => {
+      const groups = match.slice(1, -2) as (string | undefined)[];
+      held.push(to.replace(/\$(\d)/g, (_, n) => groups[Number(n) - 1] ?? ''));
+      return String.fromCharCode(HOLD + held.length - 1);
+    });
+  }
+  if (CYRILLIC.test(text.replace(MODEL_WORDS, ''))) return undefined;
+  const restore = (value: string): string => value.replace(/[-]/g, (char) => restore(held[char.charCodeAt(0) - HOLD]));
+  const result = restore(text).replace(/\s+/g, ' ').replace(/\s([,)])/g, '$1').trim();
+  return result.charAt(0).toUpperCase() + result.slice(1);
+}
+
+interface Text { name?: string; summary?: string; description?: string[]; specs?: [string, string][] }
+interface Edit extends Text { image?: string; kk?: Text; en?: Text }
 interface Item { code: string; name: string; unit?: string; section: string; image?: string }
 const hidden = new Set<string>(edits.hidden as string[]);
 const overrides = edits.overrides as Record<string, Edit>;
 const items: Item[] = [...(catalog.products as Item[]), ...(edits.extra as Item[])].filter((item) => !hidden.has(item.code));
 
-const taken = new Set<string>();
-export const products: Product[] = items.map((item) => {
-  const edit = overrides[item.code] ?? {};
-  const category = SECTIONS[item.section] ?? categories.find((c) => c.slug === item.section || c.name === item.section)!;
-  const name = edit.name ?? cleanName(item.name);
-  let slug = slugify(name);
-  if (taken.has(slug)) slug = `${slug}-${slugify(item.code)}`;
-  taken.add(slug);
-  const specs = parseSpecs(name, item.code, item.unit ?? 'шт');
-  // Specs written by hand replace a parsed row with the same label or are added before the unit row.
-  for (const [label, value] of edit.specs ?? []) {
-    const row = specs.find(([key]) => key === label);
-    if (row) row[1] = value;
-    else specs.splice(specs.length - 1, 0, [label, value]);
-  }
-  const pick = (label: string) => specs.find(([key]) => key === label)?.[1];
-  const main = [pick('Мощность'), pick('Цветовая температура')?.replace(', три режима', ''), pick('Степень защиты'), pick('Номинальный ток')].filter(Boolean) as string[];
-  const cct = /3CCT/i.test(name);
-  const facts = [
-    pick('Мощность') && `мощность ${pick('Мощность')}`,
-    pick('Цветовая температура') && `цветовая температура ${pick('Цветовая температура')}`,
-    pick('Степень защиты') && `степень защиты ${pick('Степень защиты')}`,
-    pick('Размер') && `размер ${pick('Размер')}`,
-    pick('Номинальный ток') && `номинальный ток ${pick('Номинальный ток')}`,
-  ].filter(Boolean);
-  const description = [`${name}. ${category.about}`];
-  if (facts.length) description.push(`Основные параметры: ${facts.join(', ')}.`);
-  if (cct) description.push('Функция 3CCT позволяет выбрать тёплый, нейтральный или холодный свет при монтаже.');
-  return {
-    slug,
-    code: item.code,
-    category: category.slug,
-    name,
-    unit: item.unit ?? 'шт',
-    summary: edit.summary ?? (main.length ? main.join(', ') : category.short),
-    description: edit.description ?? description,
-    specs,
-    cct,
-    image: edit.image ?? item.image,
-    uses: category.uses,
-    solutions: category.solutions,
-  };
-});
+/** A product names its section by the heading in the price list, by the address of the section or by its Russian name. */
+const sectionSlug = (section: string) =>
+  SECTIONS[section]?.slug ?? Object.values(SECTIONS).find((c) => c.slug === section || c.name === section)?.slug ?? slugify(section);
 
-// Circuit breakers share one picture per pole count in the price list.
-for (const product of products) {
-  if (product.image || product.category !== 'avtomaticheskie-vyklyuchateli') continue;
-  const poles = product.name.match(/\b[1-4]P\b/)?.[0];
-  product.image = products.find((p) => p.category === product.category && p.image && poles && p.name.includes(poles))?.image;
+/** Product names that stayed in Russian in another language: shown once at build time. */
+const untranslated: Record<string, string[]> = {};
+
+function build(lang: Lang): { categories: Category[]; products: Product[] } {
+  const words = WORDS[lang];
+  const rules = compileRules(words.names);
+  const localSection = (section: Omit<Category, 'lang'>): Category => ({ ...section, ...(words.sections[section.slug] ?? {}), lang });
+
+  const categories: Category[] = catalog.sections.map((section) =>
+    localSection(SECTIONS[section] ?? { slug: slugify(section), name: section, short: section, title: section, description: section, intro: '', about: '', uses: [], solutions: [] })
+  );
+
+  const taken = new Set<string>();
+  const products: Product[] = items.map((item) => {
+    const edit = overrides[item.code] ?? {};
+    // Hand-written texts: the Russian ones are at the top level of the edit, the others under "kk" and "en".
+    const text: Text = lang === DEFAULT_LANG ? edit : (edit[lang as 'kk' | 'en'] ?? {});
+    const category = categories.find((c) => c.slug === sectionSlug(item.section))!;
+    // The address and the parsed specs always come from the Russian name, so they match in every language.
+    const russian = edit.name ?? cleanName(item.name);
+    let slug = slugify(russian);
+    if (taken.has(slug)) slug = `${slug}-${slugify(item.code)}`;
+    taken.add(slug);
+    let name = russian;
+    if (lang !== DEFAULT_LANG) {
+      const translated = text.name ?? translateName(russian, rules);
+      if (translated) name = translated;
+      else (untranslated[lang] ??= []).push(`${item.code}  ${russian}`);
+    }
+    const specs = parseSpecs(russian, item.code, item.unit ?? 'шт', words);
+    const rows: [string, string][] = specs.map((spec) => [words.spec[spec.key], spec.value]);
+    // Specs written by hand replace a parsed row with the same label or are added before the unit row.
+    for (const [label, value] of text.specs ?? []) {
+      const row = rows.find(([key]) => key === label);
+      if (row) row[1] = value;
+      else rows.splice(rows.length - 1, 0, [label, value]);
+    }
+    const pick = (key: SpecKey) => rows.find(([label]) => label === words.spec[key])?.[1];
+    const cct = /3CCT/i.test(russian);
+    const main = [pick('power'), cct ? '3CCT' : pick('cct'), pick('ip'), pick('current')].filter(Boolean) as string[];
+    const facts = (['power', 'cct', 'ip', 'size', 'current'] as const)
+      .filter((key) => pick(key))
+      .map((key) => fill(words.text[key], { v: pick(key)! }));
+    const description = [`${name}. ${category.about}`];
+    if (facts.length) description.push(fill(words.text.params, { facts: facts.join(', ') }));
+    if (cct) description.push(words.text.cctNote);
+    return {
+      lang,
+      slug,
+      code: item.code,
+      category: category.slug,
+      name,
+      unit: item.unit ?? 'шт',
+      summary: text.summary ?? (main.length ? main.join(', ') : category.short),
+      description: text.description ?? description,
+      specs: rows,
+      cct,
+      image: edit.image ?? item.image,
+      uses: category.uses,
+      solutions: category.solutions,
+    };
+  });
+
+  // Circuit breakers share one picture per pole count in the price list.
+  for (const product of products) {
+    if (product.image || product.category !== 'avtomaticheskie-vyklyuchateli') continue;
+    const poles = product.name.match(/\b[1-4]P\b/)?.[0];
+    product.image = products.find((p) => p.category === product.category && p.image && poles && p.name.includes(poles))?.image;
+  }
+  return { categories, products };
 }
 
-export const categoryBySlug = (slug: string) => categories.find((c) => c.slug === slug)!;
-export const productsIn = (category: string) => products.filter((p) => p.category === category);
-export const productByCode = (code: string) => products.find((p) => p.code === code)!;
-export const productUrl = (p: Product) => href(`/catalog/${p.category}/${p.slug}/`);
-export const categoryUrl = (c: Category) => href(`/catalog/${c.slug}/`);
+const built = Object.fromEntries(LANGS.map((l) => [l.lang, build(l.lang)])) as Record<Lang, ReturnType<typeof build>>;
+for (const [lang, names] of Object.entries(untranslated)) {
+  console.warn(`[catalog] ${names.length} product name(s) are shown in Russian on the "${lang}" pages. Add words to src/i18n/catalog.${lang}.ts or a name in catalog-edits.json:\n  ${names.join('\n  ')}`);
+}
+
+/** Sections and products with texts in the given language. */
+export const catalogFor = (lang: Lang) => built[lang];
+
+/** The Russian catalog. Pages take theirs from catalogFor(lang). */
+export const categories: Category[] = built[DEFAULT_LANG].categories;
+export const products: Product[] = built[DEFAULT_LANG].products;
+
+export const categoryBySlug = (slug: string, lang: Lang = DEFAULT_LANG) => built[lang].categories.find((c) => c.slug === slug)!;
+export const productsIn = (category: string, lang: Lang = DEFAULT_LANG) => built[lang].products.filter((p) => p.category === category);
+export const productByCode = (code: string, lang: Lang = DEFAULT_LANG) => built[lang].products.find((p) => p.code === code)!;
+export const productUrl = (p: Product) => lhref(p.lang, `/catalog/${p.category}/${p.slug}/`);
+export const categoryUrl = (c: Category) => lhref(c.lang, `/catalog/${c.slug}/`);
 /** Products with a picture first: used wherever only a few are shown. */
 export const withPicturesFirst = (list: Product[]) => [...list].sort((a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image)));

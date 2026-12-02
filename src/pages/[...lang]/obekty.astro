@@ -1,29 +1,38 @@
 ---
-import Base from '../layouts/Base.astro';
-import Cta from '../components/Cta.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import { hasSamples, projects } from '../data/projects';
+import Base from '../../layouts/Base.astro';
+import Cta from '../../components/Cta.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { hasSamples, projectsFor } from '../../data/projects';
+import { langPaths, ui, useLang } from '../../i18n';
+
+// One copy of the page per language. The texts are in the `projects` part of src/i18n/ui.*.ts.
+export const getStaticPaths = langPaths;
+
+const lang = useLang(Astro);
+const t = ui(lang);
+const p = t.projects;
+const projects = projectsFor(lang);
 ---
 
 <Base
-  title="Объекты: где работают светильники Twinlux"
-  description="Объекты, на которые Twinlux поставил светодиодные светильники: офисы, школы, склады, паркинги и территории предприятий в Казахстане."
-  crumbs={[{ name: 'Объекты', href: '/obekty/' }]}
+  title={p.title}
+  description={p.description}
+  crumbs={[{ name: t.nav.projects, href: '/obekty/' }]}
   noindex={hasSamples}
 >
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <h1>Объекты</h1>
-        <p class="lead">Куда мы поставляли светильники и что именно. По каждому объекту указаны модели и количество.</p>
-        {hasSamples && <p class="warn">Карточки с пометкой «образец» показывают, как будет выглядеть раздел. Это не настоящие объекты.</p>}
+        <h1>{p.h1}</h1>
+        <p class="lead">{p.lead}</p>
+        {hasSamples && <p class="warn">{p.sampleWarning}</p>}
       </div>
       <div class="grid three">
         {projects.map((project) => <ProjectCard project={project} />)}
       </div>
     </div>
   </section>
-  <Cta title="Подберём свет для похожего объекта" text="Расскажите, что нужно осветить. Пришлём подбор моделей и цены." message="Здравствуйте! Нужно освещение для объекта. Помогите подобрать светильники." />
+  <Cta title={p.ctaTitle} text={p.ctaText} message={t.wa.projects} />
 </Base>
 
 <style>

@@ -3,13 +3,13 @@
 // It shows what "3CCT" means instead of describing it.
 import { Image } from 'astro:assets';
 import photo from '../assets/scenes/scene-01-office-16x9.jpg';
-import { href, whatsappLink } from '../data/site';
+import { whatsappLink } from '../data/site';
+import { lhref, ui, useLang } from '../i18n';
 
-const modes = [
-  { name: 'Тёплый', text: 'Зоны отдыха, гостиницы, жильё' },
-  { name: 'Нейтральный', text: 'Офисы, классы, магазины' },
-  { name: 'Холодный', text: 'Склады, производство, улицы' },
-];
+const lang = useLang(Astro);
+const t = ui(lang);
+
+const modes = t.scenes.cct.modes;
 ---
 
 <section class="scene cct" data-scene="cct" data-step="0" aria-labelledby="cct-title" style="--scene-h:270vh">
@@ -22,7 +22,7 @@ const modes = [
     </div>
     <div class="wrap scene-body">
       <div class="scene-text">
-        <h2 id="cct-title">Один светильник, три цветовые температуры</h2>
+        <h2 id="cct-title">{t.scenes.cct.title}</h2>
       </div>
       <div class="scene-num" aria-hidden="true"><span data-cct-k>3000</span> K</div>
       <div class="scale" aria-hidden="true">
@@ -33,8 +33,8 @@ const modes = [
         {modes.map((mode, i) => <p class="mode" data-at={i}><b>{mode.name}.</b> {mode.text}</p>)}
       </div>
       <div class="actions">
-        <a class="btn" href={href('/catalog/led-paneli/')}>Светильники 3CCT</a>
-        <a class="btn ghost" href={whatsappLink('Здравствуйте! Интересуют светильники 3CCT. Пришлите, пожалуйста, прайс.')} rel="noopener">Запросить прайс</a>
+        <a class="btn" href={lhref(lang, '/catalog/led-paneli/')}>{t.scenes.cct.button}</a>
+        <a class="btn ghost" href={whatsappLink(t.wa.cct)} rel="noopener">{t.common.requestPrice}</a>
       </div>
     </div>
   </div>

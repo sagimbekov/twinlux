@@ -1,33 +1,41 @@
 ---
-import Base from '../layouts/Base.astro';
-import { site, whatsappLink } from '../data/site';
+import Base from '../../layouts/Base.astro';
+import { whatsappLink } from '../../data/site';
+import { company, fill, langPaths, ui, useLang } from '../../i18n';
 
+// One copy of the page per language. The texts are in the `contacts` part of src/i18n/ui.*.ts.
+export const getStaticPaths = langPaths;
+
+const lang = useLang(Astro);
+const t = ui(lang);
+const site = company(lang);
+const c = t.contacts;
 const mapUrl = 'https://yandex.kz/maps/ru/org/twinlux/216289130150/';
 ---
 
 <Base
-  title="Контакты Twinlux в Алматы"
-  description={`Twinlux, светотехника: ${site.city}, ${site.street}, ${site.office}. Телефон ${site.phone}. Оптовые поставки светодиодных светильников по Казахстану.`}
-  crumbs={[{ name: 'Контакты', href: '/kontakty/' }]}
+  title={c.title}
+  description={fill(c.description, { descriptor: site.descriptor, city: site.city, street: site.street, office: site.office, phone: site.phone })}
+  crumbs={[{ name: t.nav.contacts, href: '/kontakty/' }]}
 >
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <h1>Контакты</h1>
-        <p class="lead">Напишите или позвоните: подберём светильники под объект и пришлём прайс-лист.</p>
+        <h1>{c.h1}</h1>
+        <p class="lead">{c.lead}</p>
       </div>
       <div class="grid two">
         <address class="tile card-like">
-          <b>Телефон и почта</b>
+          <b>{c.phoneMail}</b>
           <a href={`tel:${site.phoneHref}`}>{site.phone}</a>
           <a href={`mailto:${site.email}`}>{site.email}</a>
-          <a href={whatsappLink()} rel="noopener">Написать в WhatsApp</a>
+          <a href={whatsappLink(t.wa.price)} rel="noopener">{t.common.whatsapp}</a>
         </address>
         <address class="tile card-like">
-          <b>Адрес</b>
+          <b>{c.address}</b>
           <span>{site.city}, {site.street}</span>
           <span>{site.office}</span>
-          <a href={mapUrl} rel="noopener">Открыть на Яндекс Картах</a>
+          <a href={mapUrl} rel="noopener">{c.map}</a>
         </address>
       </div>
     </div>

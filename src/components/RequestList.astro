@@ -1,24 +1,27 @@
 ---
 // The request list: a button that appears once something is added, and a panel with the chosen
 // luminaires. Sending opens WhatsApp with the whole list as one message. Kept in the browser only.
+import { ui, useLang } from '../i18n';
+
+const t = ui(useLang(Astro)).request;
 ---
 
 <button class="request-fab" type="button" data-request-open>
-  Заявка <b data-request-count>0</b>
+  {t.button} <b data-request-count>0</b>
 </button>
 
 <dialog class="request" data-request-dialog aria-labelledby="request-title">
   <div class="request-head">
-    <h2 id="request-title">Ваша заявка</h2>
-    <button type="button" class="close" data-request-close aria-label="Закрыть">×</button>
+    <h2 id="request-title">{t.title}</h2>
+    <button type="button" class="close" data-request-close aria-label={t.close}>×</button>
   </div>
-  <p class="muted" data-request-empty>Список пуст. Добавьте светильники кнопкой «В заявку».</p>
+  <p class="muted" data-request-empty>{t.empty}</p>
   <ul class="items" data-request-items></ul>
   <div class="request-foot" data-request-foot hidden>
     <p class="muted" data-request-summary></p>
     <div class="actions">
-      <a class="btn" data-request-send href="#" rel="noopener">Отправить в WhatsApp</a>
-      <button class="btn ghost" type="button" data-request-clear>Очистить</button>
+      <a class="btn" data-request-send href="#" rel="noopener">{t.send}</a>
+      <button class="btn ghost" type="button" data-request-clear>{t.clear}</button>
     </div>
   </div>
 </dialog>

@@ -1,36 +1,48 @@
 ---
 import { Image } from 'astro:assets';
-import Base from '../layouts/Base.astro';
-import CctScene from '../components/CctScene.astro';
-import IpScene from '../components/IpScene.astro';
-import PowerScene from '../components/PowerScene.astro';
-import SavingsCalc from '../components/SavingsCalc.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import FireLogo from '../components/FireLogo.astro';
-import { projects } from '../data/projects';
-import heroPhoto from '../assets/scenes/scene-01-office-4x3.jpg';
-import { href, site, whatsappLink } from '../data/site';
-import { categories, categoryUrl, products } from '../data/products';
-import { solutions, solutionUrl } from '../data/solutions';
+import Base from '../../layouts/Base.astro';
+import CctScene from '../../components/CctScene.astro';
+import IpScene from '../../components/IpScene.astro';
+import PowerScene from '../../components/PowerScene.astro';
+import SavingsCalc from '../../components/SavingsCalc.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import FireLogo from '../../components/FireLogo.astro';
+import { projectsFor } from '../../data/projects';
+import heroPhoto from '../../assets/scenes/scene-01-office-4x3.jpg';
+import { href, whatsappLink } from '../../data/site';
+import { catalogFor, categoryUrl } from '../../data/products';
+import { solutionsFor, solutionUrl } from '../../data/solutions';
+import { company, fill, langInfo, langPaths, lhref, ui, useLang } from '../../i18n';
+
+// One copy of the page per language: /, /kz/ and /en/. The texts are in the `home` part of src/i18n/ui.*.ts.
+export const getStaticPaths = langPaths;
+
+const lang = useLang(Astro);
+const t = ui(lang);
+const site = company(lang);
+const { categories, products } = catalogFor(lang);
+const solutions = solutionsFor(lang);
+const projects = projectsFor(lang);
 
 const abs = (path: string) => new URL(href(path), Astro.site).href;
+const home = lhref(lang, '/');
 
 const schema = [
   {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    '@id': abs('/#website'),
-    url: abs('/'),
+    '@id': abs(home) + '#website',
+    url: abs(home),
     name: site.name,
-    inLanguage: 'ru',
+    inLanguage: langInfo(lang).html,
     publisher: { '@id': abs('/#organization') },
   },
   {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
     '@id': abs('/#store'),
-    name: `${site.name}, светотехника`,
-    url: abs('/'),
+    name: `${site.name}, ${site.descriptor}`,
+    url: abs(home),
     image: abs('/og-default.jpg'),
     telephone: site.phoneHref,
     email: site.email,
@@ -41,15 +53,15 @@ const schema = [
       addressCountry: site.country,
     },
     geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lon },
-    areaServed: { '@type': 'Country', name: 'Казахстан' },
+    areaServed: { '@type': 'Country', name: site.countryName },
     parentOrganization: { '@id': abs('/#organization') },
   },
 ];
 ---
 
 <Base
-  title="Светодиодные светильники оптом в Алматы и Казахстане — Twinlux"
-  description="Twinlux поставляет светодиодные светильники для офисов, школ, складов и улиц: LED-панели, герметичные IP65, промышленные и уличные. Оптом по Казахстану, подбор под проект."
+  title={t.home.title}
+  description={t.home.description}
   schema={schema}
 >
   <div class="intro" data-intro aria-hidden="true">
@@ -61,22 +73,22 @@ const schema = [
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-text">
-        <h1>Светодиодные светильники для офисов, школ и складов</h1>
-        <p class="lead">Оптом по Казахстану. Подберём под ваш объект.</p>
+        <h1>{t.home.h1}</h1>
+        <p class="lead">{t.home.lead}</p>
         <div class="actions">
-          <a class="btn" href={whatsappLink()} rel="noopener">Запросить прайс</a>
-          <a class="btn ghost" href={href('/catalog/')}>Открыть каталог</a>
+          <a class="btn" href={whatsappLink(t.wa.price)} rel="noopener">{t.common.requestPrice}</a>
+          <a class="btn ghost" href={lhref(lang, '/catalog/')}>{t.common.openCatalog}</a>
         </div>
-        <ul class="chips" aria-label="Что есть в каталоге">
-          <li>IP65 и IP66</li>
+        <ul class="chips" aria-label={t.home.chipsLabel}>
+          <li>{t.home.chipIp}</li>
           <li>3CCT</li>
-          <li>{products.length} позиций в каталоге</li>
+          <li>{fill(t.home.chipCount, { n: products.length })}</li>
         </ul>
       </div>
       <div class="frame hero-photo" data-parallax>
         <Image
           src={heroPhoto}
-          alt="Светодиодные панели в потолке современного офиса"
+          alt={t.home.heroAlt}
           widths={[640, 960, heroPhoto.width]}
           sizes="(max-width: 860px) 100vw, 560px"
           loading="eager"
@@ -93,9 +105,9 @@ const schema = [
 
   <section class="section">
     <div class="wrap">
-      <nav class="cat-strip" aria-label="Разделы каталога">
+      <nav class="cat-strip" aria-label={t.common.catalogSections}>
         {categories.map((c) => <a href={categoryUrl(c)}>{c.short}</a>)}
-        <a class="all" href={href('/catalog/')}>Весь каталог</a>
+        <a class="all" href={lhref(lang, '/catalog/')}>{t.home.allCatalog}</a>
       </nav>
     </div>
   </section>
@@ -103,7 +115,7 @@ const schema = [
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <h2>Сколько вы сэкономите на замене</h2>
+        <h2>{t.home.calcTitle}</h2>
       </div>
       <SavingsCalc />
     </div>
@@ -111,7 +123,7 @@ const schema = [
 
   <section class="section objects">
     <div class="wrap">
-      <h2>Свет для вашего объекта</h2>
+      <h2>{t.home.objectsTitle}</h2>
       <ul class="lightup" data-lightup>
         {solutions.map((s) => <li><a href={solutionUrl(s)}>{s.name}</a></li>)}
       </ul>
@@ -121,12 +133,12 @@ const schema = [
   <section class="section" data-nosnippet>
     <div class="wrap">
       <div class="section-head">
-        <h2>Объекты</h2>
+        <h2>{t.home.projectsTitle}</h2>
       </div>
       <div class="grid three">
         {projects.slice(0, 3).map((project) => <ProjectCard project={project} />)}
       </div>
-      <p><a href={href('/obekty/')}>Все объекты</a></p>
+      <p><a href={lhref(lang, '/obekty/')}>{t.home.allProjects}</a></p>
     </div>
   </section>
 
@@ -134,11 +146,11 @@ const schema = [
     <div class="wrap">
       <div class="band final-band">
         <div>
-          <h2>Включим свет на вашем объекте</h2>
-          <p class="muted">Напишите, что нужно осветить. Пришлём подбор и цены.</p>
+          <h2>{t.home.finalTitle}</h2>
+          <p class="muted">{t.home.finalText}</p>
         </div>
         <div class="actions">
-          <a class="btn" href={whatsappLink('Здравствуйте! Нужно подобрать освещение для объекта.')} rel="noopener">Написать в WhatsApp</a>
+          <a class="btn" href={whatsappLink(t.wa.object)} rel="noopener">{t.common.whatsapp}</a>
           <a class="btn ghost" href={`tel:${site.phoneHref}`}>{site.phone}</a>
         </div>
       </div>
@@ -149,7 +161,7 @@ const schema = [
 <script>
   // Intro: the candle lights the name, then the name flies into the header logo and the page opens.
   // A click, a key or a scroll skips straight to the flight.
-  import { startFire } from '../scripts/fire.js';
+  import { startFire } from '../../scripts/fire.js';
 
   const root = document.documentElement;
   const intro = document.querySelector<HTMLElement>('[data-intro]');

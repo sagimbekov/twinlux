@@ -23,34 +23,36 @@ export const href = (path: string) => (!path.startsWith('/') || (base && path.st
 /** True on a preview build: such a site asks search engines not to index it. */
 export const isPreview = import.meta.env.PUBLIC_PREVIEW === '1';
 
-export const nav = [
-  { href: href('/catalog/'), label: 'Каталог' },
-  { href: href('/resheniya/'), label: 'Решения' },
-  { href: href('/partneram/'), label: 'Партнёрам' },
-  { href: href('/sertifikaty/'), label: 'Сертификаты' },
-  { href: href('/o-kompanii/'), label: 'О компании' },
-  { href: href('/kontakty/'), label: 'Контакты' },
-];
+/** The descriptor and the address in the other languages. Change them together with the Russian ones above. */
+export const siteTexts = {
+  ru: { descriptor: site.descriptor, city: site.city, street: site.street, office: site.office, countryName: 'Казахстан' },
+  kk: { descriptor: 'жарық техникасы', city: 'Алматы', street: 'Венецианов көшесі, 6/3', office: '3-қабат, 35-кабинет', countryName: 'Қазақстан' },
+  en: { descriptor: 'lighting', city: 'Almaty', street: '6/3 Venetsianov St.', office: 'floor 3, office 35', countryName: 'Kazakhstan' },
+};
+
+// Menus. `key` is the name of the label in the `nav` part of src/i18n/ui.*.ts;
+// the link is made for the language of the page by lhref() from src/i18n.
+export type NavKey = 'catalog' | 'solutions' | 'partners' | 'certificates' | 'about' | 'contacts' | 'projects' | 'calculator';
 
 /** The short menu in the header. Everything else lives in the footer. */
-export const headerNav = [
-  { href: href('/catalog/'), label: 'Каталог' },
-  { href: href('/resheniya/'), label: 'Решения' },
-  { href: href('/kontakty/'), label: 'Контакты' },
+export const headerNav: { path: string; key: NavKey }[] = [
+  { path: '/catalog/', key: 'catalog' },
+  { path: '/resheniya/', key: 'solutions' },
+  { path: '/kontakty/', key: 'contacts' },
 ];
 
 /** Links for the bottom row of the footer. */
-export const footerNav = [
-  { href: href('/obekty/'), label: 'Объекты' },
-  { href: href('/kalkulyator-ekonomii/'), label: 'Калькулятор экономии' },
-  { href: href('/partneram/'), label: 'Партнёрам' },
-  { href: href('/sertifikaty/'), label: 'Сертификаты' },
-  { href: href('/o-kompanii/'), label: 'О компании' },
-  { href: href('/kontakty/'), label: 'Контакты' },
+export const footerNav: { path: string; key: NavKey }[] = [
+  { path: '/obekty/', key: 'projects' },
+  { path: '/kalkulyator-ekonomii/', key: 'calculator' },
+  { path: '/partneram/', key: 'partners' },
+  { path: '/sertifikaty/', key: 'certificates' },
+  { path: '/o-kompanii/', key: 'about' },
+  { path: '/kontakty/', key: 'contacts' },
 ];
 
-/** WhatsApp link with a ready first message. */
-export function whatsappLink(text = 'Здравствуйте! Пришлите, пожалуйста, прайс-лист Twinlux.') {
+/** WhatsApp link with a ready first message. The message texts are in the `wa` part of src/i18n/ui.*.ts. */
+export function whatsappLink(text: string) {
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 }
 

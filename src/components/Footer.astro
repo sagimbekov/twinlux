@@ -1,9 +1,15 @@
 ---
 import Logo from './Logo.astro';
-import { footerNav, href, site } from '../data/site';
-import { categories, categoryUrl } from '../data/products';
-import { solutions, solutionUrl } from '../data/solutions';
+import { footerNav } from '../data/site';
+import { catalogFor, categoryUrl } from '../data/products';
+import { solutionsFor, solutionUrl } from '../data/solutions';
+import { company, lhref, ui, useLang } from '../i18n';
 
+const lang = useLang(Astro);
+const t = ui(lang);
+const site = company(lang);
+const { categories } = catalogFor(lang);
+const solutions = solutionsFor(lang);
 const year = new Date().getFullYear();
 ---
 
@@ -11,23 +17,23 @@ const year = new Date().getFullYear();
   <div class="wrap cols">
     <div class="about">
       <Logo id="footer-logo" />
-      <p>Светодиодные светильники для бизнеса. Оптовые поставки по Казахстану.</p>
+      <p>{t.footer.about}</p>
     </div>
-    <nav aria-label="Каталог">
-      <h2>Каталог</h2>
+    <nav aria-label={t.nav.catalog}>
+      <h2>{t.nav.catalog}</h2>
       <ul>
         {categories.slice(0, 7).map((c) => <li><a href={categoryUrl(c)}>{c.short}</a></li>)}
-        <li><a href={href('/catalog/')}>Все разделы</a></li>
+        <li><a href={lhref(lang, '/catalog/')}>{t.footer.allSections}</a></li>
       </ul>
     </nav>
-    <nav aria-label="Решения">
-      <h2>Решения</h2>
+    <nav aria-label={t.nav.solutions}>
+      <h2>{t.nav.solutions}</h2>
       <ul>
         {solutions.map((s) => <li><a href={solutionUrl(s)}>{s.name}</a></li>)}
       </ul>
     </nav>
     <div>
-      <h2>Контакты</h2>
+      <h2>{t.nav.contacts}</h2>
       <ul>
         <li><a href={`tel:${site.phoneHref}`}>{site.phone}</a></li>
         <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
@@ -38,10 +44,10 @@ const year = new Date().getFullYear();
   </div>
   <div class="wrap base">
     <span>© {year} {site.name}</span>
-    <span class="links">{footerNav.map((item) => <a href={item.href}>{item.label}</a>)}</span>
+    <span class="links">{footerNav.map((item) => <a href={lhref(lang, item.path)}>{t.nav[item.key]}</a>)}</span>
     <span class="light">
-      Свет
-      <button class="switch" type="button" data-theme-toggle aria-pressed="false" aria-label="Включить свет: светлая тема">
+      {t.footer.light}
+      <button class="switch" type="button" data-theme-toggle aria-pressed="false" aria-label={t.js.themeOn}>
         <span class="knob"></span>
       </button>
     </span>

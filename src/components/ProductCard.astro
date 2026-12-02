@@ -3,10 +3,13 @@
 import ProductImage from './ProductImage.astro';
 import { productUrl, type Product } from '../data/products';
 import { whatsappLink } from '../data/site';
+import { fill, ui } from '../i18n';
 
 interface Props { product: Product }
 const { product } = Astro.props;
-const ask = whatsappLink(`Здравствуйте! Подскажите цену: ${product.name} (код ${product.code}).`);
+// The card speaks the language of the product it was given.
+const t = ui(product.lang);
+const ask = whatsappLink(fill(t.wa.productCard, { name: product.name, code: product.code }));
 ---
 
 <article class="card">
@@ -16,8 +19,8 @@ const ask = whatsappLink(`Здравствуйте! Подскажите цен�
     <span class="summary">{product.summary}</span>
   </a>
   <div class="card-actions">
-    <a class="ask" href={ask} rel="noopener">Узнать цену</a>
-    <button class="add" type="button" data-add data-slug={product.slug} data-name={product.name}>В заявку</button>
+    <a class="ask" href={ask} rel="noopener">{t.common.askPrice}</a>
+    <button class="add" type="button" data-add data-slug={product.slug} data-code={product.code} data-name={product.name}>{t.common.addToRequest}</button>
   </div>
 </article>
 
