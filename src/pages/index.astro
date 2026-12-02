@@ -10,7 +10,7 @@ import FireLogo from '../components/FireLogo.astro';
 import { projects } from '../data/projects';
 import heroPhoto from '../assets/scenes/scene-01-office-4x3.jpg';
 import { href, site, whatsappLink } from '../data/site';
-import { categories, categoryUrl } from '../data/products';
+import { categories, categoryUrl, products } from '../data/products';
 import { solutions, solutionUrl } from '../data/solutions';
 
 const abs = (path: string) => new URL(href(path), Astro.site).href;
@@ -70,7 +70,7 @@ const schema = [
         <ul class="chips" aria-label="Что есть в каталоге">
           <li>IP65 и IP66</li>
           <li>3CCT</li>
-          <li>от 18 до 150 Вт</li>
+          <li>{products.length} позиций в каталоге</li>
         </ul>
       </div>
       <div class="frame hero-photo" data-parallax>

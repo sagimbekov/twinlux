@@ -6,7 +6,7 @@ import ProductCard from '../../../components/ProductCard.astro';
 import Cta from '../../../components/Cta.astro';
 import { categoryBySlug, categoryUrl, products, productsIn, productUrl, type Product } from '../../../data/products';
 import { solutions, solutionUrl } from '../../../data/solutions';
-import { formatPrice, href, site, whatsappLink } from '../../../data/site';
+import { href, site, whatsappLink } from '../../../data/site';
 
 export function getStaticPaths() {
   return products.map((product) => ({
@@ -21,34 +21,24 @@ const category = categoryBySlug(product.category);
 const related = solutions.filter((s) => product.solutions.includes(s.slug));
 const siblings = productsIn(product.category).filter((p) => p.slug !== product.slug);
 const more = siblings.length ? siblings : products.filter((p) => p.slug !== product.slug).slice(0, 4);
-const message = `Здравствуйте! Интересует «${product.name}». Подскажите цену и наличие.`;
+const message = `Здравствуйте! Подскажите цену и наличие: ${product.name} (код ${product.code}).`;
 const abs = (path: string) => new URL(href(path), Astro.site).href;
 
-const scenes = import.meta.glob<{ default: ImageMetadata }>('../../../assets/scenes/*-4x3.jpg', { eager: true });
-const photo = product.scene ? scenes[`../../../assets/scenes/${product.scene}-4x3.jpg`]?.default : undefined;
+const photos = import.meta.glob<{ default: ImageMetadata }>('../../../assets/products/*.webp', { eager: true });
+const photo = product.image ? photos[`../../../assets/products/${product.image}.webp`]?.default : undefined;
 
-const description = `${product.name}: ${product.summary.toLowerCase()}. ${product.description[0]}`.slice(0, 300);
+const description = `${product.name}, код ${product.code}. ${product.summary}. Оптом по Казахстану, цена по запросу.`.slice(0, 300);
 const schema = [
   {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: product.name,
+    sku: product.code,
     description: product.description.join(' '),
-    image: abs(photo ? photo.src : `/img/products/${product.placeholder}`),
+    ...(photo ? { image: abs(photo.src) } : {}),
     category: category.name,
     brand: { '@type': 'Brand', name: site.name },
     additionalProperty: product.specs.map(([name, value]) => ({ '@type': 'PropertyValue', name, value })),
-    ...(product.price
-      ? {
-          offers: {
-            '@type': 'Offer',
-            url: abs(productUrl(product)),
-            price: product.price,
-            priceCurrency: 'KZT',
-            seller: { '@id': abs('/#organization') },
-          },
-        }
-      : {}),
   },
 ];
 ---
@@ -85,12 +75,9 @@ const schema = [
       <div class="summary">
         <h1>{product.name}</h1>
         <p class="lead">{product.description[0]}</p>
-        <p class="price">
-          {product.price ? formatPrice(product.price) : 'Цена по запросу'}
-          <small>{product.price ? 'Розничная цена. Оптовую цену пришлём по запросу.' : 'Цена зависит от объёма заказа.'}</small>
-        </p>
+        <p class="code">Код: {product.code}</p>
         <div class="actions">
-          <a class="btn" href={whatsappLink(message)} rel="noopener">Запросить цену</a>
+          <a class="btn" href={whatsappLink(message)} rel="noopener">Узнать цену</a>
           <a class="btn ghost" href={`tel:${site.phoneHref}`}>{site.phone}</a>
         </div>
         <div class="request-row" data-add-scope>
@@ -212,6 +199,12 @@ const schema = [
   .cct p {
     flex-basis: 100%;
     font-size: 14px;
+  }
+  .code {
+    color: var(--muted);
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+    margin-top: -10px;
   }
   .request-row {
     display: flex;

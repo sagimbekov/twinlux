@@ -3,7 +3,7 @@ import { href } from '../../data/site';
 import Base from '../../layouts/Base.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import Cta from '../../components/Cta.astro';
-import { categories, categoryUrl, products, productsIn, productUrl } from '../../data/products';
+import { categories, categoryUrl, products, productsIn, productUrl, withPicturesFirst } from '../../data/products';
 
 const abs = (path: string) => new URL(href(path), Astro.site).href;
 const schema = [
@@ -31,7 +31,7 @@ const schema = [
     <div class="wrap">
       <div class="section-head">
         <h1>Каталог светильников</h1>
-        <p class="lead">Светодиодные светильники для помещений, улиц и производств. Выберите раздел или сразу откройте нужную модель.</p>
+        <p class="lead">Светильники и электрика для помещений, улиц и производств: {products.length} позиций в {categories.length} разделах. Цены присылаем по запросу.</p>
       </div>
       <nav class="jump" aria-label="Разделы каталога">
         {categories.map((c) => <a href={categoryUrl(c)}>{c.short}</a>)}
@@ -48,8 +48,9 @@ const schema = [
             <p class="muted">{c.intro}</p>
           </div>
           <div class="grid">
-            {productsIn(c.slug).map((p) => <ProductCard product={p} />)}
+            {withPicturesFirst(productsIn(c.slug)).slice(0, 4).map((p) => <ProductCard product={p} />)}
           </div>
+          <p><a href={categoryUrl(c)}>Все товары раздела: {productsIn(c.slug).length}</a></p>
         </div>
       </section>
     ))

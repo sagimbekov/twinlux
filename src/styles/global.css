@@ -306,6 +306,29 @@ p {
   object-fit: cover;
 }
 
+/* Product pictures from the price list have a white ground. The tile is a lit studio backdrop,
+   and the picture is multiplied onto it, so the white ground disappears and only the product stays. */
+.frame.cutout {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(120% 105% at 50% 30%, #ffffff 0%, #eceef1 45%, #c9cdd5 100%);
+}
+
+.frame.cutout img {
+  object-fit: contain;
+  padding: 7%;
+  mix-blend-mode: multiply;
+}
+
+.frame.cutout .no-photo {
+  color: #6b7280;
+}
+
+.no-photo {
+  color: var(--muted);
+  font-size: 14px;
+}
+
 /* Spec table */
 .specs {
   width: 100%;

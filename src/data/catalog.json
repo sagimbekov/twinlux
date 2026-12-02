@@ -1,0 +1,1037 @@
+{
+ "sections": [
+  "LED ПАНЕЛИ",
+  "БАП",
+  "АЛЮМИНИЕВЫЕ LED СВЕТИЛЬНИКИ",
+  "Светильники LED",
+  "Светильники Magnetic",
+  "ГЕРМЕТИЧНЫЕ СВЕТИЛЬНИКИ",
+  "АВАРИЙНЫЕ СВЕТИЛЬНИКИ",
+  "ФАСАДНЫЕ СВЕТИЛЬНИКИ",
+  "ПРОЖЕКТОРЫ",
+  "Подвесные СВЕТИЛЬНИКИ HIGHBAY(ДСП)",
+  "КОНСОЛЬНЫЕ СВЕТИЛЬНИКИ (ДКУ)",
+  "СИЗЫ-КЛЕММЫ",
+  "РОЗЕТКИ-ВЫКЛЮЧАТЕЛИ",
+  "НАПОЛЬНЫЕ РОЗЕТКИ",
+  "АВТОМАТЫ"
+ ],
+ "products": [
+  {
+   "code": "001-05-42346",
+   "name": "Светодиодная панель 595×595 42W 3CCT TWINLUX",
+   "unit": "шт",
+   "section": "LED ПАНЕЛИ",
+   "image": "image38"
+  },
+  {
+   "code": "001-65-4250",
+   "name": "Светодиодная панель 595×595 42W 5000K IP65 TWINLUX",
+   "unit": "шт",
+   "section": "LED ПАНЕЛИ",
+   "image": "image39"
+  },
+  {
+   "code": "002-05-42346",
+   "name": "Светодиодная панель 600×600 42W 3CCT TWINLUX",
+   "unit": "шт",
+   "section": "LED ПАНЕЛИ",
+   "image": "image40"
+  },
+  {
+   "code": "004-05-24346",
+   "name": "Светодиодная панель 300×600 24W 3CCT TWINLUX",
+   "unit": "шт",
+   "section": "LED ПАНЕЛИ",
+   "image": "image41"
+  },
+  {
+   "code": "005-05-42346",
+   "name": "Светодиодная панель 295×1195 42W 3CCT TWINLUX",
+   "unit": "шт",
+   "section": "LED ПАНЕЛИ",
+   "image": "image42"
+  },
+  {
+   "code": "006-05-42346",
+   "name": "Светодиодная панель 300×1200 42W 3CCT TWINLUX",
+   "unit": "шт",
+   "section": "LED ПАНЕЛИ",
+   "image": "image43"
+  },
+  {
+   "code": "007-05-84346",
+   "name": "Светодиодная панель 595×1195 84W 3CCT TWINLUX",
+   "unit": "шт",
+   "section": "LED ПАНЕЛИ",
+   "image": "image44"
+  },
+  {
+   "code": "840-02-2400",
+   "name": "Блок аварийного питания (БАП) универсальный 3–50W TWINLUX",
+   "unit": "шт",
+   "section": "БАП",
+   "image": "image45"
+  },
+  {
+   "code": "840-02-1800",
+   "name": "Блок аварийного питания (БАП) для LED панелей 3–50W TWINLUX",
+   "unit": "шт",
+   "section": "БАП",
+   "image": "image46"
+  },
+  {
+   "code": "020-05-20346",
+   "name": "Алюминиевый LED светильник D220 H58 20W 3CCT WHITE TWINLUX",
+   "unit": "шт",
+   "section": "АЛЮМИНИЕВЫЕ LED СВЕТИЛЬНИКИ",
+   "image": "image88"
+  },
+  {
+   "code": "020-05-30346",
+   "name": "Алюминиевый LED светильник D300 H58 30W 3CCT WHITE TWINLUX",
+   "unit": "шт",
+   "section": "АЛЮМИНИЕВЫЕ LED СВЕТИЛЬНИКИ",
+   "image": "image89"
+  },
+  {
+   "code": "010-05-001",
+   "name": "Светильник LED INLINE 60W 3CCT BK TWINLUX",
+   "unit": "шт",
+   "section": "Светильники LED"
+  },
+  {
+   "code": "010-05-002",
+   "name": "Светильник LED TRAPEZ 60W 4000K BK TWINLUX",
+   "unit": "шт",
+   "section": "Светильники LED"
+  },
+  {
+   "code": "010-03-003",
+   "name": "Светильник LED RASTER 40W 3CCT BK TWINLUX",
+   "unit": "шт",
+   "section": "Светильники LED"
+  },
+  {
+   "code": "015-03-0001",
+   "name": "СВЕТИЛЬНИК LED MACARON SQ 40W 4000K BK TWINLUX",
+   "unit": "шт",
+   "section": "Светильники LED",
+   "image": "image47"
+  },
+  {
+   "code": "015-03-0002",
+   "name": "СВЕТИЛЬНИК LED MACARON SQ 40W 4000K RADAR BK TWINLUX",
+   "unit": "шт",
+   "section": "Светильники LED",
+   "image": "image47"
+  },
+  {
+   "code": "015-99-0001",
+   "name": "Комплект подвесов 1м для MACARON TWINLUX",
+   "unit": "шт",
+   "section": "Светильники LED",
+   "image": "image48"
+  },
+  {
+   "code": "030-03-0002",
+   "name": "Светильник LED INTEGRA 9W 3CCT TWINLUX",
+   "unit": "шт",
+   "section": "Светильники LED",
+   "image": "image49"
+  },
+  {
+   "code": "030-03-0003",
+   "name": "Светильник LED INTEGRA 12W 3CCT TWINLUX",
+   "unit": "шт",
+   "section": "Светильники LED",
+   "image": "image50"
+  },
+  {
+   "code": "030-03-0004",
+   "name": "Светильник LED INTEGRA 18W 3CCT TWINLUX",
+   "unit": "шт",
+   "section": "Светильники LED",
+   "image": "image51"
+  },
+  {
+   "code": "030-03-0005",
+   "name": "Светильник LED INTEGRA 24W 3CCT TWINLUX",
+   "unit": "шт",
+   "section": "Светильники LED",
+   "image": "image52"
+  },
+  {
+   "code": "030-03-0021",
+   "name": "Светильник LED CORE 6W 3CCT TWINLUX",
+   "unit": "шт",
+   "section": "Светильники LED",
+   "image": "image53"
+  },
+  {
+   "code": "031-03-0003",
+   "name": "Светильник LED DEEP 12W 3CCT WH/BK TWINLUX",
+   "unit": "шт",
+   "section": "Светильники LED",
+   "image": "image54"
+  },
+  {
+   "code": "031-03-0011",
+   "name": "Светильник LED POINT 12W 3CCT WH TWINLUX",
+   "unit": "шт",
+   "section": "Светильники LED",
+   "image": "image55"
+  },
+  {
+   "code": "035-03-0002",
+   "name": "Светильник LED NOVA 18W 3CCT WH/BK TWINLUX",
+   "unit": "шт",
+   "section": "Светильники LED",
+   "image": "image58"
+  },
+  {
+   "code": "035-03-0004",
+   "name": "Светильник LED NOVA 36W 3CCT WH/BK TWINLUX",
+   "unit": "шт",
+   "section": "Светильники LED",
+   "image": "image58"
+  },
+  {
+   "code": "040-03-0002",
+   "name": "Светильник LED CYLINDER 20W 4000K BK TWINLUX",
+   "unit": "шт",
+   "section": "Светильники LED",
+   "image": "image59"
+  },
+  {
+   "code": "038-05-0001",
+   "name": "Светильник LED AQUA 15W 4000K IP65 WH TWINLUX",
+   "unit": "шт",
+   "section": "Светильники LED",
+   "image": "image60"
+  },
+  {
+   "code": "038-05-0003",
+   "name": "Светильник LED QUAD 15W 4000K IP65 WH TWINLUX",
+   "unit": "шт",
+   "section": "Светильники LED",
+   "image": "image61"
+  },
+  {
+   "code": "040-03-0010",
+   "name": "Светильник LED BLOCK 12W 4000K WH TWINLUX",
+   "unit": "шт",
+   "section": "Светильники LED",
+   "image": "image62"
+  },
+  {
+   "code": "040-03-0017",
+   "name": "Светильник LED BLOCK 2x12W 4000K WH/BK TWINLUX",
+   "unit": "шт",
+   "section": "Светильники LED",
+   "image": "image63"
+  },
+  {
+   "code": "040-03-0023",
+   "name": "Светильник LED TUBIC 12W 4000K WH/BK TWINLUX",
+   "unit": "шт",
+   "section": "Светильники LED",
+   "image": "image64"
+  },
+  {
+   "code": "040-03-0026",
+   "name": "Светильник LED СUBIC 12W 4000K WH/BK TWINLUX",
+   "unit": "шт",
+   "section": "Светильники LED",
+   "image": "image65"
+  },
+  {
+   "code": "031-03-0031",
+   "name": "Светильник LED ALBA S 12W 3CCT WH TWINLUX",
+   "unit": "шт",
+   "section": "Светильники LED",
+   "image": "image72"
+  },
+  {
+   "code": "031-03-0032",
+   "name": "Светильник LED ALBA DUO 12W 3CCT WH TWINLUX",
+   "unit": "шт",
+   "section": "Светильники LED",
+   "image": "image73"
+  },
+  {
+   "code": "031-03-0033",
+   "name": "Светильник LED ALBA R 12W 3CCT WH TWINLUX",
+   "unit": "шт",
+   "section": "Светильники LED",
+   "image": "image77"
+  },
+  {
+   "code": "031-03-0034",
+   "name": "Светильник LED ALBA RC 12W 3CCT WH TWINLUX",
+   "unit": "шт",
+   "section": "Светильники LED",
+   "image": "image76"
+  },
+  {
+   "code": "035-05-0001",
+   "name": "Светильник LED ELIO 12W 3CCT WH/BK TWINLUX",
+   "unit": "шт",
+   "section": "Светильники LED",
+   "image": "image57"
+  },
+  {
+   "code": "035-05-0003",
+   "name": "Светильник LED ELIO 24W 3CCT WH/BK TWINLUX",
+   "unit": "шт",
+   "section": "Светильники LED",
+   "image": "image56"
+  },
+  {
+   "code": "046-03-0002",
+   "name": "Светильник LED SPIN Surface 12W 4000K BK TWINLUX",
+   "unit": "шт",
+   "section": "Светильники LED",
+   "image": "image74"
+  },
+  {
+   "code": "045-03-0002",
+   "name": "Светильник LED SPIN Recess 12W 4000K BK TWINLUX",
+   "unit": "шт",
+   "section": "Светильники LED",
+   "image": "image75"
+  },
+  {
+   "code": "037-03-0003",
+   "name": "Светильник LED CARDAN 12W 3CCT WH/BK TWINLUX",
+   "unit": "шт",
+   "section": "Светильники LED",
+   "image": "image71"
+  },
+  {
+   "code": "037-03-0006",
+   "name": "Светильник LED CARDAN DUO 12W 3CCT BK TWINLUX",
+   "unit": "шт",
+   "section": "Светильники LED",
+   "image": "image70"
+  },
+  {
+   "code": "039-03-0001",
+   "name": "Светильник LED PASSO Recess 12W 4000K WH TWINLUX",
+   "unit": "шт",
+   "section": "Светильники LED",
+   "image": "image68"
+  },
+  {
+   "code": "039-03-0002",
+   "name": "Светильник LED PASSO Surface 12W 4000K WH/BK TWINLUX",
+   "unit": "шт",
+   "section": "Светильники LED",
+   "image": "image67"
+  },
+  {
+   "code": "040-05-0022",
+   "name": "Светильник LED BARREL 15W 4000 IP65 WH/BK TWINLUX",
+   "unit": "шт",
+   "section": "Светильники LED",
+   "image": "image66"
+  },
+  {
+   "code": "XLG-150-24",
+   "name": "Драйвер LED MeanWell XLG-150-24-A 24V 150W",
+   "unit": "шт",
+   "section": "Светильники LED"
+  },
+  {
+   "code": "ELG-240-24-3Y",
+   "name": "Драйвер LED Mean Well ELG-240-24A 24V 240W",
+   "unit": "шт",
+   "section": "Светильники LED"
+  },
+  {
+   "code": "115-03-0002",
+   "name": "Силиконовый профиль для неона 2020 без LED, с протяжкой TWINLUX (100m)",
+   "unit": "шт",
+   "section": "Светильники LED"
+  },
+  {
+   "code": "115-03-0020",
+   "name": "Гибкий LED неон 2020 24V 3000K TWINLUX (10m)",
+   "unit": "шт",
+   "section": "Светильники LED"
+  },
+  {
+   "code": "115-00-0002",
+   "name": "Алюминиевый профиль для гибкого неона 2020 TWINLUX (2m)",
+   "unit": "шт",
+   "section": "Светильники LED"
+  },
+  {
+   "code": "115-00-0003",
+   "name": "Гибкий монтажный профиль для неона 2020 TWINLUX(2m)",
+   "unit": "шт",
+   "section": "Светильники LED"
+  },
+  {
+   "code": "115-00-0004",
+   "name": "Монтажная клипса для неона 2020 TWINLUX",
+   "unit": "шт",
+   "section": "Светильники LED"
+  },
+  {
+   "code": "115-00-0005",
+   "name": "Заглушка для неона 2020 TWINLUX",
+   "unit": "шт",
+   "section": "Светильники LED"
+  },
+  {
+   "code": "048-03-1002",
+   "name": "Светильник LED Magnetic DOTS-33 18W 4000K BL TWINLUX",
+   "unit": "шт",
+   "section": "Светильники Magnetic"
+  },
+  {
+   "code": "048-03-1012",
+   "name": "Светильник LED Magnetic OPL-45 18W 4000K BL TWINLUX",
+   "unit": "шт",
+   "section": "Светильники Magnetic"
+  },
+  {
+   "code": "048-03-1013",
+   "name": "Светильник LED Magnetic OPL-60 24W 4000K BL TWINLUX",
+   "unit": "шт",
+   "section": "Светильники Magnetic"
+  },
+  {
+   "code": "048-03-1014",
+   "name": "Светильник LED Magnetic OPL-90 36W 4000K BL TWINLUX",
+   "unit": "шт",
+   "section": "Светильники Magnetic"
+  },
+  {
+   "code": "048-03-1022",
+   "name": "Светильник LED Magnetic DOTS BOOK-32 18W 4000K BL TWINLUX",
+   "unit": "шт",
+   "section": "Светильники Magnetic"
+  },
+  {
+   "code": "048-03-1031",
+   "name": "Светильник LED Magnetic SPOT-045 12W 4000K BL TWINLUX",
+   "unit": "шт",
+   "section": "Светильники Magnetic"
+  },
+  {
+   "code": "048-03-1032",
+   "name": "Светильник LED Magnetic SPOT-065 24W 4000K BL TWINLUX",
+   "unit": "шт",
+   "section": "Светильники Magnetic"
+  },
+  {
+   "code": "048-03-1041",
+   "name": "Светильник LED Magnetic SFERA-11 10W 4000K BL TWINLUX",
+   "unit": "шт",
+   "section": "Светильники Magnetic"
+  },
+  {
+   "code": "048-01-1015",
+   "name": "Шинопровод Magnetic 1500мм накл BL TWINLUX",
+   "unit": "шт",
+   "section": "Светильники Magnetic"
+  },
+  {
+   "code": "048-01-102",
+   "name": "Шинопровод Magnetic 2000мм накл BL TWINLUX",
+   "unit": "шт",
+   "section": "Светильники Magnetic"
+  },
+  {
+   "code": "048-01-1025",
+   "name": "Шинопровод Magnetic 2500мм накл BL TWINLUX",
+   "unit": "шт",
+   "section": "Светильники Magnetic"
+  },
+  {
+   "code": "048-01-103",
+   "name": "Шинопровод Magnetic 3000мм накл BL TWINLUX",
+   "unit": "шт",
+   "section": "Светильники Magnetic"
+  },
+  {
+   "code": "048-01-1999",
+   "name": "Комплект подвесов для Magnetic 1,5м TWINLUX",
+   "unit": "шт",
+   "section": "Светильники Magnetic"
+  },
+  {
+   "code": "048-01-1998",
+   "name": "Соединитель для шинопровода Magnetic BL TWINLUX",
+   "unit": "шт",
+   "section": "Светильники Magnetic"
+  },
+  {
+   "code": "048-03-1200",
+   "name": "Драйвер 200W для Magnetic BL TWINLUX",
+   "unit": "шт",
+   "section": "Светильники Magnetic"
+  },
+  {
+   "code": "010-05-050",
+   "name": "Алюминиевый подвесной LED светильник OVAL 90W 4000K 1600x800 WH TWINLUX",
+   "unit": "шт",
+   "section": "Светильники Magnetic"
+  },
+  {
+   "code": "010-05-051",
+   "name": "Алюминиевый подвесной LED светильник ORBITA 60W 4000K D800 WH TWINLUX",
+   "unit": "шт",
+   "section": "Светильники Magnetic"
+  },
+  {
+   "code": "041-05-0001",
+   "name": "Светильник LED CYLYNDER UNIVERSAL 12W 4000K D60x150 WH TWINLUX",
+   "unit": "шт",
+   "section": "Светильники Magnetic",
+   "image": "image69"
+  },
+  {
+   "code": "010-05-004",
+   "name": "Светильник LED UNILINE 40W 4000K BK TWINLUX",
+   "unit": "шт",
+   "section": "Светильники Magnetic"
+  },
+  {
+   "code": "010-05-100",
+   "name": "Светильник LED INFINITY LINE 40W 4000K 1000мм WH TWINLUX",
+   "unit": "шт",
+   "section": "Светильники Magnetic"
+  },
+  {
+   "code": "010-05-101",
+   "name": "Светильник LED INFINITY LINE 80W 4000K 2000мм WH TWINLUX",
+   "unit": "шт",
+   "section": "Светильники Magnetic"
+  },
+  {
+   "code": "010-05-102",
+   "name": "Светильник LED INFINITY LINE 80W 4000K 2400мм WH TWINLUX",
+   "unit": "шт",
+   "section": "Светильники Magnetic"
+  },
+  {
+   "code": "010-05-103",
+   "name": "Светильник LED INFINITY LINE ARC 20W 4000K 525мм WH TWINLUX",
+   "unit": "шт",
+   "section": "Светильники Magnetic"
+  },
+  {
+   "code": "010-05-199",
+   "name": "Соединитель для светильника INFINITY TWINLUX",
+   "unit": "шт",
+   "section": "Светильники Magnetic"
+  },
+  {
+   "code": "010-05-125040",
+   "name": "Линейный алюминиевый подвесной LED светильник 50W 4000K 1,2м TwinLux",
+   "unit": "шт",
+   "section": "Светильники Magnetic"
+  },
+  {
+   "code": "010-05-155040",
+   "name": "Линейный алюминиевый подвесной LED светильник 50W 4000K 1,5м TwinLux",
+   "unit": "шт",
+   "section": "Светильники Magnetic"
+  },
+  {
+   "code": "050-02-21200",
+   "name": "Светильник BASE 2хT8 1200 IP65 TWINLUX",
+   "unit": "шт",
+   "section": "ГЕРМЕТИЧНЫЕ СВЕТИЛЬНИКИ",
+   "image": "image80"
+  },
+  {
+   "code": "051-03-20346",
+   "name": "Светильник ДСП 6095 LED 20W 3CCT IP65 TWINLUX",
+   "unit": "шт",
+   "section": "ГЕРМЕТИЧНЫЕ СВЕТИЛЬНИКИ",
+   "image": "image13"
+  },
+  {
+   "code": "051-03-54346",
+   "name": "Светильник POLARIX 54W 3CCT IP65 TWINLUX",
+   "unit": "шт",
+   "section": "ГЕРМЕТИЧНЫЕ СВЕТИЛЬНИКИ",
+   "image": "image79"
+  },
+  {
+   "code": "052-03-303452",
+   "name": "Светильник LED FORTIS BLACK 30W 3CCT IP65 TWINLUX",
+   "unit": "шт",
+   "section": "ГЕРМЕТИЧНЫЕ СВЕТИЛЬНИКИ",
+   "image": "image78"
+  },
+  {
+   "code": "052-03-303453",
+   "name": "СВЕТИЛЬНИК LED NIKA KVADRO WHITE 30W 3CCT IP66 TWINLUX",
+   "unit": "шт",
+   "section": "ГЕРМЕТИЧНЫЕ СВЕТИЛЬНИКИ",
+   "image": "image87"
+  },
+  {
+   "code": "052-03-30346",
+   "name": "Светильник ДПО 33065 LED 30W 3CCT IP66 TWINLUX",
+   "unit": "шт",
+   "section": "ГЕРМЕТИЧНЫЕ СВЕТИЛЬНИКИ",
+   "image": "image86"
+  },
+  {
+   "code": "052-03-30345",
+   "name": "Светильник LED FORTIS ROUND WHITE 30W 3CCT IP65 TWINLUX",
+   "unit": "шт",
+   "section": "ГЕРМЕТИЧНЫЕ СВЕТИЛЬНИКИ",
+   "image": "image85"
+  },
+  {
+   "code": "052-03-303451",
+   "name": "Светильник LED FORTIS ROUND WHITE 30W 3CCT с микроволновым датчиком IP65 TWINLUX",
+   "unit": "шт",
+   "section": "ГЕРМЕТИЧНЫЕ СВЕТИЛЬНИКИ",
+   "image": "image85"
+  },
+  {
+   "code": "053-03-30346",
+   "name": "Светильник LED FORMA ROUND WHITE 30W 3CCT IP65 TWINLUX",
+   "unit": "шт",
+   "section": "ГЕРМЕТИЧНЫЕ СВЕТИЛЬНИКИ",
+   "image": "image84"
+  },
+  {
+   "code": "053-03-30401",
+   "name": "Светильник LED FORMA ROUND WHITE 30W 4000K с датчиком движения IP65 TWINLUX",
+   "unit": "шт",
+   "section": "ГЕРМЕТИЧНЫЕ СВЕТИЛЬНИКИ",
+   "image": "image84"
+  },
+  {
+   "code": "054-03-54346",
+   "name": "Светильник LED TAM-402 54W 3CCT IP65 TWINLUX",
+   "unit": "шт",
+   "section": "ГЕРМЕТИЧНЫЕ СВЕТИЛЬНИКИ",
+   "image": "image81"
+  },
+  {
+   "code": "055-02-1840",
+   "name": "Светильник LED ECO TABLET 18W 4000K IP54 TWINLUX",
+   "unit": "шт",
+   "section": "ГЕРМЕТИЧНЫЕ СВЕТИЛЬНИКИ",
+   "image": "image83"
+  },
+  {
+   "code": "055-02-18401",
+   "name": "Светильник LED ECO TABLET 18W 4000K с микроволновым датчиком IP54 TWINLUX",
+   "unit": "шт",
+   "section": "ГЕРМЕТИЧНЫЕ СВЕТИЛЬНИКИ",
+   "image": "image83"
+  },
+  {
+   "code": "055-02-5440",
+   "name": "Светильник LED ECO PRIZMA OVAL 1200 54W 4000K TWINLUX",
+   "unit": "шт",
+   "section": "ГЕРМЕТИЧНЫЕ СВЕТИЛЬНИКИ",
+   "image": "image82"
+  },
+  {
+   "code": "099-15-0002",
+   "name": "Светильник аварийный LED 3W 1,5ч двусторонний без наклейки TwinLux NEW",
+   "unit": "шт",
+   "section": "АВАРИЙНЫЕ СВЕТИЛЬНИКИ",
+   "image": "image14"
+  },
+  {
+   "code": "099-15-0010",
+   "name": "СВЕТИЛЬНИК LED EXIT (БЕЗ НАКЛЕЙКИ) 3W ОДНОСТОРОННИЙ 1,5Ч TWINLUX",
+   "unit": "шт",
+   "section": "АВАРИЙНЫЕ СВЕТИЛЬНИКИ"
+  },
+  {
+   "code": "099-15-0011",
+   "name": "СВЕТИЛЬНИК LED EXIT (ШЫҒУ/ВЫХОД/EXIT) 3W ОДНОСТОРОННИЙ 1,5Ч TWINLUX",
+   "unit": "шт",
+   "section": "АВАРИЙНЫЕ СВЕТИЛЬНИКИ"
+  },
+  {
+   "code": "099-15-0013",
+   "name": "СВЕТИЛЬНИК LED EXIT (БЕГУЩИЙ ЧЕЛОВЕК НАПРАВО/НАЛЕВО) 3W ДВУСТОРОННИЙ 1,5Ч TWINLUX",
+   "unit": "шт",
+   "section": "АВАРИЙНЫЕ СВЕТИЛЬНИКИ"
+  },
+  {
+   "code": "099-30-0003",
+   "name": "Светильник аварийный S8 LED 5W 3ч без наклейки TWINLUX",
+   "unit": "шт",
+   "section": "АВАРИЙНЫЕ СВЕТИЛЬНИКИ",
+   "image": "image35"
+  },
+  {
+   "code": "099-30-0004",
+   "name": "Светильник LED S6 (без наклейки) 8W 3ч IP65 TWINLUX",
+   "unit": "шт",
+   "section": "АВАРИЙНЫЕ СВЕТИЛЬНИКИ"
+  },
+  {
+   "code": "110-27-90300",
+   "name": "Настенный светильник D90 H300 E27 IP54 SANDY BK TWINLUX",
+   "unit": "шт",
+   "section": "ФАСАДНЫЕ СВЕТИЛЬНИКИ",
+   "image": "image90"
+  },
+  {
+   "code": "110-05-0001",
+   "name": "НАСТЕННЫЙ СВЕТИЛЬНИК LED 2×10W 3000K IP65 GR TWINLUX",
+   "unit": "шт",
+   "section": "ФАСАДНЫЕ СВЕТИЛЬНИКИ",
+   "image": "image91"
+  },
+  {
+   "code": "120-02-50346",
+   "name": "Прожектор LED FLASH 50W 3CCT IP65 TWINLUX",
+   "unit": "шт",
+   "section": "ПРОЖЕКТОРЫ",
+   "image": "image15"
+  },
+  {
+   "code": "120-02-10060",
+   "name": "Прожектор LED FLASH 100W 6000K IP65 TWINLUX",
+   "unit": "шт",
+   "section": "ПРОЖЕКТОРЫ",
+   "image": "image15"
+  },
+  {
+   "code": "120-02-15060",
+   "name": "Прожектор LED FLASH 150W 6000K IP65 TWINLUX",
+   "unit": "шт",
+   "section": "ПРОЖЕКТОРЫ",
+   "image": "image15"
+  },
+  {
+   "code": "120-02-20060",
+   "name": "Прожектор LED FLASH 200W 6000K IP65 TWINLUX",
+   "unit": "шт",
+   "section": "ПРОЖЕКТОРЫ",
+   "image": "image15"
+  },
+  {
+   "code": "120-03-30065",
+   "name": "ПРОЖЕКТОР LED STORM 300W 6500K IP66 TWINLUX",
+   "unit": "шт",
+   "section": "ПРОЖЕКТОРЫ",
+   "image": "image37"
+  },
+  {
+   "code": "120-03-50065",
+   "name": "ПРОЖЕКТОР LED STORM 500W 6500K IP66 TWINLUX",
+   "unit": "шт",
+   "section": "ПРОЖЕКТОРЫ",
+   "image": "image37"
+  },
+  {
+   "code": "120-01-346",
+   "name": "Солнечный аккумуляторный аварийный фонарик Adventure 3600 TWINLUX",
+   "unit": "шт",
+   "section": "ПРОЖЕКТОРЫ",
+   "image": "image36"
+  },
+  {
+   "code": "130-05-15040",
+   "name": "Светильник LED SKYBAY 150W 4000K IP65 TWINLUX",
+   "unit": "шт",
+   "section": "Подвесные СВЕТИЛЬНИКИ HIGHBAY(ДСП)",
+   "image": "image92"
+  },
+  {
+   "code": "140-03-6050",
+   "name": "Светильник уличный ДКУ LED OPTIMA 60W 5000K IP66 TWINLUX",
+   "unit": "шт",
+   "section": "КОНСОЛЬНЫЕ СВЕТИЛЬНИКИ (ДКУ)",
+   "image": "image16"
+  },
+  {
+   "code": "140-03-10030",
+   "name": "Светильник уличный ДКУ LED OPTIMA 100W 3000K IP66 TWINLUX",
+   "unit": "шт",
+   "section": "КОНСОЛЬНЫЕ СВЕТИЛЬНИКИ (ДКУ)",
+   "image": "image16"
+  },
+  {
+   "code": "140-03-15040",
+   "name": "Светильник уличный ДКУ LED OPTIMA 150W 4000K IP66 TWINLUX",
+   "unit": "шт",
+   "section": "КОНСОЛЬНЫЕ СВЕТИЛЬНИКИ (ДКУ)",
+   "image": "image16"
+  },
+  {
+   "code": "140-03-20040",
+   "name": "Светильник уличный ДКУ LED OPTIMA 200W 4000K IP66 TWINLUX",
+   "unit": "шт",
+   "section": "КОНСОЛЬНЫЕ СВЕТИЛЬНИКИ (ДКУ)",
+   "image": "image16"
+  },
+  {
+   "code": "210-02-100",
+   "name": "СОЕДИНИТЕЛЬНЫЙ ИЗОЛИРУЮЩИЙ ЗАЖИМ-1 P2 1,5-3,5ММ² (СИНИЙ) TWINLUX 100ШТ, В УПАКОВКАХ",
+   "unit": "упак",
+   "section": "СИЗЫ-КЛЕММЫ",
+   "image": "image19"
+  },
+  {
+   "code": "210-03-100",
+   "name": "СОЕДИНИТЕЛЬНЫЙ ИЗОЛИРУЮЩИЙ ЗАЖИМ-1 P3 2-4ММ² (ОРАНЖЕВЫЙ) TWINLUX100ШТ, В УПАКОВКАХ",
+   "unit": "упак",
+   "section": "СИЗЫ-КЛЕММЫ",
+   "image": "image18"
+  },
+  {
+   "code": "210-05-100",
+   "name": "СОЕДИНИТЕЛЬНЫЙ ИЗОЛИРУЮЩИЙ ЗАЖИМ-1 P5 4-11ММ² (КРАСНЫЙ) TWINLUX 100ШТ, В УПАКОВКАХ",
+   "unit": "упак",
+   "section": "СИЗЫ-КЛЕММЫ",
+   "image": "image17"
+  },
+  {
+   "code": "222-412-100",
+   "name": "222-412 Клемма (0,2-4мм² 32А) TwinLux 100шт",
+   "unit": "шт",
+   "section": "СИЗЫ-КЛЕММЫ",
+   "image": "image20"
+  },
+  {
+   "code": "300-02-0001",
+   "name": "Bianco Выключатель 1-клавишный для открытой установки, белый TwinLux",
+   "unit": "шт",
+   "section": "РОЗЕТКИ-ВЫКЛЮЧАТЕЛИ",
+   "image": "image24"
+  },
+  {
+   "code": "300-02-0002",
+   "name": "Bianco Выключатель 2-клавишный для открытой установки, белый TwinLux",
+   "unit": "шт",
+   "section": "РОЗЕТКИ-ВЫКЛЮЧАТЕЛИ",
+   "image": "image23"
+  },
+  {
+   "code": "300-02-0003",
+   "name": "Bianco Розетка 1-местная для открытой установки с заземлением 16А, белая TwinLux",
+   "unit": "шт",
+   "section": "РОЗЕТКИ-ВЫКЛЮЧАТЕЛИ",
+   "image": "image22"
+  },
+  {
+   "code": "300-02-0004",
+   "name": "Bianco Розетка 2-местная для открытой установки с заземлением 16А, белая TwinLux",
+   "unit": "шт",
+   "section": "РОЗЕТКИ-ВЫКЛЮЧАТЕЛИ",
+   "image": "image21"
+  },
+  {
+   "code": "350-04-0002",
+   "name": "Напольный/настольный лючок на 8 модулей, металл, серебро TWINLUX",
+   "unit": "шт",
+   "section": "НАПОЛЬНЫЕ РОЗЕТКИ",
+   "image": "image26"
+  },
+  {
+   "code": "350-04-0001",
+   "name": "Напольный/настольный лючок на 4 модуля, металл, серебро TWINLUX",
+   "unit": "шт",
+   "section": "НАПОЛЬНЫЕ РОЗЕТКИ",
+   "image": "image25"
+  },
+  {
+   "code": "350-04-0011",
+   "name": "Настольный лючок DESK 1S + USB A+C BK TWINLUX",
+   "unit": "шт",
+   "section": "НАПОЛЬНЫЕ РОЗЕТКИ"
+  },
+  {
+   "code": "350-06-0005",
+   "name": "Напольный лючок ACCESS 6 GR TWINLUX",
+   "unit": "шт",
+   "section": "НАПОЛЬНЫЕ РОЗЕТКИ"
+  },
+  {
+   "code": "350-06-0010",
+   "name": "Наcтольный лючок DESK 2S + USB A+C BK TWINLUX",
+   "unit": "шт",
+   "section": "НАПОЛЬНЫЕ РОЗЕТКИ"
+  },
+  {
+   "code": "350-08-0002",
+   "name": "Напольный лючок LUK 8 TWINLUX",
+   "unit": "шт",
+   "section": "НАПОЛЬНЫЕ РОЗЕТКИ"
+  },
+  {
+   "code": "350-12-0002",
+   "name": "Напольный лючок LUK 12 TWINLUX",
+   "unit": "шт",
+   "section": "НАПОЛЬНЫЕ РОЗЕТКИ"
+  },
+  {
+   "code": "350-99-0006",
+   "name": "Выдвижная колонна TOWER 2S + USB A+C + BT + Qi TWINLUX",
+   "unit": "шт",
+   "section": "НАПОЛЬНЫЕ РОЗЕТКИ"
+  },
+  {
+   "code": "360-225-0000",
+   "name": "Заглушка 45x22.5mm 1 порт, белая TWINLUX",
+   "unit": "шт",
+   "section": "НАПОЛЬНЫЕ РОЗЕТКИ",
+   "image": "image27"
+  },
+  {
+   "code": "360-225-0001",
+   "name": "Розеточный модуль Cat 6 UTP RJ45 с лицевой панелью и шторкой, 45x22.5мм TWINLUX",
+   "unit": "шт",
+   "section": "НАПОЛЬНЫЕ РОЗЕТКИ",
+   "image": "image28"
+  },
+  {
+   "code": "360-45-0001",
+   "name": "Розетка модульная одинарная 45° с з/к, 16A, 45х45, белая TWINLUX",
+   "unit": "шт",
+   "section": "НАПОЛЬНЫЕ РОЗЕТКИ",
+   "image": "image29"
+  },
+  {
+   "code": "600-01-06-60",
+   "name": "Автоматический выключатель TL10T-C 1P 6A 6kA TwinLux",
+   "unit": "шт",
+   "section": "АВТОМАТЫ"
+  },
+  {
+   "code": "600-01-10-60",
+   "name": "Автоматический выключатель TL10T-C 1P 10A 6kA TwinLux",
+   "unit": "шт",
+   "section": "АВТОМАТЫ",
+   "image": "image30"
+  },
+  {
+   "code": "600-01-16-60",
+   "name": "Автоматический выключатель TL10T-C 1P 16A 6kA TwinLux",
+   "unit": "шт",
+   "section": "АВТОМАТЫ"
+  },
+  {
+   "code": "600-01-20-60",
+   "name": "Автоматический выключатель TL10T-C 1P 20A 6kA TwinLux",
+   "unit": "шт",
+   "section": "АВТОМАТЫ"
+  },
+  {
+   "code": "600-01-25-60",
+   "name": "Автоматический выключатель TL10T-C 1P 25A 6kA TwinLux",
+   "unit": "шт",
+   "section": "АВТОМАТЫ"
+  },
+  {
+   "code": "600-01-32-60",
+   "name": "Автоматический выключатель TL10T-C 1P 32A 6kA TwinLux",
+   "unit": "шт",
+   "section": "АВТОМАТЫ"
+  },
+  {
+   "code": "600-01-40-60",
+   "name": "Автоматический выключатель TL10T-C 1P 40A 6kA TwinLux",
+   "unit": "шт",
+   "section": "АВТОМАТЫ"
+  },
+  {
+   "code": "600-02-16-60",
+   "name": "Автоматический выключатель TL10T-C 2P 16A 6kA TwinLux",
+   "unit": "шт",
+   "section": "АВТОМАТЫ",
+   "image": "image31"
+  },
+  {
+   "code": "600-02-25-60",
+   "name": "Автоматический выключатель TL10T-C 2P 25A 6kA TwinLux",
+   "unit": "шт",
+   "section": "АВТОМАТЫ"
+  },
+  {
+   "code": "600-02-32-60",
+   "name": "Автоматический выключатель TL10T-C 2P 32A 6kA TwinLux",
+   "unit": "шт",
+   "section": "АВТОМАТЫ"
+  },
+  {
+   "code": "600-02-40-60",
+   "name": "Автоматический выключатель TL10T-C 2P 40A 6kA TwinLux",
+   "unit": "шт",
+   "section": "АВТОМАТЫ"
+  },
+  {
+   "code": "600-02-50-60",
+   "name": "Автоматический выключатель TL10T-C 2P 50A 6kA TwinLux",
+   "unit": "шт",
+   "section": "АВТОМАТЫ"
+  },
+  {
+   "code": "600-03-10-60",
+   "name": "Автоматический выключатель TL10T-C 3P 10A 6kA TwinLux",
+   "unit": "шт",
+   "section": "АВТОМАТЫ"
+  },
+  {
+   "code": "600-03-16-60",
+   "name": "Автоматический выключатель TL10T-C 3P 16A 6kA TwinLux",
+   "unit": "шт",
+   "section": "АВТОМАТЫ",
+   "image": "image32"
+  },
+  {
+   "code": "600-03-25-60",
+   "name": "Автоматический выключатель TL10T-C 3P 25A 6kA TwinLux",
+   "unit": "шт",
+   "section": "АВТОМАТЫ"
+  },
+  {
+   "code": "600-03-32-60",
+   "name": "Автоматический выключатель TL10T-C 3P 32A 6kA TwinLux",
+   "unit": "шт",
+   "section": "АВТОМАТЫ"
+  },
+  {
+   "code": "600-03-40-60",
+   "name": "Автоматический выключатель TL10T-C 3P 40A 6kA TwinLux",
+   "unit": "шт",
+   "section": "АВТОМАТЫ"
+  },
+  {
+   "code": "600-03-50-60",
+   "name": "Автоматический выключатель TL10T-C 3P 50A 6kA TwinLux",
+   "unit": "шт",
+   "section": "АВТОМАТЫ"
+  },
+  {
+   "code": "600-03-63-60",
+   "name": "Автоматический выключатель TL10T-C 3P 63A 6kA TwinLux",
+   "unit": "шт",
+   "section": "АВТОМАТЫ"
+  },
+  {
+   "code": "601-03-100-60",
+   "name": "Автоматический выключатель TL9H-125-C 3P 100A 6kA TwinLux",
+   "unit": "шт",
+   "section": "АВТОМАТЫ",
+   "image": "image33"
+  },
+  {
+   "code": "620-02-25-30",
+   "name": "УЗО ВД1 TL9M-AC 2P 25A 30mA TwinLux",
+   "unit": "шт",
+   "section": "АВТОМАТЫ",
+   "image": "image34"
+  }
+ ]
+}

@@ -2,14 +2,14 @@
 // Pinned scene: one product per step, from the smallest wattage to the largest.
 // The glow behind the picture grows with the power, and each step links to its product page.
 import ProductImage from './ProductImage.astro';
-import { products, productUrl } from '../data/products';
+import { productByCode, productUrl } from '../data/products';
 
 const steps = [
-  { slug: 'dsp-led-tube-t8-2x18w-1200-ip65', watts: '2×18', place: 'Паркинги и технические помещения' },
-  { slug: 'forma-round-white-30w-ip65', watts: '30', place: 'Входные группы и коридоры' },
-  { slug: 'panel-595x1195-84w-3cct', watts: '84', place: 'Офисы и учебные классы' },
-  { slug: 'skybay-150w', watts: '150', place: 'Склады и производственные цеха' },
-].map((step) => ({ ...step, product: products.find((p) => p.slug === step.slug)! }));
+  { code: '055-02-1840', watts: '18', place: 'Подъезды и коридоры' },
+  { code: '053-03-30346', watts: '30', place: 'Входные группы и влажные помещения' },
+  { code: '007-05-84346', watts: '84', place: 'Офисы и учебные классы' },
+  { code: '130-05-15040', watts: '150', place: 'Склады и производственные цеха' },
+].map((step) => ({ ...step, product: productByCode(step.code) }));
 ---
 
 <section class="scene power" data-scene="power" data-steps={steps.length} data-step="0" aria-labelledby="power-title" style="--scene-h:320vh">

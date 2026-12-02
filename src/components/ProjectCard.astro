@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import { products, productUrl } from '../data/products';
+import { productByCode, productUrl } from '../data/products';
 import type { Project } from '../data/projects';
 
 interface Props { project: Project }
@@ -9,7 +9,7 @@ const { project } = Astro.props;
 
 const scenes = import.meta.glob<{ default: ImageMetadata }>('../assets/scenes/*-4x3.jpg', { eager: true });
 const photo = project.scene ? scenes[`../assets/scenes/${project.scene}-4x3.jpg`]?.default : undefined;
-const items = project.items.map((item) => ({ ...item, product: products.find((p) => p.slug === item.product)! }));
+const items = project.items.map((item) => ({ ...item, product: productByCode(item.product) }));
 const total = project.items.reduce((sum, item) => sum + item.qty, 0);
 ---
 

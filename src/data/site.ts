@@ -54,10 +54,6 @@ export function whatsappLink(text = 'Здравствуйте! Пришлите,
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 }
 
-export function formatPrice(value: number) {
-  return new Intl.NumberFormat('ru-RU').format(value).replace(/ /g, ' ') + ' ₸';
-}
-
 /** First sentence of a paragraph, for short tile captions. */
 export function firstSentence(text: string) {
   return text.split('. ')[0].replace(/\.$/, '') + '.';

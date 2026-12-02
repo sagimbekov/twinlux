@@ -7,7 +7,7 @@ export interface Project {
   city: string;
   year: number;
   area: string;
-  /** What was delivered: product slug from products.ts and quantity. */
+  /** What was delivered: product code from the price list and quantity. */
   items: { product: string; qty: number }[];
   /** File name in src/assets/scenes without the size suffix, when a photo exists. */
   scene?: string;
@@ -21,9 +21,9 @@ export const projects: Project[] = [
     year: 2026,
     area: '1 200 м²',
     items: [
-      { product: 'panel-595x1195-84w-3cct', qty: 140 },
-      { product: 'avariynyy-svetilnik-vyhod', qty: 12 },
-      { product: 'napolnyy-lyuchok-8-moduley', qty: 36 },
+      { product: '007-05-84346', qty: 140 },
+      { product: '099-15-0011', qty: 12 },
+      { product: '350-04-0002', qty: 36 },
     ],
     scene: 'scene-01-office',
     sample: true,
@@ -34,8 +34,8 @@ export const projects: Project[] = [
     year: 2026,
     area: '6 подъездов',
     items: [
-      { product: 'forma-round-white-30w-ip65', qty: 64 },
-      { product: 'dku-led-optima-ip66', qty: 22 },
+      { product: '053-03-30346', qty: 64 },
+      { product: '140-03-6050', qty: 22 },
     ],
     scene: 'scene-02-entrance',
     sample: true,
@@ -46,8 +46,8 @@ export const projects: Project[] = [
     year: 2025,
     area: '4 800 м²',
     items: [
-      { product: 'dsp-led-tube-t8-2x18w-1200-ip65', qty: 260 },
-      { product: 'forma-round-white-30w-ip65', qty: 40 },
+      { product: '050-02-21200', qty: 260 },
+      { product: '053-03-30346', qty: 40 },
     ],
     sample: true,
   },
@@ -57,9 +57,9 @@ export const projects: Project[] = [
     year: 2025,
     area: '6 500 м²',
     items: [
-      { product: 'skybay-150w', qty: 96 },
-      { product: 'dsp-led-tube-t8-2x18w-1200-ip65', qty: 60 },
-      { product: 'avariynyy-svetilnik-vyhod', qty: 18 },
+      { product: '130-05-15040', qty: 96 },
+      { product: '050-02-21200', qty: 60 },
+      { product: '099-15-0011', qty: 18 },
     ],
     sample: true,
   },
@@ -69,9 +69,9 @@ export const projects: Project[] = [
     year: 2025,
     area: '3 200 м²',
     items: [
-      { product: 'panel-595x1195-84w-3cct', qty: 320 },
-      { product: 'forma-round-white-30w-ip65', qty: 85 },
-      { product: 'avariynyy-svetilnik-vyhod', qty: 30 },
+      { product: '007-05-84346', qty: 320 },
+      { product: '053-03-30346', qty: 85 },
+      { product: '099-15-0011', qty: 30 },
     ],
     sample: true,
   },
@@ -81,8 +81,8 @@ export const projects: Project[] = [
     year: 2024,
     area: '2,4 га',
     items: [
-      { product: 'dku-led-optima-ip66', qty: 48 },
-      { product: 'fasadnyy-svetilnik', qty: 30 },
+      { product: '140-03-6050', qty: 48 },
+      { product: '110-05-0001', qty: 30 },
     ],
     sample: true,
   },

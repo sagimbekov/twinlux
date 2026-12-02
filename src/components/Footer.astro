@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { footerNav, site } from '../data/site';
+import { footerNav, href, site } from '../data/site';
 import { categories, categoryUrl } from '../data/products';
 import { solutions, solutionUrl } from '../data/solutions';
 
@@ -16,7 +16,8 @@ const year = new Date().getFullYear();
     <nav aria-label="Каталог">
       <h2>Каталог</h2>
       <ul>
-        {categories.map((c) => <li><a href={categoryUrl(c)}>{c.short}</a></li>)}
+        {categories.slice(0, 7).map((c) => <li><a href={categoryUrl(c)}>{c.short}</a></li>)}
+        <li><a href={href('/catalog/')}>Все разделы</a></li>
       </ul>
     </nav>
     <nav aria-label="Решения">
