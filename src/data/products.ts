@@ -1,7 +1,14 @@
 // The catalog. Product names, codes and pictures come from the Twinlux price list through
 // scripts/import-pricelist.py (see catalog.json). Prices are not kept: every product has a request button.
 // This file adds what the price list does not have: sections for the site, addresses, parsed specs and texts.
+//
+// Manual changes live in catalog-edits.json, so a new import of the price list does not erase them:
+//   hidden    - product codes that should not be shown
+//   extra     - products that are not in the price list: { code, name, unit, section, image? }
+//               (section is the name or the address of an existing section, e.g. "led-paneli")
+//   overrides - per product code: { name?, summary?, description?: string[], specs?: [label, value][], image? }
 import catalog from './catalog.json';
+import edits from './catalog-edits.json';
 import { href } from './site';
 
 export interface Category {
@@ -248,14 +255,27 @@ export const categories: Category[] = catalog.sections.map(
   (section) => SECTIONS[section] ?? { slug: slugify(section), name: section, short: section, title: section, description: section, intro: '', about: '', uses: [], solutions: [] }
 );
 
+interface Edit { name?: string; summary?: string; description?: string[]; specs?: [string, string][]; image?: string }
+interface Item { code: string; name: string; unit?: string; section: string; image?: string }
+const hidden = new Set<string>(edits.hidden as string[]);
+const overrides = edits.overrides as Record<string, Edit>;
+const items: Item[] = [...(catalog.products as Item[]), ...(edits.extra as Item[])].filter((item) => !hidden.has(item.code));
+
 const taken = new Set<string>();
-export const products: Product[] = catalog.products.map((item) => {
-  const category = SECTIONS[item.section] ?? categories.find((c) => c.name === item.section)!;
-  const name = cleanName(item.name);
+export const products: Product[] = items.map((item) => {
+  const edit = overrides[item.code] ?? {};
+  const category = SECTIONS[item.section] ?? categories.find((c) => c.slug === item.section || c.name === item.section)!;
+  const name = edit.name ?? cleanName(item.name);
   let slug = slugify(name);
   if (taken.has(slug)) slug = `${slug}-${slugify(item.code)}`;
   taken.add(slug);
-  const specs = parseSpecs(name, item.code, item.unit);
+  const specs = parseSpecs(name, item.code, item.unit ?? 'шт');
+  // Specs written by hand replace a parsed row with the same label or are added before the unit row.
+  for (const [label, value] of edit.specs ?? []) {
+    const row = specs.find(([key]) => key === label);
+    if (row) row[1] = value;
+    else specs.splice(specs.length - 1, 0, [label, value]);
+  }
   const pick = (label: string) => specs.find(([key]) => key === label)?.[1];
   const main = [pick('Мощность'), pick('Цветовая температура')?.replace(', три режима', ''), pick('Степень защиты'), pick('Номинальный ток')].filter(Boolean) as string[];
   const cct = /3CCT/i.test(name);
@@ -274,12 +294,12 @@ export const products: Product[] = catalog.products.map((item) => {
     code: item.code,
     category: category.slug,
     name,
-    unit: item.unit,
-    summary: main.length ? main.join(', ') : category.short,
-    description,
+    unit: item.unit ?? 'шт',
+    summary: edit.summary ?? (main.length ? main.join(', ') : category.short),
+    description: edit.description ?? description,
     specs,
     cct,
-    image: 'image' in item ? (item as { image: string }).image : undefined,
+    image: edit.image ?? item.image,
     uses: category.uses,
     solutions: category.solutions,
   };

@@ -309,12 +309,17 @@ p {
 /* Product pictures from the price list have a white ground. The tile is a lit studio backdrop,
    and the picture is multiplied onto it, so the white ground disappears and only the product stays. */
 .frame.cutout {
+  position: relative;
   display: grid;
   place-items: center;
   background: radial-gradient(120% 105% at 50% 30%, #ffffff 0%, #eceef1 45%, #c9cdd5 100%);
 }
 
+/* The picture is pinned to the tile. As a grid item its `height: 100%` had no fixed row to measure against,
+   so a square or tall picture kept its own height and the tile cut off its bottom. */
 .frame.cutout img {
+  position: absolute;
+  inset: 0;
   object-fit: contain;
   padding: 7%;
   mix-blend-mode: multiply;

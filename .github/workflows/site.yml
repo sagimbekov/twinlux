@@ -1,0 +1,116 @@
+# One pipeline for the site.
+#
+#   Draft:   every push, to any branch, rebuilds the draft site on GitHub Pages.
+#            It is marked so search engines do not index it.
+#   Publish: the real site at twinlux.kz is updated when
+#            - something is pushed to main, or
+#            - the last commit message of a pushed branch starts with "publish:".
+#              The workflow then moves main to that commit and uploads the site.
+#
+# Uploading needs access to the hosting. Until the repository has the secrets
+# FTP_HOST, FTP_USER and FTP_PASSWORD, the publish job stops with a notice and changes nothing.
+# Optional settings (repository variables): FTP_DIR (folder on the hosting, default "httpdocs"),
+# FTP_CLEAN ("true" removes files on the hosting that are not part of the site, e.g. the old WordPress).
+name: Site
+
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  draft-build:
+    name: Draft site, build
+    runs-on: ubuntu-latest
+    concurrency:
+      group: draft
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - id: pages
+        uses: actions/configure-pages@v6
+      - run: npm ci
+      - run: npm run build
+        env:
+          # The Pages address and sub-path of this repository, e.g. https://name.github.io and /twinlux
+          SITE_URL: ${{ steps.pages.outputs.origin }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          PUBLIC_PREVIEW: '1'
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  draft-deploy:
+    name: Draft site, deploy
+    needs: draft-build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+
+  publish:
+    name: Publish to twinlux.kz
+    if: github.ref == 'refs/heads/main' || startsWith(github.event.head_commit.message, 'publish:')
+    runs-on: ubuntu-latest
+    concurrency:
+      group: publish
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Move main to the published version
+        if: github.ref != 'refs/heads/main'
+        run: |
+          git fetch origin main
+          if ! git merge-base --is-ancestor origin/main HEAD; then
+            echo "::error::This branch does not contain the latest published changes. Merge origin/main into it and push again."
+            exit 1
+          fi
+          git push origin HEAD:refs/heads/main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          SITE_URL: https://twinlux.kz
+          BASE_PATH: /
+      - name: Upload to the hosting
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_DIR: ${{ vars.FTP_DIR || 'httpdocs' }}
+          FTP_CLEAN: ${{ vars.FTP_CLEAN }}
+        run: |
+          if [ -z "$FTP_HOST" ] || [ -z "$FTP_USER" ] || [ -z "$LFTP_PASSWORD" ]; then
+            echo "::warning::Publishing to twinlux.kz is not set up yet: add the secrets FTP_HOST, FTP_USER and FTP_PASSWORD in the repository settings. Nothing was uploaded."
+            exit 0
+          fi
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+          CLEAN=""
+          if [ "$FTP_CLEAN" = "true" ]; then CLEAN="--delete"; fi
+          # Encrypted FTP. The certificate folder of the hosting (.well-known) is never touched.
+          lftp --env-password -u "$FTP_USER" "$FTP_HOST" -e "
+            set cmd:fail-exit true;
+            set net:max-retries 2;
+            set net:timeout 30;
+            set ftp:ssl-force true;
+            set ftp:ssl-protect-data true;
+            mirror --reverse --parallel=4 --exclude-glob .well-known/ $CLEAN dist/ $FTP_DIR/;
+            quit"
+          echo "Uploaded to $FTP_HOST/$FTP_DIR"
