@@ -78,9 +78,10 @@ for image_id, media in used.items():
     with open(target, 'wb') as f:
         f.write(z.read(media))
 
-# Downsize and convert the pictures to WebP so the repository stays small.
-subprocess.run(['node', os.path.join(root_dir, 'scripts', 'optimize-product-images.mjs')], check=True)
-
 with open(out_json, 'w', encoding='utf-8') as f:
     json.dump({'sections': sections, 'products': products}, f, ensure_ascii=False, indent=1)
+
+# Downsize and convert the pictures to WebP so the repository stays small.
+# This runs after the catalog is written: picture corrections are looked up by product code in it.
+subprocess.run(['node', os.path.join(root_dir, 'scripts', 'optimize-product-images.mjs')], check=True)
 print(f'sections: {len(sections)}, products: {len(products)}, with picture: {sum(1 for p in products if "image" in p)}, picture files: {len(used)}')

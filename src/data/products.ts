@@ -7,6 +7,8 @@
 //   extra     - products that are not in the price list: { code, name, unit, section, image? }
 //               (section is the name or the address of an existing section, e.g. "led-paneli")
 //   overrides - per product code: { name?, summary?, description?: string[], specs?: [label, value][], image? }
+//   pictures  - per product code: corrections to the picture file (crop, quarter turn). They are applied by
+//               scripts/optimize-product-images.mjs, which explains the format.
 import catalog from './catalog.json';
 import edits from './catalog-edits.json';
 import { href } from './site';
