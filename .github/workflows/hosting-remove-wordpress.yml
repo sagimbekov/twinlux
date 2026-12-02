@@ -17,7 +17,7 @@ jobs:
     name: Remove WordPress files
     if: inputs.confirm == 'remove wordpress'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 120
     steps:
       - name: Remove
         env:
@@ -33,8 +33,13 @@ jobs:
           commands=""
           for name in $folders; do commands="$commands rm -r $name;"; done
           for name in $files; do commands="$commands rm $name;"; done
-          # The run stops before removing anything if the site folder or the new site is not where it is expected.
-          lftp --env-password -u "$FTP_USER" "$FTP_HOST" -e "$settings set cmd:fail-exit true; cd $FTP_DIR; cls -1 index.html > /dev/null; set cmd:fail-exit false; $commands quit" > out.txt 2>&1 || true
+          # Every pass stops before removing anything if the site folder or the new site is not where it is expected.
+          pass() { lftp --env-password -u "$FTP_USER" "$FTP_HOST" -e "$settings set cmd:fail-exit true; cd $FTP_DIR; cls -1 index.html > /dev/null; set cmd:fail-exit false; $1 quit" > "out-$2.txt" 2>&1 || true; }
+          # The big folders inside wp-content go first, a few at a time: one connection removes about one file a second.
+          for sub in plugins themes languages maintenance uploads; do pass "rm -r wp-content/$sub;" "$sub" & done
+          wait
+          pass "$commands" all
+          cat out-*.txt > out.txt
           echo "Lines of output: $(wc -l < out.txt | tr -d ' '), of them reported as removed: $(grep -c 'rm ok' out.txt || true), other: $(grep -vc 'rm ok' out.txt || true)"
           lftp --env-password -u "$FTP_USER" "$FTP_HOST" -e "$settings set cmd:fail-exit true; cls -1 $FTP_DIR/; quit" > after.txt
           left=0
