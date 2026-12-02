@@ -571,6 +571,11 @@ html.reveal-all main :is(.section-head, .grid > *, .points > li, .band, .prose, 
   --p: 0;
 }
 
+/* Scenes that follow each other touch: no strip of page background between them. */
+.scene + .scene {
+  margin-top: 0;
+}
+
 .scene-pin {
   position: relative;
   overflow: hidden;
