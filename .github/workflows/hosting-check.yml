@@ -1,0 +1,50 @@
+# Checks the access to the hosting without changing anything there.
+# Run it by hand (Actions -> Hosting access check -> Run workflow) after the secrets
+# FTP_HOST, FTP_USER and FTP_PASSWORD are added or changed.
+#
+# It logs in the same way the publish job does and reports yes/no answers only.
+# File names from the hosting are never printed: this repository and its logs are public.
+name: Hosting access check
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    name: Log in and look at the site folder
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_DIR: ${{ vars.FTP_DIR || 'httpdocs' }}
+        run: |
+          if [ -z "$FTP_HOST" ] || [ -z "$FTP_USER" ] || [ -z "$LFTP_PASSWORD" ]; then
+            echo "::error::The secrets FTP_HOST, FTP_USER and FTP_PASSWORD are not all set."
+            exit 1
+          fi
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+          settings="set cmd:fail-exit true; set net:max-retries 1; set net:timeout 30; set ftp:ssl-force true; set ftp:ssl-protect-data true;"
+
+          if ! lftp --env-password -u "$FTP_USER" "$FTP_HOST" -e "$settings cls -1; quit" > root.txt 2> error.txt; then
+            echo "::error::Could not log in to the hosting. The reason is in the lines below."
+            cat error.txt
+            exit 1
+          fi
+          echo "Login: ok"
+          echo "Entries in the start folder: $(wc -l < root.txt | tr -d ' ')"
+
+          if ! lftp --env-password -u "$FTP_USER" "$FTP_HOST" -e "$settings cls -1 $FTP_DIR/; quit" > site.txt 2> error.txt; then
+            echo "::error::Logged in, but the folder \"$FTP_DIR\" was not found from the start folder. Set the repository variable FTP_DIR to the folder of the site."
+            echo "The start folder itself looks like a site folder: $(grep -qiE '^(index\.(php|html)|wp-config\.php)$' root.txt && echo yes || echo no)"
+            exit 1
+          fi
+          has() { grep -qiE "^($FTP_DIR/)?$1/?\$" site.txt && echo yes || echo no; }
+          echo "Folder \"$FTP_DIR\": found, $(wc -l < site.txt | tr -d ' ') entries"
+          echo "WordPress there (wp-config.php): $(has 'wp-config\.php')"
+          echo "index.php there: $(has 'index\.php')"
+          echo "index.html there: $(has 'index\.html')"

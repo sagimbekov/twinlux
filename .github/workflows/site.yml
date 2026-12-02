@@ -2,10 +2,9 @@
 #
 #   Draft:   every push, to any branch, rebuilds the draft site on GitHub Pages.
 #            It is marked so search engines do not index it.
-#   Publish: the real site at twinlux.kz is updated when
-#            - something is pushed to main, or
-#            - the last commit message of a pushed branch starts with "publish:".
-#              The workflow then moves main to that commit and uploads the site.
+#   Publish: the real site at twinlux.kz is updated only when the last commit message of a push
+#            starts with "publish:", on any branch. The workflow then moves main to that commit
+#            (if it is not there yet) and uploads the site. A plain push to main updates the draft only.
 #
 # Uploading needs access to the hosting. Until the repository has the secrets
 # FTP_HOST, FTP_USER and FTP_PASSWORD, the publish job stops with a notice and changes nothing.
@@ -62,7 +61,7 @@ jobs:
 
   publish:
     name: Publish to twinlux.kz
-    if: github.ref == 'refs/heads/main' || startsWith(github.event.head_commit.message, 'publish:')
+    if: github.event_name == 'push' && startsWith(github.event.head_commit.message, 'publish:')
     runs-on: ubuntu-latest
     concurrency:
       group: publish
