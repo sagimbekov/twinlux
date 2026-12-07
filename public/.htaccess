@@ -1,0 +1,41 @@
+# Rules for the hosting of twinlux.kz (Apache behind nginx, Plesk).
+# The draft site on GitHub Pages ignores this file, so it can be checked only on twinlux.kz.
+
+# A missing address shows the "page not found" page of the site, not the grey page of the hosting.
+ErrorDocument 404 /404.html
+
+# Addresses of the previous site (before December 2026) still live in search engines and catalogs:
+#   /about_us, /contacts, /portfolio, /product_list, /photos/…
+#   /g9486684-led-paneli-vnutrennie            a product group
+#   /p119467509-svetilnik-led-tam.html         a product
+# They are sent to the matching page of the new site for good (301), so search engines replace
+# the old links with the new ones. The old product numbers have no pair in the new catalog, so a
+# product or a group goes to its section, found by a word in the address; with no such word it goes
+# to the catalog. The first rule that fits wins: keep the narrow rules above the wide ones.
+<IfModule mod_alias.c>
+  RedirectMatch 301 "(?i)^/about_us/?$" "/o-kompanii/"
+  RedirectMatch 301 "(?i)^/contacts/?$" "/kontakty/"
+  RedirectMatch 301 "(?i)^/portfolio(/.*)?$" "/obekty/"
+  RedirectMatch 301 "(?i)^/product_list(/.*)?$" "/catalog/"
+  RedirectMatch 301 "(?i)^/photos(/.*)?$" "/catalog/"
+
+  # Products and groups by section.
+  RedirectMatch 301 "(?i)^/[pg]\d+-[^/]*(lyuchok|lyuchk|zaglushka|vydvizhn|rozetochnyj-modul|rozetka-modul|napolnye-rozetki)" "/catalog/napolnye-lyuchki/"
+  RedirectMatch 301 "(?i)^/[pg]\d+(-[^/]*)?-(avtomat[^/]*|uzo)(-|\.|/|$)" "/catalog/avtomaticheskie-vyklyuchateli/"
+  RedirectMatch 301 "(?i)^/[pg]\d+(-[^/]*)?-(klemm[^/]*|[^/]*zazhim[^/]*|sizy?)(-|\.|/|$)" "/catalog/klemmy-i-zazhimy/"
+  RedirectMatch 301 "(?i)^/[pg]\d+-[^/]*(rozetk|vyklyuchatel|bianco)" "/catalog/rozetki-i-vyklyuchateli/"
+  RedirectMatch 301 "(?i)^/[pg]\d+(-[^/]*)?-(bloki?-avarijnogo[^/]*|bap)(-|\.|/|$)" "/catalog/bloki-avariynogo-pitaniya/"
+  RedirectMatch 301 "(?i)^/[pg]\d+-[^/]*(prozhektor|solnechn)" "/catalog/prozhektory/"
+  RedirectMatch 301 "(?i)^/[pg]\d+(-[^/]*)?-(avarijn[^/]*|evakuats[^/]*|exit)(-|\.|/|$)" "/catalog/avariynye-svetilniki/"
+  RedirectMatch 301 "(?i)^/[pg]\d+(-[^/]*)?-(ulichn[^/]*|konsoln[^/]*|dku)(-|\.|/|$)" "/catalog/ulichnye-svetilniki/"
+  RedirectMatch 301 "(?i)^/[pg]\d+-[^/]*(skybay|highbay|podvesnye-svetilniki-dlya|sklad|tseh|promyshlenn)" "/catalog/promyshlennye-svetilniki/"
+  RedirectMatch 301 "(?i)^/[pg]\d+-[^/]*(fasadn|nastenn)" "/catalog/fasadnye-svetilniki/"
+  RedirectMatch 301 "(?i)^/[pg]\d+-[^/]*(magnit|magnetic|infinity|shinoprovod|linejn|trekov|uniline|podvesnoj-led)" "/catalog/magnitnye-i-lineynye-svetilniki/"
+  RedirectMatch 301 "(?i)^/[pg]\d+-[^/]*alyuminiev" "/catalog/alyuminievye-svetilniki/"
+  RedirectMatch 301 "(?i)^/[pg]\d+(-[^/]*)?-(germetichn[^/]*|fortis|polarix|tam|eco|base|forma|nika|dsp|dpo)(-|\.|/|$)" "/catalog/germetichnye-svetilniki/"
+  RedirectMatch 301 "(?i)^/[pg]\d+-[^/]*panel" "/catalog/led-paneli/"
+  RedirectMatch 301 "(?i)^/[pg]\d+(-[^/]*)?-(interern[^/]*|integra|macaron|barrel|cardan|alba|nova|block|elio|spin|passo|inline|trapez|raster|core|deep|point|aqua|quad|tubic|cubic|cylinder|neon)(-|\.|/|$)" "/catalog/interernye-svetilniki/"
+
+  # Everything else from the old shop: cable, boards, poles and other goods the new site does not have.
+  RedirectMatch 301 "(?i)^/[pg]\d+-" "/catalog/"
+</IfModule>

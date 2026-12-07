@@ -84,6 +84,7 @@ The site is in Russian (main, at the old addresses), Kazakh (`/kz/…`) and Engl
 | Home page | `src/pages/[...lang]/index.astro` and the scenes in `src/components/*Scene.astro`, texts in `home` and `scenes` in `src/i18n/ui.*.ts` |
 | Savings calculator defaults | `src/components/SavingsCalc.astro` |
 | Photos uploaded by the person | `incoming/` |
+| Forwarding of the old site's addresses to the new pages, the "page not found" page of the hosting | `public/.htaccess` (works only on twinlux.kz, not on the draft) |
 
 ## Recipes
 
