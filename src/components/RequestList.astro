@@ -20,7 +20,7 @@ const t = ui(useLang(Astro)).request;
   <div class="request-foot" data-request-foot hidden>
     <p class="muted" data-request-summary></p>
     <div class="actions">
-      <a class="btn" data-request-send href="#" rel="noopener">{t.send}</a>
+      <a class="btn" data-request-send data-event="request_send" href="#" rel="noopener">{t.send}</a>
       <button class="btn ghost" type="button" data-request-clear>{t.clear}</button>
     </div>
   </div>

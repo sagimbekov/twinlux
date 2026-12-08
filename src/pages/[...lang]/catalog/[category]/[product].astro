@@ -84,7 +84,7 @@ const schema = [
         <p class="lead">{product.description[0]}</p>
         <p class="code">{fill(t.product.code, { code: product.code })}</p>
         <div class="actions">
-          <a class="btn" href={whatsappLink(message)} rel="noopener">{t.common.askPrice}</a>
+          <a class="btn" href={whatsappLink(message)} rel="noopener" data-event="ask_price">{t.common.askPrice}</a>
           <a class="btn ghost" href={`tel:${site.phoneHref}`}>{site.phone}</a>
         </div>
         <div class="request-row" data-add-scope>

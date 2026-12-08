@@ -191,11 +191,31 @@ function updateCalc(form) {
   }
 }
 
+/* ───────── Statistics ───────── */
+
+// Names a press on the main buttons for Microsoft Clarity, the same name in every language of the site:
+// ask_price, request_add, request_send, calc_send (set as data-event in the markup, request_add by data-add)
+// and whatsapp_click, phone_click, email_click for every other WhatsApp, phone and e-mail link.
+// Clarity is loaded on the real site only (see Base.astro); on the draft this does nothing.
+function track(target) {
+  const el = target.closest('[data-event], [data-add], a[href]');
+  if (!el || typeof window.clarity !== 'function') return;
+  const link = el.getAttribute('href') || '';
+  const name =
+    el.dataset.event ||
+    (el.hasAttribute('data-add') && 'request_add') ||
+    (link.startsWith('tel:') && 'phone_click') ||
+    (link.startsWith('mailto:') && 'email_click') ||
+    (link.includes('wa.me/') && 'whatsapp_click');
+  if (name) window.clarity('event', name);
+}
+
 /* ───────── Wiring ───────── */
 
 function onClick(event) {
   const target = event.target instanceof Element ? event.target : null;
   if (!target) return;
+  track(target);
 
   const toggle = target.closest('[data-theme-toggle]');
   if (toggle) return toggleTheme(toggle);

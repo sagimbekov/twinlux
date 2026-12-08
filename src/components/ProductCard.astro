@@ -19,7 +19,7 @@ const ask = whatsappLink(fill(t.wa.productCard, { name: product.name, code: prod
     <span class="summary">{product.summary}</span>
   </a>
   <div class="card-actions">
-    <a class="ask" href={ask} rel="noopener">{t.common.askPrice}</a>
+    <a class="ask" href={ask} rel="noopener" data-event="ask_price">{t.common.askPrice}</a>
     <button class="add" type="button" data-add data-slug={product.slug} data-code={product.code} data-name={product.name}>{t.common.addToRequest}</button>
   </div>
 </article>
